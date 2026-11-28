@@ -1,0 +1,22 @@
+[
+  {
+    "document_id": "135cf10e31f185e1",
+    "source_name": "atelectasis_medlineplus.txt",
+    "source_path": "atelectasis_medlineplus.txt",
+    "file_type": ".txt",
+    "character_count": 5056,
+    "word_count": 810,
+    "page_count": null,
+    "extracted_at": "2026-10-19T09:42:37.220230+00:00"
+  },
+  {
+    "document_id": "234d126227c0f778",
+    "source_name": "pleural_effusion_medlineplus.txt",
+    "source_path": "pleural_effusion_medlineplus.txt",
+    "file_type": ".txt",
+    "character_count": 5289,
+    "word_count": 851,
+    "page_count": null,
+    "extracted_at": "2026-10-19T09:42:37.233501+00:00"
+  }
+]
