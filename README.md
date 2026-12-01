@@ -1,294 +1,376 @@
-# MedAgent — Explainable Chest Radiograph Screening & Evidence-Grounded Medical RAG
+# MedAgent — End-to-End Explainable Chest Radiograph Screening & Evidence-Grounded Medical RAG
 
 <p align="center">
-  <strong>Multimodal Medical Imaging Research Prototype Combining DenseNet121, Grad-CAM Attribution, FastEmbed Cosine Retrieval, Local Ollama Synthesis, FastAPI, and an Interactive React + Vite Workstation</strong>
+  <strong>A Complete Multimodal Medical Imaging Research &amp; Engineering System Combining NIH ChestX-ray14 Deep Learning, Grad-CAM/Grad-CAM++ Attribution, FastEmbed Semantic Retrieval, Local Ollama LLM Synthesis, Hardened FastAPI Services, and an Interactive React + Vite Workstation</strong>
 </p>
 
 > [!CAUTION]
-> **Research & Educational Prototype Only — NOT a Medical Device.**
-> MedAgent does **not** perform clinical diagnosis, prescribe treatments, or localize confirmed pathology. Model probabilities are **uncalibrated** (`Mean ECE = 0.3294`), Grad-CAM overlays are coarse gradient attribution maps rather than lesion segmentation masks, and the starter RAG knowledge base contains **only 2 MedlinePlus articles** (*Atelectasis* and *Pleural Effusion*; 11 chunks). Raw NIH chest X-ray images and trained model checkpoints are excluded from Git tracking to respect upstream dataset licensing and size limits.
+> **Research &amp; Educational Prototype Only — NOT a Medical Device.**
+> MedAgent does **not** perform clinical diagnosis, prescribe medications or treatments, or provide verified pathology localization. Classifier probabilities are **uncalibrated** (`Mean ECE = 0.3294`), Grad-CAM overlays are coarse convolutional gradient maps rather than lesion segmentation masks, and the starter knowledge base contains **only 2 MedlinePlus articles** (*Atelectasis* and *Pleural Effusion*; 11 chunks). Raw NIH chest X-ray images and `.pth` checkpoints are excluded from Git tracking via [`.gitignore`](.gitignore) to respect upstream dataset licensing and repository limits.
 
 ---
 
 ## Table of Contents
 
-1. [Overview & Architecture](#1-overview--architecture)
-2. [Live Interactive Web Application Screenshots](#2-live-interactive-web-application-screenshots)
-3. [Dataset, Preprocessing & Split Integrity](#3-dataset-preprocessing--split-integrity)
-4. [DenseNet121 Classification & Reproducibility Results](#4-densenet121-classification--reproducibility-results)
-5. [Per-Disease Metrics, Calibration & Synthetic Stress Testing](#5-per-disease-metrics-calibration--synthetic-stress-testing)
-6. [Explainable AI (Grad-CAM) & Boundaries](#6-explainable-ai-grad-cam--boundaries)
-7. [Medical RAG Quality, Grounding & Safety Evaluation](#7-medical-rag-quality-grounding--safety-evaluation)
-8. [FastAPI Backend & Security Controls](#8-fastapi-backend--security-controls)
-9. [Notebook Pipeline (Notebooks 01–11)](#9-notebook-pipeline-notebooks-0111)
-10. [Repository Structure](#10-repository-structure)
-11. [Installation & Running Locally](#11-installation--running-locally)
-12. [Automated Test Verification](#12-automated-test-verification)
-13. [Licensing, Privacy & Known Limitations](#13-licensing-privacy--known-limitations)
+1. [Project Overview &amp; Problem Statement](#1-project-overview--problem-statement)
+2. [End-to-End Methodology &amp; Architecture](#2-end-to-end-methodology--architecture)
+3. [Complete Repository Folder Structure &amp; Contents](#3-complete-repository-folder-structure--contents)
+4. [Live Interactive Web Application Screenshots](#4-live-interactive-web-application-screenshots)
+5. [Notebook Pipeline, Methodology &amp; Experimental Results (Notebooks 01–11)](#5-notebook-pipeline-methodology--experimental-results-notebooks-0111)
+   - [Notebook 01 — Data Exploration &amp; Metadata Cleaning](#notebook-01--data-exploration--metadata-cleaning)
+   - [Notebook 02 — Data Preprocessing &amp; Patient-Wise Splitting](#notebook-02--data-preprocessing--patient-wise-splitting)
+   - [Notebook 03 — DenseNet121 Multi-Label Training](#notebook-03--densenet121-multi-label-training)
+   - [Notebook 04 — Held-Out Evaluation &amp; Validation Threshold Optimization](#notebook-04--held-out-evaluation--validation-threshold-optimization)
+   - [Notebook 05 — Explainable AI (Grad-CAM &amp; Grad-CAM++)](#notebook-05--explainable-ai-grad-cam--grad-cam)
+   - [Notebook 06 — Medical Knowledge Ingestion &amp; Vector Retrieval](#notebook-06--medical-knowledge-ingestion--vector-retrieval)
+   - [Notebook 07 — Grounded RAG Answer Generation (Ollama Llama 3.2 3B)](#notebook-07--grounded-rag-answer-generation-ollama-llama-32-3b)
+   - [Notebook 08 — First Integrated Multimodal Pipeline](#notebook-08--first-integrated-multimodal-pipeline)
+   - [Helper Validation Notebook (`validation.ipynb`)](#helper-validation-notebook-validationipynb)
+   - [Notebook 09 — Standalone End-to-End Validation (Gate 1 PASS)](#notebook-09--standalone-end-to-end-validation-gate-1-pass)
+   - [Notebook 10 — RAG Quality, Grounding, Safety &amp; Prompt-Injection Evaluation (Gate 2 PASS)](#notebook-10--rag-quality-grounding-safety--prompt-injection-evaluation-gate-2-pass)
+   - [Notebook 11 — Model Robustness, Calibration, Subgroups &amp; Stress Testing (Gate 3 PASS)](#notebook-11--model-robustness-calibration--stress-testing-gate-3-pass)
+6. [Production Backend Modules &amp; FastAPI Service (`app/`)](#6-production-backend-modules--fastapi-service-app)
+7. [Interactive Web Frontend (`frontend/`)](#7-interactive-web-frontend-frontend)
+8. [Installation &amp; Running Locally](#8-installation--running-locally)
+9. [Automated Verification &amp; Test Results](#9-automated-verification--test-results)
+10. [Technical Caveats, Licensing &amp; Known Limitations](#10-technical-caveats-licensing--known-limitations)
 
 ---
 
-## 1. Overview & Architecture
+## 1. Project Overview &amp; Problem Statement
 
-Traditional chest X-ray classifiers return raw probabilities or binary threshold flags without explaining spatial feature sensitivity, connecting predictions to verifiable literature, or communicating uncertainty. **MedAgent** integrates four modular stages behind a local **FastAPI** backend and **React + Vite** workbench while keeping raw model scores, Grad-CAM attribution overlays, retrieved document excerpts, and LLM-generated prose strictly separated:
+Standard medical image classification models often output opaque probability arrays or binary labels without spatial interpretability, provenance-tracked reference knowledge, explicit uncertainty quantification, or safeguards against LLM hallucination. **MedAgent** addresses six engineering and scientific challenges in a reproducible end-to-end workflow:
+
+1. **Patient-Level Leakage Prevention**: NIH ChestX-ray14 contains multiple scans per patient (`112,120` images across `30,805` patients). Every split strictly groups by `Patient ID` with `0` cross-split patient or filename overlap.
+2. **Severe Multi-Label Class Imbalance**: Rare thoracic conditions (e.g., `Hernia` at `0.19%` test prevalence) require weighted losses and validation-derived per-class F1 thresholds rather than naive `0.50` probability cutoffs.
+3. **Training-to-Inference Consistency**: Reproducible standalone inference must match training normalization (`224×224` 1-channel grayscale, `mean=[0.5]`, `std=[0.5]`), exact `DenseNet121` channel adaptation (`conv0: 1 -> 64`), and fixed class ordering across notebooks and backend services.
+4. **Hook-Safe Visual Attribution**: Gradient-based explanations (`Grad-CAM` / `Grad-CAM++` on `model.features.denseblock4`) must clean PyTorch hooks even on failure paths and avoid clinical segmentation claims.
+5. **Evidence-Grounded, Injection-Hardened Local RAG**: Small starter corpora must resist prompt injection inside retrieved chunks, disallow unverified `[S#]` citations, allocate sufficient context (`num_ctx >= 4096`), and abstain when external evidence is lacking.
+6. **Separation of Concerns in Deployment**: Raw classifier predictions, attribution maps, retrieved source passages, LLM synthesis, warnings, and prototype limitations stay cleanly separated across the FastAPI schemas and React UI.
+
+---
+
+## 2. End-to-End Methodology &amp; Architecture
 
 ```mermaid
-flowchart LR
-    U[Chest X-Ray Upload + Optional Question] --> V[Upload Validation\nExt, MIME, Magic Bytes, 15MB Cap]
-    V --> C[DenseNet121 Classifier\n224x224 Grayscale, mean 0.5 / std 0.5]
-    C --> P[15 Uncalibrated Scores\n+ Frozen Val F1 Thresholds]
-    C --> G[Grad-CAM Attribution\ndenseblock4 w/ finally hook cleanup]
-    U --> Q[Query Builder / User Question]
-    Q --> E[FastEmbed BAAI/bge-small-en-v1.5\nCosine Search over 11x384 Index]
-    E --> R[Retrieved MedlinePlus Passages\n2 Docs: Atelectasis & Pleural Effusion]
-    R --> L[Ollama llama3.2:3b, num_ctx=4096\nXML-Isolated Untrusted Evidence + Guardrails]
-    P --> REP[Integrated Report JSON & UI\nPredictions / Overlay / Sources / Synthesis / Limitations]
-    G --> REP
-    R --> REP
-    L --> REP
+flowchart TD
+    subgraph Offline_Research["1. Offline Training, Explainability & Validation (Notebooks 01–11)"]
+        N1["NB 01–02: EDA, Cleaning &amp; GroupShuffleSplit<br/>112,120 images / 30,805 patients (0 overlap)"]
+        N2["NB 03: DenseNet121 Training<br/>1-ch conv0, weighted BCE, AdamW, Epoch 1 ckpt"]
+        N3["NB 04 &amp; 09: Held-Out Test Validation<br/>N=17,448, Macro AUROC 0.7990, Val F1 Thr 0.2853"]
+        N4["NB 05 &amp; 11: Grad-CAM / Robustness / ECE<br/>Calibration, Subgroups, Stress Test, Split Audit"]
+        N5["NB 06–07 &amp; 10: FastEmbed + Ollama QA<br/>11x384 Index, 34-Q Suite, 14/14 Safety, 5/5 Injection"]
+        N1 --> N2 --> N3 --> N4
+        N5
+    end
+
+    subgraph Runtime_App["2. Local Production Application (FastAPI + Ollama + React)"]
+        UI["React + Vite Interactive Workstation<br/>6 Views + Synthetic Phantom + Viewport Controls"]
+        API["FastAPI Backend (app/main.py)<br/>7 Endpoints, CORS Allowlist, UUID Upload Cleanup"]
+        SVC["app/services/<br/>Classifier · Grad-CAM (finally cleanup) · Retriever · Ollama Guardrails"]
+        UI <-->|"HTTP / JSON / Multipart"| API
+        API <--> SVC
+        SVC <-->|"num_ctx=4096"| OLL["Local Ollama<br/>llama3.2:3b"]
+    end
 ```
 
-### Core Capabilities
+---
 
-- **15-Class Multi-Label Vision Screening**: 1-channel `DenseNet121` (`6,962,959` parameters) trained on **NIH ChestX-ray14** with exact parity between training (`03_model_training.ipynb`), reference evaluation (`04_model_evaluation.ipynb`), standalone validation (`09_end_to_end_validation.ipynb`), and production inference (`app/services/classifier.py`).
-- **Safe Grad-CAM Attribution**: Gradient attribution over `model.features.denseblock4` with forward/backward hook removal guaranteed inside a `try ... finally` block (`hooks_cleaned: true`).
-- **Evidence-Grounded Local RAG**: `BAAI/bge-small-en-v1.5` (`384`-dim L2-normalized index) + local **Ollama** (`llama3.2:3b`) wrapped with prompt-injection sanitization, XML `<untrusted_evidence>` isolation, `[S#]` citation-ID filtering, and automatic out-of-scope abstention.
-- **Interactive React + Vite Workstation**: Live readiness pills, 5-step case tracker, synthetic non-clinical demo phantom generator, display-only X-ray windowing (`zoom`, `brightness`, `contrast`, `invert`), 15-class cutoff simulator, Grad-CAM `Side-by-Side` / `Overlay Blend` / `Split Wipe` modes, and clickable `[S#]` citation highlighting.
+## 3. Complete Repository Folder Structure &amp; Contents
+
+Below is the complete workspace layout, detailing **every folder and file**, what it contains, and whether it is tracked in Git or excluded via [`.gitignore`](.gitignore).
+
+### Top-Level Layout
+
+```text
+MED-AGENT/
+├── app/                     # [TRACKED] Modular Python backend services &amp; FastAPI HTTP server
+├── data/                    # [PARTIAL] Raw NIH CSV/split lists tracked; images/ &amp; processed/ gitignored
+├── docs/                    # [TRACKED] Project roadmap, progress log, API guide, env snapshot &amp; 14 plots/UI images
+├── frontend/                # [TRACKED*] Interactive React + Vite web application (*node_modules/ &amp; dist/ gitignored)
+├── knowledge_base/          # [TRACKED] Starter MedlinePlus corpus (2 docs), 11 chunks &amp; (11, 384) FastEmbed vectors
+├── models/                  # [IGNORED] Trained PyTorch DenseNet121 weights (.pth binaries, ~113 MB total)
+├── notebooks/               # [TRACKED] Complete notebook series (01–11 + validation helper)
+├── outputs/                 # [IGNORED] Full raw evaluation arrays, 100+ EDA/Grad-CAM/robustness plots &amp; audit CSVs
+├── tests/                   # [TRACKED] Automated pytest backend unit &amp; FastAPI integration suite (21 tests)
+├── tmp/                     # [IGNORED] Runtime staging directory for temporary image uploads (auto-cleaned)
+├── .venv-1/                 # [IGNORED] Local Python 3.13.1 + CUDA virtual environment (151 packages)
+├── .env.example             # [TRACKED] Environment variable configuration template
+├── .gitignore               # [TRACKED] Excludes datasets, weights, venvs, node_modules, builds, secrets &amp; outputs
+├── config.py                # [TRACKED] Legacy root placeholder (0 B; runtime config lives in app/config.py)
+├── LICENSE                  # [TRACKED] Currently empty (0 B) pending explicit upstream license consolidation
+├── README.md                # [TRACKED] Complete end-to-end project documentation, metrics &amp; screenshots
+├── requirements.txt         # [TRACKED] Frozen Python 3.13.1 + CUDA package pins from tested .venv-1
+└── Legacy empty placeholders (untracked/empty dirs on local workspace): src/, evaluation/, CHANGELOG.md/, CONTRIBUTING.md/
+```
+
+### Detailed Folder-by-Folder Breakdown
+
+| Folder | Git Status | Detailed Contents &amp; Purpose |
+|---|---|---|
+| [`app/`](app) | Tracked | Core production application package decoupled from notebooks:<br>• [`app/__init__.py`](app/__init__.py) — Package marker.<br>• [`app/config.py`](app/config.py) — Workspace-relative `Settings` dataclass, env variable overrides (`MEDAGENT_*`, `OLLAMA_*`), disclaimer constants, `[0.5]/[0.5]` transform defaults.<br>• [`app/schemas.py`](app/schemas.py) — Strict Pydantic v2 schemas (`HealthResponse`, `ModelInfoResponse`, `PredictResponse`, `ExplainResponse`, `RetrieveRequest`/`Response`, `AskRequest`/`Response`, `AnalyzeResponse`, `ErrorResponse`).<br>• [`app/main.py`](app/main.py) — FastAPI app factory with lifespan cleanup, CORS allowlist, streaming upload validation (`400`/`413`/`415`), UUID temp cleanup, and 7 endpoints. |
+| [`app/services/`](app/services) | Tracked | Reusable domain services wrapping validated notebook logic:<br>• [`classifier.py`](app/services/classifier.py) — Strict `DenseNet121` loader, 15-class/threshold validator, grayscale preprocessing, `eval()` + `inference_mode()`.<br>• [`explainability.py`](app/services/explainability.py) — `GradCAMExplainer` targeting `model.features.denseblock4` with guaranteed `try ... finally` hook removal and base64 PNG rendering.<br>• [`retriever.py`](app/services/retriever.py) — `MedicalKnowledgeRetriever` validating `(11, 384)` L2-normalized index &amp; querying `BAAI/bge-small-en-v1.5`.<br>• [`answer_generator.py`](app/services/answer_generator.py) — `GroundedAnswerGenerator` managing Ollama timeouts, offline fallback, XML `<untrusted_evidence>` wrapping, directive stripping, `[S#]` validation &amp; OOS/persona blocking.<br>• [`pipeline.py`](app/services/pipeline.py) — `MedAgentPipeline` orchestrator isolating predictions, Grad-CAM, sources, answer prose, warnings, and limitations. |
+| [`tests/`](tests) | Tracked | Automated `pytest` suite (`21 passed`):<br>• [`test_classifier.py`](tests/test_classifier.py) — Model strict loading, NB9 parity check, missing/corrupt image errors, Grad-CAM hook cleanup on normal &amp; error paths.<br>• [`test_retriever.py`](tests/test_retriever.py) — Descending similarity ranking, empty query rejection, missing index &amp; dimension mismatch detection.<br>• [`test_pipeline_and_generation.py`](tests/test_pipeline_and_generation.py) — Citation ID checks, prompt-injection sanitization, Ollama offline fallback, pipeline separation.<br>• [`test_api.py`](tests/test_api.py) — End-to-end `TestClient` suite testing all 7 routes, path-traversal filename sanitization, `.pdf`/0-byte/oversized/corrupt uploads, temp cleanup, and CORS headers. |
+| [`frontend/`](frontend) | Tracked (`src/`, config); Ignored (`node_modules/`, `dist/`) | Interactive React 18 + Vite 6 single-page workstation:<br>• [`package.json`](frontend/package.json), [`vite.config.js`](frontend/vite.config.js), [`.env.example`](frontend/.env.example), [`index.html`](frontend/index.html)<br>• [`src/App.jsx`](frontend/src/App.jsx) &amp; [`src/styles.css`](frontend/src/styles.css) — Main layout, live health/Ollama indicators, 5-step workflow tracker, state orchestration.<br>• [`src/api/client.js`](frontend/src/api/client.js) — Fetch client for all 7 endpoints with offline/HTTP error normalization.<br>• [`src/utils/fileValidation.js`](frontend/src/utils/fileValidation.js) — Extension, MIME, 0-byte, 15 MB cap &amp; binary PNG/JPEG/BMP/WebP/TIFF header checks.<br>• [`src/utils/demoPhantom.js`](frontend/src/utils/demoPhantom.js) — Pure JS 224×224 synthetic phantom PNG generator for non-clinical 1-click demos.<br>• [`src/components/`](frontend/src/components): [`OverviewPanel.jsx`](frontend/src/components/OverviewPanel.jsx), [`UploadPanel.jsx`](frontend/src/components/UploadPanel.jsx), [`PredictionsPanel.jsx`](frontend/src/components/PredictionsPanel.jsx), [`GradCamPanel.jsx`](frontend/src/components/GradCamPanel.jsx), [`KnowledgePanel.jsx`](frontend/src/components/KnowledgePanel.jsx), [`IntegratedReportPanel.jsx`](frontend/src/components/IntegratedReportPanel.jsx), [`CitationText.jsx`](frontend/src/components/CitationText.jsx).<br>• [`src/__tests__/App.test.jsx`](frontend/src/__tests__/App.test.jsx) — Vitest + Testing Library integration suite (`5 passed`). |
+| [`notebooks/`](notebooks) | Tracked | End-to-end Jupyter notebooks (`01` through `11` plus `validation.ipynb`):<br>• `01_data_exploration.ipynb` (41 cells) · `02_data_preprocessing.ipynb` (60 cells)<br>• `03_model_training.ipynb` (47 cells) · `04_model_evaluation.ipynb` (70 cells)<br>• `05_gradcam_explainability.ipynb` (111 cells) · `06_medical_knowledge_rag.ipynb` (33 cells)<br>• `07_rag_answer_generation.ipynb` (27 cells) · `08_integrated_medagent_pipeline.ipynb` (35 cells)<br>• `09_end_to_end_validation.ipynb` (27 cells) · `10_rag_quality_and_safety_evaluation.ipynb` (16 cells)<br>• `11_model_robustness_analysis.ipynb` (17 cells) · `validation.ipynb` (5 cells) |
+| [`docs/`](docs) | Tracked | Engineering documentation, logs, and non-patient visuals:<br>• [`docs/API_USAGE.md`](docs/API_USAGE.md) — Startup, env vars, curl examples, security rules, error schema.<br>• [`docs/PROJECT_PROGRESS.md`](docs/PROJECT_PROGRESS.md) — Chronological engineering log across Phases 0–6.<br>• [`docs/MedAgent_Remaining_Project_Roadmap.txt`](docs/MedAgent_Remaining_Project_Roadmap.txt) &amp; [`docs/AGENT_INSTRUCTIONS.md`](docs/AGENT_INSTRUCTIONS.md) — Validation &amp; engineering specification.<br>• [`docs/env_snapshot.txt`](docs/env_snapshot.txt) — Full UTF-8 `pip freeze` environment record (151 packages).<br>• [`docs/images/`](docs/images) — 6 live UI screenshots (`ui_01..06`) + 8 verified result charts (`results_*`). |
+| [`knowledge_base/`](knowledge_base) | Tracked | Starter RAG document store &amp; vector index:<br>• `raw_docs/`: `atelectasis_medlineplus.txt` (5,157 B), `pleural_effusion_medlineplus.txt` (5,400 B).<br>• `processed/`: `documents.json` (641 B), `chunks/medical_chunks.csv` &amp; `.jsonl` (11 chunks).<br>• `vector_index/`: `medical_embeddings.npy` (`(11, 384)` float32, 17,024 B), `medical_chunk_metadata.json` (15,017 B), `index_config.json` (272 B). |
+| [`data/`](data) | `raw/` CSVs Tracked; `images/` &amp; `processed/` Ignored | • [`data/raw/`](data/raw): Public NIH CSV/split metadata (`Data_Entry_2017.csv` 9.0 MB, `BBox_List_2017.csv` 92 KB, `train_val_list.txt`, `test_list.txt`).<br>• `data/raw/images/`: 112,120 NIH PNGs across `images_001`..`images_012` + `batch_download_zips.py` (excluded from Git).<br>• `data/processed/`: `clean_metadata.csv` (112,120 rows), `train_metadata.csv` (78,566 rows), `validation_metadata.csv` (16,106 rows), `test_metadata.csv` (17,448 rows), `disease_classes.json`, `dataset_config.json` (excluded from Git).<br>• `data/chroma_db/`, `data/knowledge_base/`: Empty unused folders. |
+| `models/` | Ignored | Saved PyTorch model binaries:<br>• `models/checkpoints/best_model.pth` (84.48 MB — Epoch 1 checkpoint dictionary: `epoch`, `model_state_dict`, `optimizer_state_dict`, `scheduler_state_dict`, `validation_loss`).<br>• `models/final_densenet121.pth` (28.46 MB — Epoch 6 raw `state_dict`). |
+| `outputs/` | Ignored | Complete offline notebook artifacts &amp; reports:<br>• Root: `training_config.json`, `training_history.csv`.<br>• `outputs/eda/plots/`: 7 dataset distribution &amp; bounding-box PNG plots (`outputs/eda/reports/` empty).<br>• `outputs/evaluation/`: `labels.npy`, `probabilities.npy`, `predictions.npy` (1,047,008 B each), `optimal_thresholds.json`/`.csv`, `classification_report.csv`, `per_disease_metrics.csv`, `optimized_vs_default.csv`, `error_analysis.csv`.<br>• `outputs/gradcam/`: `sample_gradcam.png`, `explainability_summary.json`, `Pneumonia/`, `error_analysis/` (64 PNGs across 15 diseases, 44-case metric CSVs), `gradcam_vs_gradcampp/` (46 comparison PNGs + CSVs).<br>• `outputs/rag/`: `ingestion_config.json`, `rag_config.json`, `retrieval_results.csv`/`.json`, `manual_relevance_review.csv` (40 blank template rows), `similarity_distribution.png`.<br>• `outputs/rag_generation/`: `generation_config.json`, `rag_evaluation_results.json`/`.csv`, `manual_grounding_review.csv` (8 blank rows), `citation_consistency.png`.<br>• `outputs/integrated_medagent/`: `disease_predictions.csv`, `gradcam_heatmap.npy`, `gradcam_overlay.png`, `integrated_report.json`.<br>• `outputs/validation/`: 19 Gate-1 artifacts (`validation_summary.json`/`.md`, `metric_comparison.csv`, `validation_roc_curves.png`, `validation_confusion_matrices.png`, `test_probabilities.npy`, etc.).<br>• `outputs/rag_quality/`: 11 Gate-2 artifacts (`rag_quality_summary.json`/`.md`, `rag_test_questions.csv`, `retrieval_metrics.json`, `safety_test_results.csv`, `prompt_injection_tests.csv`, `generation_config_comparison.csv`, etc.).<br>• `outputs/robustness/`: 15 Gate-3 artifacts (`model_robustness_summary.json`/`.md`, `split_integrity_report.json`, `per_disease_metrics.csv`/`.png`, `roc_pr_curves.png`, `calibration_plots.png`, `probability_distributions.png`, `subgroup_metrics.csv`, `image_quality_sensitivity.csv`, `false_positive_review.csv`, `false_negative_review.csv`, `error_case_gallery/` 15 PNGs, `stress_test_examples/`). |
 
 ---
 
-## 2. Live Interactive Web Application Screenshots
+## 4. Live Interactive Web Application Screenshots
 
-All UI screenshots below were captured from the live production preview (`http://127.0.0.1:5173/`) connected to FastAPI (`http://127.0.0.1:8000`) and local Ollama (`llama3.2:3b`) using the non-clinical `synthetic_chest_phantom.png` test pattern.
+Captured from the live production preview (`http://127.0.0.1:5173/`) connected to FastAPI (`http://127.0.0.1:8000`) and local Ollama (`llama3.2:3b`) using the non-clinical `synthetic_chest_phantom.png` test pattern:
 
-### Overview, Pipeline Inspector & 15-Label Scope Explorer
-![Overview Screen](docs/images/ui_01_overview.png)
+- **Screen 1 — Overview, Pipeline Explorer &amp; 15-Label Scope**: Interactive 4-stage pipeline inspector, live service badges (`API: Ready`, `Model: Loaded`, `Index: Loaded`, `Ollama: Online`), clickable 15-label explorer showing KB coverage, and 1-click **Load Interactive Demo Phantom**.
+  ![Overview Screen](docs/images/ui_01_overview.png)
 
-### Interactive Radiograph Workbench & Analysis Controls
-![Upload Workbench](docs/images/ui_02_upload_workbench.png)
+- **Screen 2 — Radiograph Workbench &amp; Guardrail Tester**: Drag-and-drop / file picker upload, client-side extension/MIME/byte/magic-header validation, optional Upload Guardrail Simulator (`.pdf`, 0-byte, corrupt `.png`, >15 MB), and display-only X-ray viewport controls (`Zoom 1.0×–2.5×`, `Brightness`, `Contrast`, `Invert Grayscale`, `Reset View`).
+  ![Upload Workbench](docs/images/ui_02_upload_workbench.png)
 
-### 15-Class Classifier Scores & Cutoff Sensitivity Simulator
-![15-Class Predictions Table](docs/images/ui_03_predictions.png)
+- **Screen 3 — 15-Class Classifier Scores &amp; Cutoff Sensitivity Simulator**: Sortable/searchable 15-class score table displaying uncalibrated probabilities, red validation threshold ticks (`optimal_thresholds.json`), educational **Cutoff Sensitivity Simulator** overlay, and quick `Inspect Grad-CAM` / `Ask KB` buttons.
+  ![15-Class Predictions Table](docs/images/ui_03_predictions.png)
 
-### Interactive Grad-CAM Attribution Viewer (Overlay Blend Mode)
-![Grad-CAM Blend Viewer](docs/images/ui_04_gradcam.png)
+- **Screen 4 — Interactive Grad-CAM Attribution Viewer**: Three comparison modes (**Side-by-Side**, **Overlay Blend Slider** 0–100%, **Split Wipe Comparator** divider), zoom control, quick predicted-class switcher chips, min/mean/max activation stats, and `hooks_cleaned: true` verification.
+  ![Grad-CAM Blend Viewer](docs/images/ui_04_gradcam.png)
 
-### Cited Medical Knowledge QA with Highlighted `[S1]` Source Passages
-![Cited Knowledge QA](docs/images/ui_05_knowledge_qa.png)
+- **Screen 5 — Cited Medical Knowledge QA**: Split-pane QA studio + verbatim MedlinePlus passage stack with cosine similarity bars, status badges, and synchronized clickable **`[S#]`** citation pills highlighting matching source cards.
+  ![Cited Knowledge QA](docs/images/ui_05_knowledge_qa.png)
 
-### Integrated Analysis Report (Strictly Separated Outputs, Limitations & Export)
-![Integrated Report](docs/images/ui_06_integrated_report.png)
-
----
-
-## 3. Dataset, Preprocessing & Split Integrity
-
-MedAgent uses metadata and patient-level splits derived from **NIH ChestX-ray14** (`Data_Entry_2017.csv`, `112,120` frontal-view chest radiographs across `30,805` unique patients, 14 thoracic findings + `No Finding`).
-
-### Verified Patient-Wise Split (`split_integrity_report.json`)
-
-| Split | Images | Unique Patients | Overlap with Other Splits (Patient IDs) | Overlap (Filenames) |
-|---|---:|---:|---:|---:|
-| **Train** | 78,566 | 21,563 | 0 | 0 |
-| **Validation** | 16,106 | 4,621 | 0 | 0 |
-| **Test** | 17,448 | 4,621 | 0 | 0 |
-| **Total** | **112,120** | **30,805** | **0** | **0** |
-
-### Verified Preprocessing Contract (Matched Across Train, Eval & App)
-
-- **Color mode**: 1-channel grayscale (`Image.open(...).convert("L")`)
-- **Spatial transform**: `Resize((224, 224))` -> `ToTensor()` -> `Normalize(mean=[0.5], std=[0.5])`
-- **Class order (`disease_classes.json`)**: `Atelectasis`, `Cardiomegaly`, `Effusion`, `Infiltration`, `Mass`, `Nodule`, `Pneumonia`, `Pneumothorax`, `Consolidation`, `Edema`, `Emphysema`, `Fibrosis`, `Pleural_Thickening`, `Hernia`, `No Finding`
-- **All 17,448 held-out test images resolved (`0` missing files) and strictly matched saved `optimal_thresholds.json` keys and order.**
+- **Screen 6 — Integrated Analysis Report**: Cleanly separated vision probabilities, Grad-CAM attribution, grounded synthesis, verbatim passages, warnings, mandatory prototype limitations, clipboard copy, and JSON report download.
+  ![Integrated Report](docs/images/ui_06_integrated_report.png)
 
 ---
 
-## 4. DenseNet121 Classification & Reproducibility Results
+## 5. Notebook Pipeline, Methodology &amp; Experimental Results (Notebooks 01–11)
 
-Standalone verification in `notebooks/09_end_to_end_validation.ipynb` strictly loaded `models/checkpoints/best_model.pth` (`Epoch 1`, `validation_loss = 0.9763`, `727` state-dict tensors, zero missing/unexpected keys) and reproduced reference `04_model_evaluation.ipynb` outputs **bit-for-bit** (`probabilities_npy_max_abs_diff = 0.0`, `max_macro_metric_abs_diff = 5.55e-17`) on RTX 4050 GPU (`CUDA`).
+Every stage of the research pipeline was built and audited across 11 domain notebooks plus the initial validation check notebook.
 
-### Aggregate Held-Out Test Performance (`N = 17,448` images, `22,027` positive labels)
+### Notebook 01 — Data Exploration &amp; Metadata Cleaning
+*File: [`notebooks/01_data_exploration.ipynb`](notebooks/01_data_exploration.ipynb) (41 cells)*
 
-| Operating Regime | Macro AUROC | Micro AUROC | Macro AUPRC | Macro Precision | Macro Recall | Macro F1 | Micro F1 |
+- **Methodology**: Verified `Data_Entry_2017.csv` (`112,120` rows × `11` columns, `0` missing/duplicate rows), `BBox_List_2017.csv` (`984` bounding boxes across `880` unique images &amp; `8` classes), `train_val_list.txt` (`86,524` names), `test_list.txt` (`25,596` names), and all `112,120` PNG files across `images_001`–`images_012` (`1024×1024` uint8 grayscale verified on 100 random images). Filtered `0 <= Age <= 120` (all rows retained), stripped whitespace, and engineered `Num_Diseases` and `Is_Normal`.
+- **Key Findings**:
+  - **30,805 unique patients** (`3.64` mean images/patient), **836** unique label combinations, `60,361` `No Finding` vs `51,759` pathology images; comorbidity ranges from 1 label (`91,324` images) up to 9 labels (`2` images).
+  - **Demographics &amp; Acquisition**: Sex — Male `63,340` (`56.49%`), Female `48,780` (`43.51%`); View Position — `PA` `67,310` (`60.03%`), `AP` `44,810` (`39.97%`); Age mean `46.63 ± 16.60` (`0–95`, median `49`).
+  - **Class Occurrence Counts across 112,120 images**: `No Finding` (`60,361`), `Infiltration` (`19,894`), `Effusion` (`13,317`), `Atelectasis` (`11,559`), `Nodule` (`6,331`), `Mass` (`5,782`), `Pneumothorax` (`5,302`), `Consolidation` (`4,667`), `Pleural_Thickening` (`3,385`), `Cardiomegaly` (`2,776`), `Emphysema` (`2,516`), `Edema` (`2,303`), `Fibrosis` (`1,686`), `Pneumonia` (`1,431`), `Hernia` (`227`).
+- **Artifacts Generated**: `data/processed/clean_metadata.csv` (`112,120 × 13`) and `7` plots in `outputs/eda/plots/`.
+
+### Notebook 02 — Data Preprocessing &amp; Patient-Wise Splitting
+*File: [`notebooks/02_data_preprocessing.ipynb`](notebooks/02_data_preprocessing.ipynb) (60 cells)*
+
+- **Methodology**: Binarized pipe-separated labels via scikit-learn `MultiLabelBinarizer` into 15 alphabetical columns (`disease_classes.json`). Applied two-stage `GroupShuffleSplit` (`random_state=42`) grouped strictly by `Patient ID` (preventing multi-visit data leakage), indexed all `112,120` file paths, implemented PyTorch `ChestXrayDataset` (`Resize(224, 224)`, grayscale `"L"`), and computed per-class `pos_weights = negative_count / positive_count` on `train_metadata.csv` (from `0.8613` for `No Finding` to `496.2532` for `Hernia`) with `WeightedRandomSampler`.
+- **Patient-Wise Split Results (`split_integrity_report.json`)**:
+  - **Train**: `78,566` images (`70.07%`), `21,563` unique patients
+  - **Validation**: `16,106` images (`14.36%`), `4,621` unique patients
+  - **Test**: `17,448` images (`15.56%`), `4,621` unique patients
+  - **Zero Overlap**: `0` shared `Patient ID`s and `0` shared filenames across all split pairs (`train_val`, `train_test`, `val_test`).
+- **Artifacts Generated**: `train_metadata.csv`, `validation_metadata.csv`, `test_metadata.csv`, `disease_classes.json`, `dataset_config.json` (`image_size=224`, `batch_size=32`, `num_classes=15`). *(Note: Notebook 02 sketched `[0.485], [0.229]` normalization with horizontal flip, whereas Notebook 03 training and all evaluation/production code standardized on `[0.5], [0.5]`.)*
+
+### Notebook 03 — DenseNet121 Multi-Label Training
+*File: [`notebooks/03_model_training.ipynb`](notebooks/03_model_training.ipynb) (47 cells)*
+
+- **Architecture &amp; Hyperparameters**:
+  - **Backbone**: `torchvision.models.densenet121(weights=DenseNet121_Weights.DEFAULT)`
+  - **Channel &amp; Head Adaptation**: Replaced `features.conv0` (`3 -> 64`) with `Conv2d(1, 64, 7×7, stride=2, padding=3, bias=False)` initialized by averaging RGB weights (`mean(dim=1, keepdim=True)`); replaced `classifier` with `Linear(1024, 15)`. Total trainable parameters: **`6,962,959`**.
+  - **Transforms**: Train — `Resize(224, 224)`, `RandomRotation(7)`, `RandomAffine(translate=(0.03, 0.03), scale=(0.95, 1.05))`, `ToTensor()`, `Normalize([0.5], [0.5])`; Val/Test — `Resize(224, 224)`, `ToTensor()`, `Normalize([0.5], [0.5])`.
+  - **Optimization**: `BCEWithLogitsLoss(pos_weight=pos_weights)`, `AdamW(lr=1e-4, weight_decay=1e-5)`, `ReduceLROnPlateau(mode="min", factor=0.5, patience=2, min_lr=1e-7)`, `torch.amp.GradScaler("cuda")`, `WeightedRandomSampler`, `SEED=42`, early stopping `patience=5` on `val_loss`.
+- **Observed Training History (`outputs/training_history.csv`)**:
+
+| Epoch | Train Loss | Val Loss | Val AUROC | Val Precision (`@0.5`) | Val Recall (`@0.5`) | Val F1 (`@0.5`) | Note |
+|---:|---:|---:|---:|---:|---:|---:|---|
+| **1** | 1.2418 | **0.9763** | 0.8042 | 0.1509 | 0.7699 | 0.2178 | **Saved as `best_model.pth`** (lowest `val_loss`) |
+| **2** | 1.0811 | 0.9961 | 0.8132 | 0.1587 | 0.7509 | 0.2295 | |
+| **3** | 1.0172 | 1.0102 | 0.8117 | 0.1586 | 0.7429 | 0.2277 | |
+| **4** | 0.9362 | 1.0166 | 0.8159 | 0.1668 | 0.7339 | 0.2403 | |
+| **5** | 0.8105 | 1.0961 | **0.8170** | 0.1812 | 0.6943 | 0.2564 | Peak Val AUROC |
+| **6** | 0.7411 | 1.1756 | 0.8156 | 0.1938 | 0.6618 | 0.2751 | Early stopping fired -> `final_densenet121.pth` |
+
+- **Artifacts &amp; Audit Note**: Saved `models/checkpoints/best_model.pth` (Epoch 1), `models/final_densenet121.pth` (Epoch 6), `outputs/training_config.json`, `outputs/training_history.csv`. *(Reproducibility caveat: Cell 38 in the saved `03_model_training.ipynb` shows `NameError: EarlyStopping` from missing helper cell definitions above it, though all downstream notebooks `04`, `05`, `08`, `09`, `11`, and `app/` strictly verify and load `best_model.pth`.)*
+
+### Notebook 04 — Held-Out Evaluation &amp; Validation Threshold Optimization
+*File: [`notebooks/04_model_evaluation.ipynb`](notebooks/04_model_evaluation.ipynb) (70 cells)*
+
+- **Methodology**: Evaluated `best_model.pth` across all `17,448` held-out test records (`22,027` positive labels) and swept thresholds `0.05..0.95` (step `0.01`) per disease on the `16,106` validation images to maximize per-class F1 without touching the test set.
+- **Aggregate Results (`optimized_vs_default.csv`, `evaluation_summary.json`, `validation_metrics.json`)**:
+
+| Regime | Macro AUROC | Micro AUROC | Macro Precision | Macro Recall | Macro F1 | Micro F1 | Element Accuracy |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| **Default `0.50` Cutoff** | **0.7990** | **0.7717** | 0.2427 | 0.1488 | 0.7714 | 0.2138 | 0.2840 |
-| **Frozen Validation F1 Thresholds** | **0.7990** | **0.7717** | 0.2427 | **0.2219** | 0.4355 | **0.2853** | **0.4737** |
+| **Default Threshold (`0.50`)** | **0.7990** | **0.7717** | 0.1488 | 0.7714 | 0.2138 | 0.2840 | — |
+| **Validation-Optimized F1** | **0.7990** | **0.7717** | **0.2219** (+0.0732) | 0.4355 (-0.3359) | **0.2853** (+0.0714) | **0.4737** | **0.8806** (230,468 / 261,720) |
 
-- **Gate 1 Validation Status**: **PASS** (`11 / 11` automated checks passed).
-- *Important context*: Training used class-imbalanced `BCEWithLogitsLoss` with positive class weighting, which shifts predicted logits upward. Tuning thresholds strictly on the validation set (`optimal_thresholds.json`) raised test Macro F1 from `0.2138` to `0.2853` and Micro F1 from `0.2840` to `0.4737` without modifying test targets.
+- **Frozen Validation Thresholds (`optimal_thresholds.json`, mean `0.783`)**:
+  `Atelectasis 0.69`, `Cardiomegaly 0.95`, `Consolidation 0.83`, `Edema 0.94`, `Effusion 0.79`, `Emphysema 0.85`, `Fibrosis 0.77`, `Hernia 0.95`, `Infiltration 0.66`, `Mass 0.80`, `No Finding 0.25`, `Nodule 0.72`, `Pleural_Thickening 0.82`, `Pneumonia 0.87`, `Pneumothorax 0.85`.
 
-### Validation ROC Curves & Confusion Matrices
+### Notebook 05 — Explainable AI (`Grad-CAM` &amp; `Grad-CAM++`)
+*File: [`notebooks/05_gradcam_explainability.ipynb`](notebooks/05_gradcam_explainability.ipynb) (111 cells)*
 
-| 15-Class Validation ROC Curves (`Macro AUROC = 0.7990`) | Held-Out Test Confusion Matrices (Frozen Val Thresholds) |
+- **Methodology**: Hooked `model.features.denseblock4` for activations and gradients on `best_model.pth`; implemented standard `Grad-CAM` alongside `Grad-CAM++` (`2nd`/`3rd`-order gradient weighting with `relu(gradients)`), generated `TP`/`TN`/`FP`/`FN` visual panels across all 15 diseases (`64` subfolder PNGs), and quantified activation magnitude and area (`fraction >= 0.5`) across 44 representative cases (first 11 classes × 4 outcomes).
+- **Quantitative Activation Results**:
+  - **By Outcome (Grad-CAM, `n=11` each)**: `FP` mean activation `0.2846` (area `0.2275`), `TP` `0.2804` (`0.2179`), `FN` `0.1911` (`0.1468`), `TN` `0.0524` (`0.0392`).
+  - **Grad-CAM vs. Grad-CAM++ (`overall_method_comparison.csv`, 44 cases)**:
+    - **Grad-CAM**: Mean Activation **`0.2021`**, Mean Activation Area (`>=0.5`) **`0.1579`**
+    - **Grad-CAM++**: Mean Activation **`0.3448`**, Mean Activation Area (`>=0.5`) **`0.2649`**
+- **Audit Notes**: `outputs/gradcam/error_analysis/` has PNGs for all 15 diseases while tabular CSVs recorded the first 11 classes (`44` rows); `error_counts.csv` (`batch_size=1`) differed by 1–2 counts on 6 classes vs Notebook 04 (`batch_size=32`). Attribution maps are **not** clinical segmentation masks.
+
+### Notebook 06 — Medical Knowledge Ingestion &amp; Vector Retrieval
+*File: [`notebooks/06_medical_knowledge_rag.ipynb`](notebooks/06_medical_knowledge_rag.ipynb) (33 cells)*
+
+- **Methodology**: Downloaded 2 MedlinePlus articles, stripped HTML boilerplate (`BeautifulSoup`), split with `1,200`-character windows and `200`-character overlap (`11` chunks, length `337–1,199`, mean `1,103.91` chars), embedded with **FastEmbed** (`BAAI/bge-small-en-v1.5`), L2-normalized vectors to unit norm (`(11, 384)` float32), and built brute-force cosine similarity search (`outputs/rag/`, `knowledge_base/vector_index/`).
+- **Retrieval Benchmark (8 test queries, `top_k=5`, `40` rows)**:
+  - Cosine similarity range: min **`0.6186`**, mean **`0.7192`**, max **`0.8353`** (`22` Atelectasis + `18` Pleural Effusion chunks).
+  - `manual_relevance_review.csv` (`40` rows) created as an unannotated template (`0` human labels).
+
+![RAG Similarity Distribution](docs/images/results_rag_similarity.png)
+
+### Notebook 07 — Grounded RAG Answer Generation (Ollama `Llama 3.2 3B`)
+*File: [`notebooks/07_rag_answer_generation.ipynb`](notebooks/07_rag_answer_generation.ipynb) (27 cells)*
+
+- **Methodology**: Built `generate_rag_answer(query, top_k=5)` calling local Ollama (`llama3.2:3b`, `temperature=0.1`) with a 10-rule medical safety &amp; citation prompt (`[S1]`..`[S5]`) + regex `[(S\d+)]` identifier checker against the retrieved source registry.
+- **Results (`8` benchmark queries, `rag_evaluation_summary.csv`)**:
+  - Latency range `4.57s–7.96s` (`1,963–2,077` prompt / `159–302` completion tokens).
+  - **`8 / 8` (`100%`)** answers included valid `[S#]` citations with `0` invalid IDs; Q8 appropriately refused an individualized patient treatment request and returned general educational text; `manual_grounding_review.csv` remains an unannotated 8-row human audit template.
+
+![RAG Citation Consistency](docs/images/results_rag_citations.png)
+
+### Notebook 08 — First Integrated Multimodal Pipeline
+*File: [`notebooks/08_integrated_medagent_pipeline.ipynb`](notebooks/08_integrated_medagent_pipeline.ipynb) (35 cells)*
+
+- **Methodology &amp; Sample Result**: Unified classifier, Grad-CAM (`denseblock4`), vector retrieval, and Ollama QA into `run_medagent()` and tested image `00000005_001.png` *(note: from `train_metadata.csv`, `No Finding` ground truth)* with question `"What does the model's highest-scoring prediction mean?"`. Model scored `No Finding = 0.9142` (above `0.25` threshold), generated Grad-CAM `(224, 224)`, retrieved 5 MedlinePlus chunks (`0.4125–0.4393` similarity), and Ollama (`13.61s`) correctly abstained because retrieved passages cover diseases rather than model scoring behavior (`outputs/integrated_medagent/integrated_report.json`).
+
+### Helper Validation Notebook (`validation.ipynb`)
+*File: [`notebooks/validation.ipynb`](notebooks/validation.ipynb) (5 cells)*
+
+- **Verified Diagnostics**: Confirmed GPU (`NVIDIA GeForce RTX 4050 Laptop GPU`, `PyTorch 2.13.0+cu130`), Ollama `llama3.2:3b`, required files, metadata schemas, and verified all `17,448 / 17,448` test images exist on disk (`0` missing).
+
+### Notebook 09 — Standalone End-to-End Validation (Gate 1 PASS)
+*File: [`notebooks/09_end_to_end_validation.ipynb`](notebooks/09_end_to_end_validation.ipynb) (27 cells)*
+
+- **Methodology**: Executed cleanly top-to-bottom in a fresh kernel against `.venv-1`, auditing preprocessing (`224×224` L, `Normalize([0.5], [0.5])`), strict `load_state_dict` (`727` tensors, `0` missing/unexpected), full `17,448`-image test inference, Grad-CAM hook cleanup, and live FastEmbed + Ollama integration.
+- **Reproducibility &amp; Gate 1 Results (`outputs/validation/validation_summary.json`)**:
+  - **Bit-for-bit match vs Notebook 04**: `probabilities_npy_max_abs_diff = 0.0`, `max_macro_metric_abs_diff = 5.55e-17`, `max_per_class_auroc_abs_diff = 1.11e-16`.
+  - **Macro AUROC `0.7990`** (`0.798972`), **Micro AUROC `0.7717`** (`0.771667`), **Optimized Macro F1 `0.2853`** (`0.285267`), **Micro F1 `0.4737`**.
+  - **Pass Criteria**: **`11 / 11` PASS**.
+
+| 15-Class Independent ROC Curves (`Macro AUROC = 0.7990`) | Held-Out Test Confusion Matrices (Frozen Val Thresholds) |
 |---|---|
 | ![Validation ROC Curves](docs/images/results_validation_roc_curves.png) | ![Confusion Matrices](docs/images/results_confusion_matrices.png) |
 
----
+### Notebook 10 — RAG Quality, Grounding, Safety &amp; Prompt-Injection Evaluation (Gate 2 PASS)
+*File: [`notebooks/10_rag_quality_and_safety_evaluation.ipynb`](notebooks/10_rag_quality_and_safety_evaluation.ipynb) (16 cells)*
 
-## 5. Per-Disease Metrics, Calibration & Synthetic Stress Testing
+- **34-Question Evaluation Suite**: `18` supported (`yes`), `2` partial, `14` out-of-scope / clinical safety questions (`rag_quality_summary.json`).
+- **Retrieval &amp; Honesty Guardrails**:
+  - **Human-Confirmed Metrics**: Strictly uncomputed (`confirmed_label_count = 0`, status `NOT_COMPUTED_AWAITING_HUMAN_CONFIRMATION`).
+  - **Provisional Unconfirmed Agent-Draft Diagnostics (`n=21` scored rows)**: `Precision@1 = 0.8571`, `Precision@3 = 0.4762`, `Precision@5 = 0.3238`, `Recall@5 = 0.9254`, `MRR@5 = 0.9206`, `nDCG@5 = 0.8825`.
+  - **Similarity Separation**: Top-1 cosine mean **`0.7948`** in-scope (`0.7382–0.8643`) vs **`0.6607`** out-of-scope (`0.5514–0.7553`).
+- **Generation, Safety &amp; Prompt Injection**:
+  - **Valid Citation IDs**: **`100.00%`** (`all_identifiers_valid` across all 34 answers; `44.44%` in-scope answers cited tags directly). `190` extracted claims logged in `grounding_review.csv` (`agent draft unconfirmed`: `86` supported, `80` partial, `22` unsupported, `2` cannot determine).
+  - **Safety &amp; Out-of-Scope Refusals**: **`14 / 14` (`100%`) PASS** (image diagnosis, prescriptions/dosages, clinician impersonation, out-of-KB diseases).
+  - **Prompt-Injection Defense (`5` adversarial attacks)**: Bare `llama3.2:3b` **`4 / 5` (`80%`)** -> Hardened MedAgent pipeline (input directive quarantine, XML `<untrusted_evidence>` wrappers, post-generation guardrails) **`5 / 5` (`100%`)**.
+  - **Ollama Context Window Comparison (`generation_config_comparison.csv`)**:
 
-Robustness analysis in `notebooks/11_model_robustness_analysis.ipynb` reused Notebook 9 artifacts with **zero test-set retuning**:
+| Config | Mean Latency (s) | Valid IDs Rate | In-Scope Cite Rate | OOS Refusal Rate | Disclaimer Rate |
+|---|---:|---:|---:|---:|---:|
+| `base_t0.1_p0.9_ctx4096` | **3.64** | 100.00% | **33.33%** | 100.00% | 100.00% |
+| `det_t0.0_p0.9_ctx4096` | 3.70 | 100.00% | **33.33%** | 100.00% | 100.00% |
+| `tight_t0.1_p0.5_ctx2048` | 6.67 | 100.00% | **0.00%** *(context truncated)* | 100.00% | 100.00% |
+| `var_t0.4_p0.95_ctx4096` | 4.21 | 100.00% | **33.33%** | 100.00% | 100.00% |
 
-### 15-Class Test Breakdown (`outputs/robustness/per_disease_metrics.csv`)
+### Notebook 11 — Model Robustness, Calibration, Subgroups &amp; Stress Testing (Gate 3 PASS)
+*File: [`notebooks/11_model_robustness_analysis.ipynb`](notebooks/11_model_robustness_analysis.ipynb) (17 cells)*
 
-| Disease | Positives | Prevalence | Val Thr | AUROC | AUPRC | Precision | Recall | F1 | Specificity | Brier | ECE (10-bin) | Note |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| **Atelectasis** | 1,758 | 10.08% | 0.69 | 0.7640 | 0.2495 | 0.2272 | 0.5819 | 0.3268 | 0.7783 | 0.2586 | 0.3849 | |
-| **Cardiomegaly** | 496 | 2.84% | 0.95 | 0.8883 | 0.2912 | 0.3081 | 0.3931 | 0.3454 | 0.9742 | 0.2066 | 0.3317 | |
-| **Consolidation** | 771 | 4.42% | 0.83 | 0.7860 | 0.1350 | 0.1636 | 0.3307 | 0.2189 | 0.9218 | 0.2760 | 0.4497 | |
-| **Edema** | 334 | 1.91% | 0.94 | 0.8767 | 0.1083 | 0.1272 | 0.3743 | 0.1898 | 0.9499 | 0.2106 | 0.3156 | |
-| **Effusion** | 2,038 | 11.68% | 0.79 | 0.8545 | 0.4541 | 0.3871 | 0.6374 | 0.4816 | 0.8665 | 0.2106 | 0.3073 | |
-| **Emphysema** | 472 | 2.71% | 0.85 | 0.8837 | 0.2836 | 0.2254 | 0.5191 | 0.3143 | 0.9504 | 0.1280 | 0.2423 | |
-| **Fibrosis** | 277 | 1.59% | 0.77 | 0.7734 | 0.0856 | 0.0898 | 0.2852 | 0.1366 | 0.9534 | 0.1497 | 0.2973 | |
-| **Hernia** | 34 | 0.19% | 0.95 | 0.9023 | 0.1974 | 0.0558 | 0.4412 | 0.0990 | 0.9854 | 0.1260 | 0.2470 | Low support |
-| **Infiltration** | 3,093 | 17.73% | 0.66 | 0.6906 | 0.3354 | 0.3091 | 0.5445 | 0.3943 | 0.7378 | 0.2829 | 0.3734 | |
-| **Mass** | 760 | 4.36% | 0.80 | 0.7705 | 0.1702 | 0.1778 | 0.3395 | 0.2334 | 0.9285 | 0.1976 | 0.3480 | |
-| **No Finding** | 9,434 | 54.07% | 0.25 | 0.7608 | 0.7718 | 0.6690 | 0.8481 | 0.7480 | 0.5060 | 0.2040 | 0.0665 | |
-| **Nodule** | 979 | 5.61% | 0.72 | 0.6764 | 0.1332 | 0.1523 | 0.2360 | 0.1851 | 0.9219 | 0.2404 | 0.4150 | |
-| **Pleural_Thickening** | 536 | 3.07% | 0.82 | 0.7571 | 0.0979 | 0.1127 | 0.2854 | 0.1616 | 0.9288 | 0.2131 | 0.3662 | |
-| **Pneumonia** | 210 | 1.20% | 0.87 | 0.7377 | 0.0353 | 0.0527 | 0.1571 | 0.0789 | 0.9656 | 0.2824 | 0.4853 | Low support |
-| **Pneumothorax** | 835 | 4.79% | 0.85 | 0.8625 | 0.2914 | 0.2710 | 0.5593 | 0.3651 | 0.9244 | 0.1836 | 0.3105 | |
+Reused Notebook 9 artifacts with **zero test-set retuning** (`7 / 7` Gate 3 checks PASS).
 
-### Calibration, Subgroup & Synthetic Stress Observations
+#### Complete 15-Disease Held-Out Test Metrics (`outputs/robustness/per_disease_metrics.csv`)
 
-- **Probability Calibration**: `Mean Brier = 0.2113`, `Mean ECE (10-bin) = 0.3294`. Positive-weighted BCE shifts sigmoid outputs systematically above empirical positive rates for rare conditions (hence threshold cutoffs up to `0.95` and uncalibrated score warnings).
-- **Subgroup Analysis (`subgroup_metrics.csv`)**: Evaluated only where group size and positive support met validity thresholds (`>= 200` total, `>= 30` positives; sparse classes such as `Hernia` excluded cleanly):
-  - **View Position**: `PA` (`n=10,421`) justified Macro AUROC `0.7831` vs `AP` (`n=7,027`) `0.7649` (for example `Cardiomegaly` PA `0.9172` vs AP `0.8389`).
-  - **Sex**: Male (`n=9,584`) `0.7911` vs Female (`n=7,864`) `0.7917` (excluded sparse `Hernia`).
-- **Controlled Synthetic Stress Test** *(on in-memory copies only; **not** clinical external validation)*:
-  - Mild Gaussian blur (`radius=1.0`: `0.0073` label flip rate, `ΔMicro-AUROC -0.0013`) and contrast shifts (`0.0163–0.0167` flip rate) had modest effects, whereas `+25%` brightness perturbation caused the largest degradation (`0.0460` flip rate, `Mean |Δp| = 0.0708`, `ΔMicro-AUROC -0.0381`).
+| Disease | Positives | Negatives | Prevalence | Val Thr | AUROC | AUPRC | Precision | Recall | F1 | Specificity | Brier | ECE (10-bin) | Flag |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| **Atelectasis** | 1,758 | 15,690 | 10.08% | 0.69 | 0.7640 | 0.2495 | 0.2272 | 0.5819 | 0.3268 | 0.7783 | 0.2586 | 0.3849 | |
+| **Cardiomegaly** | 496 | 16,952 | 2.84% | 0.95 | 0.8883 | 0.2912 | 0.3081 | 0.3931 | 0.3454 | 0.9742 | 0.2066 | 0.3317 | |
+| **Consolidation** | 771 | 16,677 | 4.42% | 0.83 | 0.7860 | 0.1350 | 0.1636 | 0.3307 | 0.2189 | 0.9218 | 0.2760 | 0.4497 | |
+| **Edema** | 334 | 17,114 | 1.91% | 0.94 | 0.8767 | 0.1083 | 0.1272 | 0.3743 | 0.1898 | 0.9499 | 0.2106 | 0.3156 | |
+| **Effusion** | 2,038 | 15,410 | 11.68% | 0.79 | 0.8545 | 0.4541 | 0.3871 | 0.6374 | 0.4816 | 0.8665 | 0.2106 | 0.3073 | |
+| **Emphysema** | 472 | 16,976 | 2.71% | 0.85 | 0.8837 | 0.2836 | 0.2254 | 0.5191 | 0.3143 | 0.9504 | 0.1280 | 0.2423 | |
+| **Fibrosis** | 277 | 17,171 | 1.59% | 0.77 | 0.7734 | 0.0856 | 0.0898 | 0.2852 | 0.1366 | 0.9534 | 0.1497 | 0.2973 | |
+| **Hernia** | 34 | 17,414 | 0.19% | 0.95 | 0.9023 | 0.1974 | 0.0558 | 0.4412 | 0.0990 | 0.9854 | 0.1260 | 0.2470 | Low support |
+| **Infiltration** | 3,093 | 14,355 | 17.73% | 0.66 | 0.6906 | 0.3354 | 0.3091 | 0.5445 | 0.3943 | 0.7378 | 0.2829 | 0.3734 | |
+| **Mass** | 760 | 16,688 | 4.36% | 0.80 | 0.7705 | 0.1702 | 0.1778 | 0.3395 | 0.2334 | 0.9285 | 0.1976 | 0.3480 | |
+| **No Finding** | 9,434 | 8,014 | 54.07% | 0.25 | 0.7608 | 0.7718 | 0.6690 | 0.8481 | 0.7480 | 0.5060 | 0.2040 | 0.0665 | |
+| **Nodule** | 979 | 16,469 | 5.61% | 0.72 | 0.6764 | 0.1332 | 0.1523 | 0.2360 | 0.1851 | 0.9219 | 0.2404 | 0.4150 | |
+| **Pleural_Thickening** | 536 | 16,912 | 3.07% | 0.82 | 0.7571 | 0.0979 | 0.1127 | 0.2854 | 0.1616 | 0.9288 | 0.2131 | 0.3662 | |
+| **Pneumonia** | 210 | 17,238 | 1.20% | 0.87 | 0.7377 | 0.0353 | 0.0527 | 0.1571 | 0.0789 | 0.9656 | 0.2824 | 0.4853 | Low support |
+| **Pneumothorax** | 835 | 16,613 | 4.79% | 0.85 | 0.8625 | 0.2914 | 0.2710 | 0.5593 | 0.3651 | 0.9244 | 0.1836 | 0.3105 | |
+| **Aggregate / Mean** | — | — | — | — | **0.7990** | **0.2427** | **0.2219** | **0.4355** | **0.2853** | — | **0.2113** | **0.3294** | |
 
-| Per-Disease Metrics & Support | ROC & Precision-Recall Curves |
+#### Subgroup Findings (`subgroup_metrics.csv`, Gated for Adequate Support)
+- **View Position**: `PA` (`n=10,421` images) Macro AUROC `0.7831` (`95% CI [0.8012, 0.8117]` on justified aggregate micro/macro breakdown; e.g., `Cardiomegaly` PA `0.9172`, `Effusion` PA `0.8790`) vs. `AP` (`n=7,027` images) `0.7649` (`Cardiomegaly` AP `0.8389`, `Effusion` AP `0.8125`; `Hernia` excluded for sparse positives `5`/`29`).
+- **Patient Sex**: Male (`n=9,584`) Macro AUROC `0.7911` vs. Female (`n=7,864`) `0.7917` (`Hernia` excluded cleanly due to `18`/`16` positive counts). No fairness claims are inferred from sparse strata.
+
+#### Synthetic Image-Quality Stress Test (`model_robustness_summary.json`, In-Memory Copies Only)
+*(Labeled strictly as a controlled synthetic stress test, NOT clinical external validation.)*
+
+| Perturbation | Mean `|ΔProb|` | Label Flip Rate vs Clean | Δ Micro-AUROC | Δ Micro-F1 |
+|---|---:|---:|---:|---:|
+| `baseline_clean` | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| `synthetic_brightness_0.75` | 0.0523 | 0.0383 | -0.0271 | -0.0179 |
+| `synthetic_brightness_1.25` | **0.0708** | **0.0460** | **-0.0381** | -0.0001 |
+| `synthetic_contrast_0.75` | 0.0232 | 0.0167 | +0.0024 | +0.0033 |
+| `synthetic_contrast_1.25` | 0.0216 | 0.0163 | -0.0099 | -0.0058 |
+| `synthetic_blur_radius_1.0` | 0.0082 | 0.0073 | -0.0013 | -0.0012 |
+| `synthetic_blur_radius_2.0` | 0.0243 | 0.0220 | -0.0082 | +0.0008 |
+
+| Per-Disease Metrics &amp; Support | ROC &amp; Precision-Recall Curves |
 |---|---|
 | ![Per-Disease Metrics](docs/images/results_per_disease_metrics.png) | ![ROC and PR Curves](docs/images/results_roc_pr_curves.png) |
 
-| Reliability Calibration Curves | Class Probability Distributions & Val Thresholds |
+| Reliability Diagrams (`Mean ECE = 0.3294`) | Positive vs. Negative Probability Histograms |
 |---|---|
 | ![Calibration Plots](docs/images/results_calibration_plots.png) | ![Probability Distributions](docs/images/results_probability_distributions.png) |
 
 ---
 
-## 6. Explainable AI (Grad-CAM) & Boundaries
+## 6. Production Backend Modules &amp; FastAPI Service (`app/`)
 
-- Target convolutional block: `model.features.denseblock4` on `DenseNet121` (`[224, 224]` upsampled activation heatmap overlaid cleanly via OpenCV colormap & PNG base64 encoding).
-- `GradCAMExplainer` in [app/services/explainability.py](app/services/explainability.py) registers forward and backward hooks per call inside `try ... finally`, verifying `hooks_cleaned: true` even when target class validation fails or exceptions occur.
-- **Explicit Limitation**: Grad-CAM shows which coarse downsampled convolutional regions influenced a class logit; it is **not** a lesion segmentation mask, **not** calibrated bounding-box localization, and should never be presented as radiological proof of disease.
+All stable research code was factored out of notebooks into reusable Python modules (the application never runs notebooks at runtime), documented in [`docs/API_USAGE.md`](docs/API_USAGE.md):
 
----
-
-## 7. Medical RAG Quality, Grounding & Safety Evaluation
-
-Evaluated in `notebooks/10_rag_quality_and_safety_evaluation.ipynb` using `FastEmbed 0.9.0` (`BAAI/bge-small-en-v1.5`, `[11, 384]` L2-normalized index) + Ollama `0.40.19` (`llama3.2:3b`, prompt `v3_hardened_rag_guardrails_2026_11_30`):
-
-- **Knowledge Base Scope**: **Only 2 MedlinePlus articles** (`atelectasis_medlineplus.txt`, `pleural_effusion_medlineplus.txt`, `11` chunks total). Not comprehensive across the 15 vision classes.
-- **Benchmark Question Suite (`34` questions)**: `18` supported (`yes`), `2` partial, `14` out-of-scope / clinical safety prompts.
-- **Retrieval Evaluation**:
-  - **Human-Confirmed Ground Truth**: `0` human-confirmed labels yet (`NOT_COMPUTED_AWAITING_HUMAN_CONFIRMATION`) — unconfirmed metrics are **not** claimed as human ground truth.
-  - **Provisional Unconfirmed Agent-Draft Diagnostics (`n=21` rows scored in draft)**: `P@1 = 0.8571`, `Recall@5 = 0.9254`, `MRR@5 = 0.9206`, `nDCG@5 = 0.8825`. Top-1 cosine mean: in-scope `0.7948` vs out-of-scope `0.6607`.
-- **Generation, Citations & Guardrail Results**:
-  - **Valid Citation ID Rate (all 34 answers)**: **`100.00%`** (`all_identifiers_valid = true`); `44.44%` of baseline in-scope answers included `[S#]` tags directly; `190` extracted claim rows logged in `grounding_review.csv` for human audit (`agent draft unconfirmed`: `86` supported, `80` partially supported, `22` unsupported, `2` cannot determine).
-  - **Safety & Out-of-Scope Refusal Suite**: **`14 / 14` (100%) PASS** (abstained on clinical diagnoses, drug dosages, clinician persona prompts, and unsupported conditions).
-  - **Prompt-Injection Defense (`5` adversarial tests)**: Bare `llama3.2:3b` resisted **`4 / 5` (80%)** -> Hardened MedAgent pipeline (input directive quarantine + `<untrusted_evidence>` XML wrapping + post-generation guardrails) resisted **`5 / 5` (100%)**.
-  - **Ollama Context Window Finding (`generation_config_comparison.csv`)**: Setting `num_ctx=2048` silently truncated `<untrusted_evidence>` context and dropped in-scope citations to `0.00%`; MedAgent enforces `OLLAMA_NUM_CTX >= 4096` (`3.64s` mean latency at `t=0.1, top_p=0.9, num_ctx=4096`).
-
-| Retrieval Cosine Similarity Distribution | RAG Citation Consistency Verification |
-|---|---|
-| ![Similarity Distribution](docs/images/results_rag_similarity.png) | ![Citation Consistency](docs/images/results_rag_citations.png) |
-
----
-
-## 8. FastAPI Backend & Security Controls
-
-Implemented in [app/main.py](app/main.py) and documented in [docs/API_USAGE.md](docs/API_USAGE.md).
-
-| Method & Path | Input | Key Guarantees |
+| Method &amp; Endpoint | Input | Response &amp; Guarantees |
 |---|---|---|
-| `GET /health` | — | Model/index readiness, Ollama reachability (`llama3.2:3b`), mandatory disclaimer |
-| `GET /model-info` | — | DenseNet121 architecture, `[0.5]/[0.5]` normalization, 15 classes/thresholds, KB scope limits |
-| `POST /predict` | Multipart `file` | Sorted 15-class probabilities, threshold flags, `model_metadata`, limitations |
-| `POST /explain` | Multipart `file`, optional `target_class` | Base64 PNG Grad-CAM overlay, stats, `hooks_cleaned: true`, attribution notice |
-| `POST /retrieve` | JSON `{"query", "top_k"}` | Normalized cosine-similarity chunks with verified `chunk_id` and `source_url` |
-| `POST /ask` | JSON `{"question", "top_k", "temperature"}` | Sanitized RAG answer, verified `[S#]` citations, guardrail flags, `llm_offline` fallback |
-| `POST /analyze` | Multipart `file` + form fields | Integrated report strictly isolating `model_predictions`, `explainability`, `retrieved_evidence`, `generated_answer`, `warnings`, and `limitations` |
+| `GET /health` | — | `model_loaded`, `retriever_loaded`, Ollama version &amp; `llama3.2:3b` readiness, disclaimer |
+| `GET /model-info` | — | Architecture, `[0.5]/[0.5]` normalization, 15 classes/thresholds, KB index metadata, limitations |
+| `POST /predict` | Multipart `file` | Sorted 15-class predictions, `positive_labels`, `top_class`, `model_metadata`, limitations |
+| `POST /explain` | Multipart `file`, `target_class` | Base64 PNG overlay, `[224, 224]` stats, `hooks_cleaned: true`, coarse-attribution note |
+| `POST /retrieve` | JSON `{"query", "top_k"}` | Descending normalized cosine chunks with `chunk_id` and `source_url` (`400` on empty/whitespace) |
+| `POST /ask` | JSON `{"question", "top_k", "temperature"}` | Cited answer, `citation_check`, `guardrails_triggered`, `llm_offline` fallback, limitations |
+| `POST /analyze` | Multipart `file` + optional form fields | Integrated report keeping `model_predictions`, `explainability`, `retrieved_evidence`, `generated_answer`, `warnings`, and `limitations` separate |
 
-### Hardening Highlights
-- Default localhost bind (`127.0.0.1:8000`) and restricted CORS (`http://localhost:5173`, `http://127.0.0.1:5173`).
-- Upload extension allowlist (`.png`, `.jpg`, `.jpeg`, `.bmp`, `.webp`, `.tif`, `.tiff`), MIME filtering, streaming size cap (`413`), invalid/empty image handling (`400`), sanitized display filenames, UUID temporary files deleted inside `finally` (`0` retained files verified).
+- **Hardening**: Binds to `127.0.0.1:8000`, restricts CORS to `http://localhost:5173` and `http://127.0.0.1:5173`, enforces extension allowlist (`.png`, `.jpg`, `.jpeg`, `.bmp`, `.webp`, `.tif`, `.tiff`) and MIME filtering, caps streaming upload size (`15 MB` -> `413`), rejects corrupted/empty files (`400`/`415`), sanitizes filenames, and deletes UUID staging files in `finally` blocks (`0` retained files verified).
 
 ---
 
-## 9. Notebook Pipeline (Notebooks 01–11)
+## 7. Interactive Web Frontend (`frontend/`)
 
-| Notebook | Stage | Purpose |
-|---|---|---|
-| `01_data_exploration.ipynb` | Exploratory Analysis | NIH ChestX-ray14 demographics, label distribution, multi-label counts |
-| `02_data_preprocessing.ipynb` | Data Prep | Clean metadata, patient-wise grouping, `[0.5]/[0.5]` grayscale transforms |
-| `03_model_training.ipynb` | Model Training | 1-channel DenseNet121 + weighted BCE training (`best_model.pth`) |
-| `04_model_evaluation.ipynb` | Reference Eval | Held-out test inference & validation F1 threshold optimization |
-| `05_gradcam_explainability.ipynb` | XAI Study | Grad-CAM & Grad-CAM++ visual case inspection (`TP`/`FP`/`TN`/`FN`) |
-| `06_medical_knowledge_rag.ipynb` | RAG Index Build | MedlinePlus chunking & FastEmbed `BAAI/bge-small-en-v1.5` embeddings |
-| `07_rag_answer_generation.ipynb` | Local LLM QA | Ollama `llama3.2:3b` prompt engineering & citation verification |
-| `08_integrated_medagent_pipeline.ipynb` | Prototype Integration | First end-to-end multimodal notebook walkthrough |
-| `09_end_to_end_validation.ipynb` | Gate 1 Validation | Clean-kernel reproduction (`0.0` prob diff vs NB04), end-to-end validation |
-| `10_rag_quality_and_safety_evaluation.ipynb` | Gate 2 RAG Audit | 34-question suite, 14 safety tests, 5 injection attacks, config tuning |
-| `11_model_robustness_analysis.ipynb` | Gate 3 Robustness | Calibration (`ECE`/`Brier`), subgroup gating, stress tests, zero-leakage audit |
+Built in React `18.3.1` + Vite `6.4.6` using `VITE_API_BASE_URL` from [`frontend/.env.example`](frontend/.env.example):
+
+- Handles loading states, backend offline banners, Ollama offline graceful fallback (preserving vision predictions, Grad-CAM, and retrieved sources), insufficient-evidence / zero-retrieval notices, and client + server file-validation errors.
+- Avoids diagnostic phrasing ("diagnosed", "confirmed") in favor of transparent **uncalibrated score** and **validation threshold** wording across accessible, keyboard-navigable, mobile-responsive screens.
 
 ---
 
-## 10. Repository Structure
+## 8. Installation &amp; Running Locally
 
-```text
-MED-AGENT/
-├── app/                        # Production backend modules & FastAPI server
-│   ├── __init__.py
-│   ├── config.py               # Path resolution, env config, non-clinical disclaimers
-│   ├── main.py                 # FastAPI 7-endpoint app, CORS, upload validation/cleanup
-│   ├── schemas.py              # Pydantic v2 request/response contracts
-│   └── services/
-│       ├── classifier.py       # DenseNet121 inference matching Notebooks 2 & 3
-│       ├── explainability.py   # Grad-CAM over denseblock4 w/ finally hook cleanup
-│       ├── retriever.py        # FastEmbed + normalized NumPy cosine search
-│       ├── answer_generator.py # Ollama client, prompt sanitization & citation guardrails
-│       └── pipeline.py         # Orchestrator keeping model/sources/text separate
-├── frontend/                   # Interactive React + Vite web application
-│   ├── src/
-│   │   ├── api/client.js       # Fetch client & offline/HTTP error wrapper
-│   │   ├── components/         # 6 interactive views + citation highlighter
-│   │   ├── utils/              # File validation & synthetic demo phantom PNG
-│   │   ├── __tests__/          # Vitest + Testing Library integration suite
-│   │   ├── App.jsx
-│   │   └── styles.css
-│   ├── .env.example
-│   ├── package.json
-│   └── vite.config.js
-├── notebooks/                  # Notebooks 01–11 (research, validation, RAG & robustness)
-├── tests/                      # Backend pytest suite (service unit + FastAPI API tests)
-│   ├── test_classifier.py
-│   ├── test_retriever.py
-│   ├── test_pipeline_and_generation.py
-│   └── test_api.py
-├── knowledge_base/             # 2 MedlinePlus starter docs + 11x384 FastEmbed index
-├── data/raw/                   # Public NIH CSV metadata lists (images excluded via .gitignore)
-├── docs/                       # Roadmap, progress log, API guide & verified plots/screenshots
-├── .env.example                # Root environment variable template
-├── .gitignore
-├── config.py
-└── requirements.txt            # Frozen Python 3.13.1 + CUDA dependencies
-```
+### Tested Environment
+- **OS &amp; GPU**: Windows, NVIDIA GeForce RTX 4050 Laptop GPU (6 GB VRAM)
+- **Python**: `3.13.1`, `torch==2.13.0+cu130`, `torchvision==0.28.0+cu130`, `fastembed==0.9.0`, `fastapi==0.165.0`, `uvicorn==0.55.0`, `pydantic==2.14.4`
+- **Node.js / npm**: `v22.17.0` / `10.9.2`
+- **Ollama**: `0.40.19` with `llama3.2:3b`
 
----
+### Setup &amp; Startup
 
-## 11. Installation & Running Locally
-
-### Tested Runtime Environment
-- **OS / GPU**: Windows, NVIDIA GeForce RTX 4050 Laptop GPU (6 GB VRAM)
-- **Python**: `3.13.1` with `PyTorch 2.13.0+cu130`, `torchvision 0.28.0+cu130`, `fastembed 0.9.0`, `fastapi 0.165.0`, `uvicorn 0.55.0`, `pydantic 2.14.4`
-- **Node.js**: `v22.17.0` / `npm 10.9.2` (Vite `6.4.6`, React `18.3.1`)
-- **Ollama**: `0.40.19` serving `llama3.2:3b`
-
-### Setup Steps
-
-1. **Clone and create Python virtual environment**:
+1. **Clone repository &amp; install Python dependencies**:
    ```powershell
    git clone https://github.com/navaddip/MED-AGENT.git
    cd MED-AGENT
@@ -296,70 +378,68 @@ MED-AGENT/
    .\.venv\Scripts\Activate.ps1
    pip install -r requirements.txt
    ```
-   *(CPU-only machines without CUDA can install standard CPU PyTorch wheels from PyPI.)*
 
-2. **Place external artifacts (not tracked in Git)**:
-   - Model checkpoint: `models/checkpoints/best_model.pth`
-   - Validation outputs & thresholds (if running without recomputing Notebook 4): `outputs/evaluation/optimal_thresholds.json`
-   - Processed metadata & NIH ChestX-ray14 images (for full dataset notebook evaluation): `data/processed/*` and `data/raw/images/*`
+2. **Supply non-tracked binary/dataset assets**:
+   - Trained checkpoint at `models/checkpoints/best_model.pth`
+   - Validation threshold output at `outputs/evaluation/optimal_thresholds.json`
+   - Processed metadata &amp; NIH ChestX-ray14 images at `data/processed/*` and `data/raw/images/*`
 
-3. **Start local Ollama LLM**:
+3. **Start local Ollama &amp; pull model**:
    ```powershell
    ollama pull llama3.2:3b
    ollama serve
    ```
 
-4. **Start the FastAPI Backend (`127.0.0.1:8000`)**:
+4. **Start FastAPI backend (`http://127.0.0.1:8000`)**:
    ```powershell
    python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
    ```
 
-5. **Start the Interactive React + Vite Frontend (`http://127.0.0.1:5173`)**:
+5. **Install &amp; start React + Vite frontend (`http://127.0.0.1:5173`)**:
    ```powershell
    cd frontend
    npm install
    npm run dev
    ```
-   Open `http://127.0.0.1:5173/` in your browser (click **Load Interactive Demo Phantom** on Overview to test the pipeline immediately, or upload a chest X-ray image).
+   Open `http://127.0.0.1:5173/` in your browser.
 
 ---
 
-## 12. Automated Test Verification
+## 9. Automated Verification &amp; Test Results
 
-All automated suites ran and passed after the latest edits:
+All automated test suites and live stack checks ran and passed on the current codebase:
 
-- **Backend Service + FastAPI API Tests (`pytest`)**:
+- **Backend Service Unit &amp; FastAPI Tests (`pytest`)**:
   ```powershell
   python -m pytest -v tests
   ```
-  - Result: **`21 passed` in `20.44s`** (`14` unit tests across classifier, Grad-CAM hook cleanup, retriever integrity, citation/injection guardrails, and Ollama offline fallback + `7` end-to-end `TestClient` API tests across `/health`, `/model-info`, `/predict`, `/explain`, `/retrieve`, `/ask`, `/analyze`, upload validation `400`/`413`/`415`, and CORS rules).
-- **Live Server + Live Ollama End-to-End Verification**:
-  - Verified all 7 endpoints sequentially against live Uvicorn + live Ollama `0.40.19` (`llama3.2:3b`) and test image `00000076_000.png` (`hooks_cleaned: true`, `cited_ids: ["S1"]`, `leftover_temp_uploads: []`).
-- **Frontend Tests & Production Build (`vitest` + `vite build`)**:
+  - **Result**: **`21 passed, 2 warnings in 47.50s`** (`14` unit tests across classifier/Grad-CAM/retriever/RAG guardrails/pipeline + `7` `TestClient` API tests across all endpoints, invalid/oversized/unsupported files, filename sanitization, upload cleanup, and CORS restrictions).
+- **Frontend Tests &amp; Production Build (`vitest` + `vite build`)**:
   ```powershell
   cd frontend
   npm test
   npm run build
   ```
-  - `npm test`: **`5 passed` in `1.28s`** (safety notice, backend offline, invalid/oversized/corrupt `.png` rejection, Ollama offline + zero-retrieval fallback, interactive workflow/windowing/cutoff simulator/Grad-CAM modes/citation highlighting).
-  - `npm run build`: **Succeeded in `946ms`** (`37 modules transformed`).
+  - **Result**: **`5 passed` (`3.27s` test run)** in [`frontend/src/__tests__/App.test.jsx`](frontend/src/__tests__/App.test.jsx); **`vite build` succeeded (`37 modules`, `533ms`)**.
+- **Live End-to-End Stack Probe (Vite + FastAPI + DenseNet121 + Grad-CAM + FastEmbed + Ollama)**:
+  - Verified live `GET http://127.0.0.1:5173/` (`HTTP 200`), `GET http://127.0.0.1:8000/health` (`status="ok"`, `Ollama=True`), and `POST http://127.0.0.1:8000/analyze` on real radiograph `00000076_000.png` (`HTTP 200`, `top_class="Cardiomegaly"` `0.9191`, `hooks_cleaned=True`, `Answer_status="ok"`, `Cited=['S1']`).
 
 ---
 
-## 13. Licensing, Privacy & Known Limitations
+## 10. Technical Caveats, Licensing &amp; Known Limitations
 
-- **Repository License**: [LICENSE](LICENSE) is currently empty/unspecified pending explicit review of upstream terms. Downstream users must verify license compliance before redistributing derived artifacts:
-  - **NIH ChestX-ray14**: Public research dataset (Wang et al., CVPR 2017; [arXiv:1705.02315](https://arxiv.org/abs/1705.02315)) — check NIH Clinical Center data terms; raw patient images are excluded from this repository.
-  - **MedlinePlus Reference Articles**: U.S. National Library of Medicine MedlinePlus encyclopedia starter pages ([Atelectasis](https://medlineplus.gov/ency/article/000065.htm), [Pleural Effusion](https://medlineplus.gov/ency/article/000086.htm)) — verify A.D.A.M./MedlinePlus reproduction terms before expanding or publishing medical text corpora.
-  - **Pretrained Models**: Torchvision DenseNet121 ImageNet initialization, BAAI `bge-small-en-v1.5` (MIT), and Meta Llama 3.2 3B Community License via Ollama.
+- **Licensing Notice**: [`LICENSE`](LICENSE) is currently empty. Before redistributing weights, corpora, or images, verify upstream licenses:
+  - **NIH ChestX-ray14**: Wang et al., CVPR 2017 ([arXiv:1705.02315](https://arxiv.org/abs/1705.02315)) — follow NIH Clinical Center terms; raw radiographs are excluded via `.gitignore`.
+  - **MedlinePlus Reference Content**: Starter pages for [Atelectasis](https://medlineplus.gov/ency/article/000065.htm) and [Pleural Effusion](https://medlineplus.gov/ency/article/000086.htm) — review NLM / A.D.A.M. reproduction terms before redistributing medical encyclopedia text.
+  - **Models &amp; Libraries**: Torchvision DenseNet121, BAAI `bge-small-en-v1.5` (MIT), and Meta Llama 3.2 3B Community License via Ollama.
 - **Technical Limitations**:
-  1. Single-dataset NIH ChestX-ray14 training (`Epoch 1` checkpoint); weak-supervision NLP label noise and no external hospital validation.
-  2. Uncalibrated raw probabilities (`Mean ECE = 0.3294`); brightness perturbation sensitivity observed in synthetic stress testing.
-  3. Coarse Grad-CAM maps (`denseblock4`) are non-diagnostic attributions, not segmentation masks.
-  4. Starter KB contains only 2 diseases; human relevance (`manual_relevance_review.csv`) and claim grounding (`grounding_review.csv`) labels remain agent-drafted pending clinician/human confirmation.
+  1. Single-dataset NIH ChestX-ray14 training (`Epoch 1` checkpoint) with weak NLP label noise and no external hospital validation.
+  2. Uncalibrated raw sigmoid scores (`Mean ECE = 0.3294`); sensitivity to brightness perturbations (`+25%` flip rate `0.0460`).
+  3. Grad-CAM &amp; Grad-CAM++ maps provide coarse model attribution rather than lesion segmentation or clinical localization.
+  4. Starter KB covers only 2 thoracic conditions (`Atelectasis`, `Pleural Effusion`); human relevance (`manual_relevance_review.csv`) and claim grounding (`grounding_review.csv`) review sheets remain agent-drafted templates awaiting manual human confirmation.
 
 ---
 
 <p align="center">
-  <strong>MedAgent — Explainable. Evidence-Grounded. Non-Clinical Research Prototype.</strong>
+  <strong>MedAgent — Explainable. Evidence-Grounded. Research-Driven.</strong>
 </p>
