@@ -85,7 +85,11 @@ def sample_xray_bytes() -> tuple[str, bytes]:
 def api_context(tmp_path_factory: pytest.TempPathFactory):
     base_settings = get_settings()
     temp_upload_dir = tmp_path_factory.mktemp("api_uploads")
-    settings = replace(base_settings)
+    settings = replace(
+        base_settings,
+        ollama_max_retries=1,
+        ollama_retry_backoff_seconds=0.0,
+    )
     object.__setattr__(settings, "upload_temp_dir", temp_upload_dir)
 
     stub = _StubOllamaTransport()
@@ -354,4 +358,33 @@ def test_7_analyze_endpoint_and_cors_headers(api_context, sample_xray_bytes) -> 
     assert resp_evil_cors.status_code == 200
     assert resp_evil_cors.headers.get("access-control-allow-origin") is None
     assert resp_evil_cors.json()["explainability"] is None
+    _assert_no_temp_uploads(temp_dir)
+
+
+def test_8_chat_route_and_gradcam_plusplus(api_context, sample_xray_bytes) -> None:
+    client, stub, temp_dir, _, _ = api_context
+    stub.online = True
+    stub.next_answer = None
+    img_name, img_bytes = sample_xray_bytes
+
+    # POST /chat accepts both `query` and `question`
+    resp_chat = client.post("/chat", json={"query": "What is atelectasis?", "top_k": 4})
+    assert resp_chat.status_code == 200
+    body_chat = resp_chat.json()
+    assert body_chat["status"] == "ok"
+    assert body_chat["citation_check"]["all_identifiers_valid"] is True
+    assert "S1" in body_chat["sources"]
+
+    # POST /explain with method="gradcam++"
+    resp_gpp = client.post(
+        "/explain",
+        files={"file": (img_name, img_bytes, "image/png")},
+        data={"target_class": "Effusion", "method": "gradcam++"},
+    )
+    assert resp_gpp.status_code == 200
+    body_gpp = resp_gpp.json()
+    assert body_gpp["method"] == "Grad-CAM++"
+    assert body_gpp["target_class"] == "Effusion"
+    assert body_gpp["hooks_cleaned"] is True
+    assert base64.b64decode(body_gpp["overlay_base64"]).startswith(b"\x89PNG")
     _assert_no_temp_uploads(temp_dir)

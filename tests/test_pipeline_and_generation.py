@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -172,3 +173,35 @@ def test_pipeline_separates_outputs_handles_offline_and_surfaces_retriever_error
     assert no_idx_report["explainability"] is None
     assert no_idx_report["retrieved_evidence"] == []
     assert any("Retriever unavailable" in w for w in no_idx_report["warnings"])
+
+
+def test_ollama_retries_and_empty_malformed_response_fallback() -> None:
+    calls = {"count": 0}
+    settings = replace(
+        get_settings(),
+        ollama_max_retries=2,
+        ollama_retry_backoff_seconds=0.0,
+    )
+
+    def flaky_then_ok_post(*_args, **_kwargs):
+        calls["count"] += 1
+        if calls["count"] < 2:
+            raise requests.Timeout("transient timeout")
+        return _FakeHttpResponse({
+            "model": "llama3.2:3b",
+            "message": {"content": "Pleural effusion is fluid buildup [S1]. Please consult a qualified clinician."},
+        })
+
+    gen_retry = GroundedAnswerGenerator(settings=settings, http_post=flaky_then_ok_post)
+    res_retry = gen_retry.generate_answer("What is pleural effusion?", _sample_evidence(), allow_offline_fallback=False)
+    assert calls["count"] == 2
+    assert res_retry["status"] == "ok"
+
+    def empty_post(*_args, **_kwargs):
+        return _FakeHttpResponse({"model": "llama3.2:3b", "message": {"content": "   "}})
+
+    gen_empty = GroundedAnswerGenerator(settings=settings, http_post=empty_post)
+    fallback = gen_empty.generate_answer("What is pleural effusion?", _sample_evidence(), allow_offline_fallback=True)
+    assert fallback["status"] == "llm_offline"
+    assert len(fallback["sources"]) == 1
+    assert any("malformed" in w.lower() or "empty" in w.lower() for w in fallback["warnings"])

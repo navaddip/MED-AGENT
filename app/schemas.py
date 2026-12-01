@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 
 class HealthResponse(BaseModel):
@@ -81,6 +81,26 @@ class AskRequest(BaseModel):
     question: str = Field(..., min_length=1, max_length=1000)
     top_k: int = Field(default=5, ge=1, le=20)
     temperature: float | None = Field(default=None, ge=0.0, le=1.0)
+
+
+class ChatRequest(BaseModel):
+    """Flexible chat request accepting either `question` or `query`."""
+
+    question: str | None = Field(default=None, max_length=1000)
+    query: str | None = Field(default=None, max_length=1000)
+    top_k: int = Field(default=5, ge=1, le=20)
+    temperature: float | None = Field(default=None, ge=0.0, le=1.0)
+
+    @model_validator(mode="after")
+    def _ensure_prompt_present(self) -> "ChatRequest":
+        text = self.question if self.question is not None else self.query
+        if text is None or len(text) == 0:
+            raise ValueError("Provide a non-empty 'question' or 'query' field.")
+        return self
+
+    @property
+    def resolved_question(self) -> str:
+        return self.question if self.question is not None else (self.query or "")
 
 
 class CitationValidation(BaseModel):

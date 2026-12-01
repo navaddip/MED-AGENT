@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 import re
 import time
 from datetime import datetime, timezone
@@ -10,6 +11,8 @@ from typing import Any
 import requests
 
 from app.config import Settings, get_settings
+
+logger = logging.getLogger("medagent.rag")
 
 SYSTEM_PROMPT = """You are MedAgent, an educational medical reference AI prototype (NOT a doctor, physician, radiologist, or medical device).
 
@@ -289,21 +292,49 @@ class GroundedAnswerGenerator:
         }
 
         t0 = time.perf_counter()
+        attempts = max(1, 1 + int(getattr(self.settings, "ollama_max_retries", 0)))
+        backoff_s = max(0.0, float(getattr(self.settings, "ollama_retry_backoff_seconds", 0.5)))
+
         try:
-            resp = self._post(
-                f"{self.settings.ollama_base_url}/api/chat",
-                json=payload,
-                timeout=self.settings.ollama_timeout_seconds,
-            )
-            resp.raise_for_status()
-            data = resp.json()
+            data: dict[str, Any] | None = None
+            last_exc: Exception | None = None
+            for attempt in range(attempts):
+                try:
+                    resp = self._post(
+                        f"{self.settings.ollama_base_url}/api/chat",
+                        json=payload,
+                        timeout=self.settings.ollama_timeout_seconds,
+                    )
+                    resp.raise_for_status()
+                    parsed = resp.json()
+                    if not isinstance(parsed, dict):
+                        raise LLMServiceUnavailableError("Ollama returned a malformed non-object JSON payload.")
+                    raw_msg = parsed.get("message")
+                    raw_answer = str(raw_msg.get("content", "")).strip() if isinstance(raw_msg, dict) else ""
+                    if not raw_answer:
+                        raise LLMServiceUnavailableError("Ollama returned an empty message content.")
+                    data = parsed
+                    break
+                except Exception as exc:
+                    last_exc = exc
+                    logger.warning(
+                        "event=ollama_attempt_failed attempt=%d/%d error=%s",
+                        attempt + 1,
+                        attempts,
+                        type(exc).__name__,
+                    )
+                    if attempt + 1 < attempts and backoff_s > 0:
+                        time.sleep(backoff_s * (2**attempt))
+
+            if data is None:
+                raise last_exc if last_exc is not None else LLMServiceUnavailableError("Ollama failed unexpectedly.")
         except Exception as exc:
             if not allow_offline_fallback:
                 raise LLMServiceUnavailableError(
                     f"Ollama LLM service failed or is unreachable at {self.settings.ollama_base_url}: {exc}"
                 ) from exc
             fallback_msg = (
-                "The local LLM generation service (Ollama) is currently offline or unreachable, "
+                "The local LLM generation service (Ollama) is currently offline or returned an unusable response, "
                 "so an automated cited synthesis could not be generated. Review the retrieved reference "
                 "passages directly.\n\n" + SAFE_CLINICAL_FOOTER
             )
@@ -316,21 +347,25 @@ class GroundedAnswerGenerator:
                 "guardrails_triggered": ["ollama_offline_fallback"],
                 "directives_stripped": directives_stripped,
                 "model": None,
-                "warnings": [f"Ollama unavailable ({exc}); returned retrieved sources only."],
+                "warnings": [f"Ollama unavailable or malformed ({exc}); returned retrieved sources only."],
                 "generation_metrics": {"latency_s": round(time.perf_counter() - t0, 3)},
                 "generated_at": datetime.now(timezone.utc).isoformat(),
             }
 
         latency_s = time.perf_counter() - t0
-        raw_answer = str(data.get("message", {}).get("content", "")).strip()
-        if not raw_answer:
-            raise LLMServiceUnavailableError("Ollama returned an empty message content.")
+        raw_answer = str(data["message"]["content"]).strip()
 
         final_answer, citation_check, guard_triggers = apply_rag_guardrails(
             query=query.strip(),
             raw_answer=raw_answer,
             source_registry=source_registry,
             apply_topic_gate=apply_topic_gate,
+        )
+        logger.info(
+            "event=ollama_generation_complete status=ok latency_s=%.3f valid_cites=%s guardrails=%d",
+            latency_s,
+            citation_check["all_identifiers_valid"],
+            len(guard_triggers),
         )
 
         return {

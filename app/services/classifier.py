@@ -56,6 +56,27 @@ def build_inference_transform(
     ])
 
 
+MIN_IMAGE_DIMENSION = 16
+MAX_IMAGE_DIMENSION = 10000
+
+
+def has_valid_image_magic_bytes(raw_bytes: bytes) -> bool:
+    """Verify binary header matches PNG, JPEG, BMP, TIFF, or WebP signatures."""
+    if len(raw_bytes) < 4:
+        return False
+    if raw_bytes.startswith(b"\x89PNG\r\n\x1a\n"):
+        return True
+    if raw_bytes[:3] == b"\xff\xd8\xff":
+        return True
+    if raw_bytes[:2] == b"BM":
+        return True
+    if raw_bytes[:4] in (b"II*\x00", b"MM\x00*"):
+        return True
+    if len(raw_bytes) >= 12 and raw_bytes[:4] == b"RIFF" and raw_bytes[8:12] == b"WEBP":
+        return True
+    return False
+
+
 def resolve_torch_device(device_preference: str = "auto") -> torch.device:
     """Resolve PyTorch execution device cleanly from configuration."""
     pref = (device_preference or "auto").strip().lower()
@@ -165,12 +186,28 @@ class ChestXrayClassifier:
         else:
             raise InvalidImageError(f"Unsupported image input type: {type(source).__name__}")
 
+        if not has_valid_image_magic_bytes(raw_bytes):
+            raise InvalidImageError(
+                "Invalid image header bytes; expected PNG, JPEG, BMP, TIFF, or WebP."
+            )
+
         try:
             with Image.open(io.BytesIO(raw_bytes)) as verify_img:
+                width, height = verify_img.size
+                if width < MIN_IMAGE_DIMENSION or height < MIN_IMAGE_DIMENSION:
+                    raise InvalidImageError(
+                        f"Image dimensions {width}x{height} are below minimum {MIN_IMAGE_DIMENSION}x{MIN_IMAGE_DIMENSION}."
+                    )
+                if width > MAX_IMAGE_DIMENSION or height > MAX_IMAGE_DIMENSION:
+                    raise InvalidImageError(
+                        f"Image dimensions {width}x{height} exceed maximum {MAX_IMAGE_DIMENSION}x{MAX_IMAGE_DIMENSION}."
+                    )
                 verify_img.verify()
             with Image.open(io.BytesIO(raw_bytes)) as loaded_img:
                 return loaded_img.convert("L")
-        except (UnidentifiedImageError, OSError, ValueError) as exc:
+        except InvalidImageError:
+            raise
+        except (UnidentifiedImageError, OSError, ValueError, Image.DecompressionBombError) as exc:
             raise InvalidImageError(f"Invalid or corrupted image content: {exc}") from exc
 
     def preprocess_image(self, image_path: str | Path) -> tuple[torch.Tensor, Image.Image]:

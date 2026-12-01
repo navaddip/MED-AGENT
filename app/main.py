@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 import os
 import re
+import time
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
@@ -26,6 +27,7 @@ from app.schemas import (
     AnalyzeResponse,
     AskRequest,
     AskResponse,
+    ChatRequest,
     ErrorResponse,
     ExplainResponse,
     HealthResponse,
@@ -151,6 +153,20 @@ def create_app(
         allow_methods=["GET", "POST"],
         allow_headers=["Content-Type", "Accept"],
     )
+
+    @fastapi_app.middleware("http")
+    async def _structured_request_log(request: Request, call_next):
+        started = time.perf_counter()
+        response = await call_next(request)
+        elapsed_ms = (time.perf_counter() - started) * 1000.0
+        logger.info(
+            "event=http_request method=%s path=%s status=%d latency_ms=%.1f",
+            request.method,
+            request.url.path,
+            response.status_code,
+            elapsed_ms,
+        )
+        return response
 
     @fastapi_app.exception_handler(UnsupportedFileTypeError)
     async def _unsupported_type_handler(_req: Request, exc: UnsupportedFileTypeError) -> JSONResponse:
@@ -280,12 +296,21 @@ def create_app(
         file: UploadFile = File(...),
         target_class: str | None = Form(default=None),
         target_class_query: str | None = Query(default=None, alias="target_class"),
+        method: str = Form(default="gradcam"),
+        method_query: str | None = Query(default=None, alias="method"),
     ) -> ExplainResponse:
         pipe = _get_pipeline(request)
         chosen_class = target_class if (target_class and target_class.strip()) else target_class_query
+        chosen_method = method_query if (method_query and method_query.strip()) else method
         temp_path, display_name = await _save_validated_upload(file, app_settings)
         try:
-            gcam = await run_in_threadpool(pipe.explainer.generate_gradcam, temp_path, chosen_class)
+            gcam = await run_in_threadpool(
+                pipe.explainer.generate_gradcam,
+                temp_path,
+                chosen_class,
+                None,
+                chosen_method,
+            )
             return ExplainResponse(
                 image_filename=display_name,
                 method=gcam["method"],
@@ -341,6 +366,18 @@ def create_app(
             limitations=[DISCLAIMER_TEXT, KB_LIMITATION_TEXT],
         )
 
+    @fastapi_app.post("/chat", response_model=AskResponse, tags=["RAG"])
+    async def chat(request: Request, payload: ChatRequest) -> AskResponse:
+        """Grounded medical QA chat endpoint accepting `question` or `query`."""
+        return await ask(
+            request,
+            AskRequest(
+                question=payload.resolved_question,
+                top_k=payload.top_k,
+                temperature=payload.temperature,
+            ),
+        )
+
     @fastapi_app.post("/analyze", response_model=AnalyzeResponse, tags=["Integrated"])
     async def analyze(
         request: Request,
@@ -349,6 +386,7 @@ def create_app(
         explain_class: str | None = Form(default=None),
         include_gradcam: bool = Form(default=True),
         top_k: int = Form(default=5, ge=1, le=20),
+        explain_method: str = Form(default="gradcam"),
     ) -> AnalyzeResponse:
         pipe = _get_pipeline(request)
         temp_path, display_name = await _save_validated_upload(file, app_settings)
@@ -361,6 +399,7 @@ def create_app(
                 include_gradcam,
                 top_k,
                 None,
+                explain_method,
             )
             # Never leak internal UUID temporary filename back to caller
             report["input"]["image_filename"] = display_name

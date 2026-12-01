@@ -10,7 +10,12 @@ import pandas as pd
 import pytest
 
 from app.config import get_settings
-from app.services.classifier import ChestXrayClassifier, InvalidImageError, ModelLoadError
+from app.services.classifier import (
+    ChestXrayClassifier,
+    InvalidImageError,
+    ModelLoadError,
+    has_valid_image_magic_bytes,
+)
 from app.services.explainability import GradCAMExplainer, InvalidTargetClassError
 
 
@@ -142,3 +147,50 @@ def test_gradcam_invalid_class_and_hook_cleanup_on_exception(
     assert len(layer._forward_hooks) == 0
     assert len(layer._backward_hooks) == 0
     assert len(layer._backward_pre_hooks) == 0
+
+
+def test_gradcam_plusplus_magic_bytes_and_dimensions(
+    real_classifier: ChestXrayClassifier,
+    sample_test_image_path: tuple[Path, str],
+    tmp_path: Path,
+) -> None:
+    assert has_valid_image_magic_bytes(b"\x89PNG\r\n\x1a\nxxxx") is True
+    assert has_valid_image_magic_bytes(b"%PDF-1.4") is False
+
+    from PIL import Image
+
+    tiny_png = tmp_path / "tiny.png"
+    Image.new("L", (4, 4), color=128).save(tiny_png, format="PNG")
+    with pytest.raises(InvalidImageError, match="below minimum"):
+        real_classifier.predict_image(tiny_png)
+
+    img_path, _ = sample_test_image_path
+    explainer = GradCAMExplainer(real_classifier)
+    out = explainer.generate_gradcam(img_path, target_class="Effusion", method="gradcam++")
+    assert out["method"] == "Grad-CAM++"
+    assert out["heatmap"].shape == (224, 224)
+    assert np.isfinite(out["heatmap"]).all()
+    assert out["hooks_cleaned"] is True
+    layer = real_classifier.model.features.denseblock4
+    assert len(layer._forward_hooks) == 0
+    assert len(layer._backward_hooks) == 0
+    assert len(layer._backward_pre_hooks) == 0
+
+    with pytest.raises(ValueError, match="Unsupported explainability method"):
+        explainer.generate_gradcam(img_path, target_class="Effusion", method="integrated-gradients")
+
+
+def test_preprocessing_matches_validation_transform_audit(
+    real_classifier: ChestXrayClassifier,
+) -> None:
+    import json
+
+    audit = json.loads(
+        (real_classifier.settings.project_root / "outputs" / "validation" / "transform_audit.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert real_classifier.settings.image_size == audit["image_size"]
+    assert list(real_classifier.settings.normalize_mean) == [0.5]
+    assert list(real_classifier.settings.normalize_std) == [0.5]
+    assert "Normalize(mean=[0.5], std=[0.5])" in audit["steps"]

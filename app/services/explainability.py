@@ -22,11 +22,24 @@ class InvalidTargetClassError(ValueError):
 
 
 class GradCAMExplainer:
-    """Computes class-specific Grad-CAM overlays with guaranteed hook cleanup."""
+    """Computes class-specific Grad-CAM and Grad-CAM++ overlays with guaranteed hook cleanup."""
+
+    SUPPORTED_METHODS = {"gradcam": "Grad-CAM", "gradcam++": "Grad-CAM++"}
 
     def __init__(self, classifier: ChestXrayClassifier) -> None:
         self.classifier = classifier
         self.target_layer_name = "model.features.denseblock4"
+
+    @classmethod
+    def normalize_method(cls, method: str | None) -> tuple[str, str]:
+        raw = (method or "gradcam").strip().lower()
+        if raw in ("grad-cam", "grad_cam", "gradcam"):
+            return "gradcam", "Grad-CAM"
+        if raw in ("grad-cam++", "grad_cam++", "gradcam++", "gradcampp"):
+            return "gradcam++", "Grad-CAM++"
+        raise ValueError(
+            f"Unsupported explainability method {method!r}. Expected 'gradcam' or 'gradcam++'."
+        )
 
     def resolve_class_index(self, target_class: str | int) -> tuple[int, str]:
         """Validate and resolve a class name or index against the classifier's disease list."""
@@ -54,12 +67,14 @@ class GradCAMExplainer:
         self,
         image_tensor: torch.Tensor,
         target_class: str | int,
+        method: str = "gradcam",
     ) -> tuple[np.ndarray, float, str, int]:
-        """Compute normalized [0, 1] Grad-CAM heatmap and ALWAYS remove forward/backward hooks."""
+        """Compute normalized [0, 1] Grad-CAM or Grad-CAM++ heatmap and ALWAYS remove hooks."""
         model = self.classifier.model
         if model is None:
             raise ModelLoadError("Classifier model is not loaded.")
 
+        method_key, _display_name = self.normalize_method(method)
         class_idx, class_name = self.resolve_class_index(target_class)
         target_layer = model.features.denseblock4
         activations: dict[str, torch.Tensor] = {}
@@ -88,7 +103,17 @@ class GradCAMExplainer:
 
             act = activations["value"].detach()
             grad = gradients["value"].detach()
-            weights = grad.mean(dim=(2, 3), keepdim=True)
+            if method_key == "gradcam++":
+                grad_sq = grad.pow(2)
+                grad_cube = grad.pow(3)
+                global_sum = act.sum(dim=(2, 3), keepdim=True)
+                denom = 2.0 * grad_sq + global_sum * grad_cube
+                denom = torch.where(denom != 0.0, denom, torch.ones_like(denom))
+                alpha = grad_sq / denom
+                positive_grads = F.relu(grad)
+                weights = (alpha * positive_grads).sum(dim=(2, 3), keepdim=True)
+            else:
+                weights = grad.mean(dim=(2, 3), keepdim=True)
             cam = (weights * act).sum(dim=1, keepdim=True)
             cam = F.relu(cam)
             cam = F.interpolate(
@@ -138,14 +163,16 @@ class GradCAMExplainer:
         image_path: str | Path,
         target_class: str | int | None = None,
         save_overlay_path: str | Path | None = None,
+        method: str = "gradcam",
     ) -> dict[str, Any]:
-        """Generate a validated Grad-CAM heatmap and PNG overlay from an image file."""
+        """Generate a validated Grad-CAM or Grad-CAM++ heatmap and PNG overlay from an image file."""
         image_tensor, gray_pil = self.classifier.preprocess_image(image_path)
         return self.generate_gradcam_from_inputs(
             image_tensor=image_tensor,
             gray_pil=gray_pil,
             target_class=target_class,
             save_overlay_path=save_overlay_path,
+            method=method,
         )
 
     def generate_gradcam_from_inputs(
@@ -154,8 +181,10 @@ class GradCAMExplainer:
         gray_pil: Image.Image,
         target_class: str | int | None = None,
         save_overlay_path: str | Path | None = None,
+        method: str = "gradcam",
     ) -> dict[str, Any]:
-        """Generate Grad-CAM from an already preprocessed tensor and grayscale PIL image."""
+        """Generate Grad-CAM or Grad-CAM++ from an already preprocessed tensor and grayscale PIL image."""
+        method_key, display_name = self.normalize_method(method)
         if target_class is None:
             pred = self.classifier.predict_tensor(image_tensor)
             target_class = pred["top_class"]
@@ -163,6 +192,7 @@ class GradCAMExplainer:
         heatmap, prob, class_name, class_idx = self.compute_heatmap_from_tensor(
             image_tensor=image_tensor,
             target_class=target_class,
+            method=method_key,
         )
         png_bytes = self.render_overlay_png_bytes(gray_pil=gray_pil, heatmap=heatmap)
 
@@ -174,7 +204,7 @@ class GradCAMExplainer:
             saved_path_str = str(out_path)
 
         return {
-            "method": "Grad-CAM",
+            "method": display_name,
             "target_layer": self.target_layer_name,
             "target_class": class_name,
             "class_index": class_idx,

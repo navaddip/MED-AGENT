@@ -12,8 +12,8 @@ DISCLAIMER_TEXT = (
 )
 
 GRADCAM_DISCLAIMER = (
-    "Grad-CAM is a coarse gradient attribution map on model.features.denseblock4, "
-    "not a lesion segmentation mask or proof of clinical localization."
+    "Grad-CAM / Grad-CAM++ are coarse gradient attribution maps on model.features.denseblock4, "
+    "not lesion segmentation masks or proof of clinical localization."
 )
 
 KB_LIMITATION_TEXT = (
@@ -93,6 +93,12 @@ class Settings:
     )
     ollama_timeout_seconds: float = field(
         default_factory=lambda: float(os.getenv("OLLAMA_TIMEOUT", "120.0"))
+    )
+    ollama_max_retries: int = field(
+        default_factory=lambda: int(os.getenv("OLLAMA_MAX_RETRIES", "2"))
+    )
+    ollama_retry_backoff_seconds: float = field(
+        default_factory=lambda: float(os.getenv("OLLAMA_RETRY_BACKOFF", "0.5"))
     )
     ollama_temperature: float = field(
         default_factory=lambda: float(os.getenv("OLLAMA_TEMPERATURE", "0.1"))

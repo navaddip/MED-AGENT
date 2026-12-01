@@ -56,6 +56,7 @@ class MedAgentPipeline:
         include_gradcam: bool = True,
         top_k: int | None = None,
         save_overlay_path: str | Path | None = None,
+        explain_method: str = "gradcam",
     ) -> dict[str, Any]:
         """Run full pipeline while isolating model outputs, retrieved sources, and LLM synthesis."""
         warnings_list: list[str] = []
@@ -63,7 +64,7 @@ class MedAgentPipeline:
         # 1. Classification
         prediction, image_tensor, gray_pil = self.classifier.predict_with_internals(image_path)
 
-        # 2. Grad-CAM Explainability (hooks guaranteed removed in finally)
+        # 2. Grad-CAM / Grad-CAM++ Explainability (hooks guaranteed removed in finally)
         explainability_payload: dict[str, Any] | None = None
         if include_gradcam:
             target_cls = explain_class or prediction["top_class"]
@@ -72,6 +73,7 @@ class MedAgentPipeline:
                 gray_pil=gray_pil,
                 target_class=target_cls,
                 save_overlay_path=save_overlay_path,
+                method=explain_method,
             )
             explainability_payload = {
                 "method": gcam["method"],
