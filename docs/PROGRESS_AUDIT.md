@@ -52,9 +52,9 @@
 ---
 
 ### Phase 4: Testing & Integration (`pytest` + Vitest + Live Verification)
-- [x] **DONE (`skipped: already complete`)** — Unit and API tests covering model load/inference, class/threshold parity, Grad-CAM hook cleanup, RAG retrieval, citation validation, injection blocking, Ollama offline handling, and `TestClient` checks across all 7 existing routes (`tests/test_classifier.py`, `tests/test_retriever.py`, `tests/test_pipeline_and_generation.py`, `tests/test_api.py` — `21 passed`; `frontend/src/__tests__/App.test.jsx` — `5 passed`).
-- [ ] **PARTIAL** — **Additional tests for preprocessing parity, magic bytes/dimensions, `Grad-CAM++`, `/chat`, Ollama retry & malformed output fallback**: Add dedicated test cases in `tests/` and `frontend/src/__tests__/App.test.jsx`.
-- [ ] **MISSING** — **End-to-end smoke script & `docs/INTEGRATION_RESULTS.md`**: Create `scripts/smoke_test.py` (verifying fresh startup, `/health`, `/model-info`, `/predict`, `/explain` for Grad-CAM & Grad-CAM++, `/retrieve`, `/chat` & `/ask`, `/analyze`, and zero leftover temp files without running notebooks) and record real test results in `docs/INTEGRATION_RESULTS.md`.
+- [x] **DONE (`skipped: already complete`)** — Core unit and API tests covering model load/inference, class/threshold parity, Grad-CAM hook cleanup, RAG retrieval, citation validation, injection blocking, Ollama offline handling, and `TestClient` route coverage.
+- [x] **DONE** — **Extended backend & frontend tests**: Expanded suites to `25 passed` in `pytest` (`tests/test_api.py`, `tests/test_classifier.py`, `tests/test_pipeline_and_generation.py`, `tests/test_retriever.py` including magic bytes/dimension bounds, transform parity against `transform_audit.json`, `Grad-CAM++`, `/chat`, and Ollama retry/malformed-response fallback) and `6 passed` in Vitest (`frontend/src/__tests__/App.test.jsx` including `Grad-CAM++` toggle and `chatQuestion`) plus clean `vite build`.
+- [x] **DONE** — **End-to-end smoke script & `docs/INTEGRATION_RESULTS.md`**: Created [scripts/smoke_test.py](file:///c:/Users/HP/MED-AGENT/scripts/smoke_test.py) verifying live `127.0.0.1:8000` (CUDA) + `127.0.0.1:5173` + Ollama `llama3.2:3b` (`PASS` in `19.22s` on `00000076_000.png`, zero leftover uploads, zero notebook execution), re-captured dark-theme screenshots (`docs/images/ui_01..06.png`), and documented exact results in [docs/INTEGRATION_RESULTS.md](file:///c:/Users/HP/MED-AGENT/docs/INTEGRATION_RESULTS.md).
 
 ---
 
