@@ -12,10 +12,10 @@
 
 | Test Module | Tests Passed | What Was Verified |
 | :--- | :---: | :--- |
-| [tests/test_api.py](file:///c:/Users/HP/MED-AGENT/tests/test_api.py) | 8 / 8 | `GET /health`, `GET /model-info`, `POST /predict` + upload validation (`400`/`413`/`415`), `POST /explain`, `POST /retrieve`, `POST /ask` (supported, OOS, offline fallback), `POST /analyze` + CORS origin headers, `POST /chat` alias (`query` & `question`) + `/explain?method=gradcam++` |
-| [tests/test_classifier.py](file:///c:/Users/HP/MED-AGENT/tests/test_classifier.py) | 8 / 8 | Checkpoint loading & 15-class/threshold parity, finite 15-class probabilities matching Notebook 9 reference, missing-checkpoint `ModelLoadError`, corrupt/missing/magic-byte/`<16x16` dimension image errors, `Grad-CAM` & `Grad-CAM++` hook registration & cleanup on both success and exception paths, preprocessing parity with `outputs/validation/transform_audit.json` (`Resize((224,224))`, grayscale `L`, `Normalize(mean=[0.5], std=[0.5])`) |
-| [tests/test_pipeline_and_generation.py](file:///c:/Users/HP/MED-AGENT/tests/test_pipeline_and_generation.py) | 5 / 5 | Citation ID extraction & invalid-ID detection (`[S99]`), prompt-injection passage sanitization & `<untrusted_evidence>` wrapping, offline Ollama graceful fallback (`llm_offline`) and strict raise modes, Ollama exponential retry backoff & empty/malformed payload fallback, integrated pipeline separation & retriever error surfacing |
-| [tests/test_retriever.py](file:///c:/Users/HP/MED-AGENT/tests/test_retriever.py) | 4 / 4 | Descending cosine-similarity passage ranking (`FastEmbed` `BAAI/bge-small-en-v1.5`), empty/invalid query rejection, missing index `IndexNotFoundError`, embedding dimension mismatch `IndexIntegrityError` |
+| [tests/test_api.py](../tests/test_api.py) | 8 / 8 | `GET /health`, `GET /model-info`, `POST /predict` + upload validation (`400`/`413`/`415`), `POST /explain`, `POST /retrieve`, `POST /ask` (supported, OOS, offline fallback), `POST /analyze` + CORS origin headers, `POST /chat` alias (`query` & `question`) + `/explain?method=gradcam++` |
+| [tests/test_classifier.py](../tests/test_classifier.py) | 8 / 8 | Checkpoint loading & 15-class/threshold parity, finite 15-class probabilities matching Notebook 9 reference, missing-checkpoint `ModelLoadError`, corrupt/missing/magic-byte/`<16x16` dimension image errors, `Grad-CAM` & `Grad-CAM++` hook registration & cleanup on both success and exception paths, preprocessing parity with `outputs/validation/transform_audit.json` (`Resize((224,224))`, grayscale `L`, `Normalize(mean=[0.5], std=[0.5])`) |
+| [tests/test_pipeline_and_generation.py](../tests/test_pipeline_and_generation.py) | 5 / 5 | Citation ID extraction & invalid-ID detection (`[S99]`), prompt-injection passage sanitization & `<untrusted_evidence>` wrapping, offline Ollama graceful fallback (`llm_offline`) and strict raise modes, Ollama exponential retry backoff & empty/malformed payload fallback, integrated pipeline separation & retriever error surfacing |
+| [tests/test_retriever.py](../tests/test_retriever.py) | 4 / 4 | Descending cosine-similarity passage ranking (`FastEmbed` `BAAI/bge-small-en-v1.5`), empty/invalid query rejection, missing index `IndexNotFoundError`, embedding dimension mismatch `IndexIntegrityError` |
 
 *Warnings*: Two benign framework deprecation notices (`anyio` `CallSpec2` warning for pytest 10; `starlette.testclient` `httpx2` notice).
 
@@ -61,12 +61,12 @@
 ## 4. Browser Dark-UI Verification & Verification Boundaries
 
 - **Dark UI Screenshots Captured via Headless Edge DevTools (`1440x960`)**:
-  - [ui_01_overview.png](file:///c:/Users/HP/MED-AGENT/docs/images/ui_01_overview.png) (`274,960` bytes)
-  - [ui_02_upload_workbench.png](file:///c:/Users/HP/MED-AGENT/docs/images/ui_02_upload_workbench.png) (`123,826` bytes)
-  - [ui_03_predictions.png](file:///c:/Users/HP/MED-AGENT/docs/images/ui_03_predictions.png) (`200,620` bytes)
-  - [ui_04_gradcam.png](file:///c:/Users/HP/MED-AGENT/docs/images/ui_04_gradcam.png) (`191,108` bytes)
-  - [ui_05_knowledge_qa.png](file:///c:/Users/HP/MED-AGENT/docs/images/ui_05_knowledge_qa.png) (`369,890` bytes)
-  - [ui_06_integrated_report.png](file:///c:/Users/HP/MED-AGENT/docs/images/ui_06_integrated_report.png) (`383,865` bytes)
+  - [ui_01_overview.png](images/ui_01_overview.png) (`274,960` bytes)
+  - [ui_02_upload_workbench.png](images/ui_02_upload_workbench.png) (`123,826` bytes)
+  - [ui_03_predictions.png](images/ui_03_predictions.png) (`200,620` bytes)
+  - [ui_04_gradcam.png](images/ui_04_gradcam.png) (`191,108` bytes)
+  - [ui_05_knowledge_qa.png](images/ui_05_knowledge_qa.png) (`369,890` bytes)
+  - [ui_06_integrated_report.png](images/ui_06_integrated_report.png) (`383,865` bytes)
 - **What Used Mocks / What Was Live**:
   - Ollama offline, retry exhaustion, and empty-JSON fallback paths were verified with mocked `requests` sessions in `tests/test_pipeline_and_generation.py` and `tests/test_api.py` (while live `llama3.2:3b` online execution ran during `scripts/smoke_test.py` and Edge screenshot capture).
   - Frontend tests in `Vitest` stub `globalThis.fetch`; full live browser-to-FastAPI execution was verified via `uvicorn` + `vite preview` + `msedge.exe` CDP walkthrough and `scripts/smoke_test.py`.

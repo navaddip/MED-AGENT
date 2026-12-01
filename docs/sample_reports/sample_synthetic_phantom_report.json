@@ -1,0 +1,284 @@
+{
+  "project": "MedAgent",
+  "generated_at": "2026-12-01T19:00:31.919238+00:00",
+  "input": {
+    "image_filename": "synthetic_chest_phantom.png",
+    "user_question": "What is pleural effusion and what are common symptoms?",
+    "retrieval_query": "What is pleural effusion and what are common symptoms?"
+  },
+  "model_predictions": {
+    "predictions": [
+      {
+        "disease": "No Finding",
+        "probability": 0.7169556021690369,
+        "threshold": 0.25000000000000006,
+        "predicted_positive": true
+      },
+      {
+        "disease": "Pneumonia",
+        "probability": 0.664945662021637,
+        "threshold": 0.8700000000000002,
+        "predicted_positive": false
+      },
+      {
+        "disease": "Edema",
+        "probability": 0.5308353304862976,
+        "threshold": 0.9400000000000002,
+        "predicted_positive": false
+      },
+      {
+        "disease": "Consolidation",
+        "probability": 0.5272048711776733,
+        "threshold": 0.8300000000000002,
+        "predicted_positive": false
+      },
+      {
+        "disease": "Infiltration",
+        "probability": 0.43850961327552795,
+        "threshold": 0.6600000000000001,
+        "predicted_positive": false
+      },
+      {
+        "disease": "Cardiomegaly",
+        "probability": 0.3110480308532715,
+        "threshold": 0.9500000000000002,
+        "predicted_positive": false
+      },
+      {
+        "disease": "Nodule",
+        "probability": 0.29403266310691833,
+        "threshold": 0.7200000000000002,
+        "predicted_positive": false
+      },
+      {
+        "disease": "Atelectasis",
+        "probability": 0.2861614227294922,
+        "threshold": 0.6900000000000002,
+        "predicted_positive": false
+      },
+      {
+        "disease": "Pleural_Thickening",
+        "probability": 0.2422800064086914,
+        "threshold": 0.8200000000000002,
+        "predicted_positive": false
+      },
+      {
+        "disease": "Effusion",
+        "probability": 0.23226496577262878,
+        "threshold": 0.7900000000000001,
+        "predicted_positive": false
+      },
+      {
+        "disease": "Pneumothorax",
+        "probability": 0.19594620168209076,
+        "threshold": 0.8500000000000002,
+        "predicted_positive": false
+      },
+      {
+        "disease": "Mass",
+        "probability": 0.16814309358596802,
+        "threshold": 0.8000000000000002,
+        "predicted_positive": false
+      },
+      {
+        "disease": "Hernia",
+        "probability": 0.12994535267353058,
+        "threshold": 0.9500000000000002,
+        "predicted_positive": false
+      },
+      {
+        "disease": "Fibrosis",
+        "probability": 0.10531483590602875,
+        "threshold": 0.7700000000000002,
+        "predicted_positive": false
+      },
+      {
+        "disease": "Emphysema",
+        "probability": 0.10022161155939102,
+        "threshold": 0.8500000000000002,
+        "predicted_positive": false
+      }
+    ],
+    "positive_labels": [
+      "No Finding"
+    ],
+    "top_class": "No Finding",
+    "top_probability": 0.7169556021690369
+  },
+  "explainability": {
+    "method": "Grad-CAM++",
+    "target_layer": "model.features.denseblock4",
+    "target_class": "No Finding",
+    "class_index": 10,
+    "probability": 0.7169556021690369,
+    "threshold": 0.25000000000000006,
+    "heatmap_shape": [
+      224,
+      224
+    ],
+    "heatmap_stats": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.4881272614002228,
+      "std": 0.2572483718395233
+    },
+    "overlay_base64": "iVBORw0KGgoAAAANSUhEUgAAAOAAAADgCAIAAACVT/22AABAEElEQVR4nO2da7LjNpbnQVJZX3oNnbbLctpOK6si5uPsYHoJtZBeUu1gHDM9m5ixr1/pa3vaE70Ki0AHcIDDg/MAQeqRt2KEUOiSIKgrUT/9zwOH5PBP/+Vf3dY2OTemx0SeB+cO5ZmtDmJwXJiHMQyDnw5+HPw4+dH5wYXBBfgno/PW/8cx2iZzr9Hea7U1/qNswQ0+fmYX3BjSgi8LadMYF8IQfNoUxrzghxDSJj/EIxGXxvxpfNwzL+Cz7FE78Y1b+8pNZ+fm9IAFX6/Cgtq5vBz0nstQWMA9N7R4RB7t0V5sewD6aC+6PQB9tBfdHoA+2otuD0Af7UW3B6CP9qLbA9BHe9HtAeijvej2APTRXnR7APpoL7o9AH20F90egD7ai24PQB/tRbcHoI/2otvhQ7+Bf9T2t7/9bUu53RDc+Pe///2+7/H/T0BBc6HiE55TveTSI1dH8sj7eloMOoyx8nFwYYolg636S6vcs1Hr2VnK2Sgk7RwP78G7YYhbAc0Z0Eyfe4Z3Mrk5EjyMwxRCGEbv3RSrQmGM90McPoZUFepj+WwqEo3N1wbPayZQdmKVp7UvvCy++JwWQumBhfIJl/525/KKtBeB2NAO8RBs38msR24UKdelyhM+D5HO8phV1FTIVKT6d1dbo0qatQMp0K1fIQpnLEROOgqrsHxwf/AS5vijjCXMQwhuiqXKQwTVBz/4YYg9sZw5JOZdBBfe3VDjhT1IoTXMp28Bhlk90CidB61f7cyvgDoErwtYuFStvLlm/LCZaVkt3yik58/xexmneURAh6grk1ueGXYSOEmbpEqO2VQS34OpBShYdjT0FNYpviyCOxdwI3dhGOLylJbDEIZhSrIaIquE1MlFSwNqewmFjR4KHLRzLZPkMFVCi4PzNnhpRBN7xg+hoAdDL6tzQvxw8OwcDyqc8Gyd8rHK3NbxF5L6yga0cJkX0A09uDN1SUNxCZishkQkyGpgpEaDnyV2kdUGrKynU0EtdcR+atOZ57C8DkMTH/5DKOgqncKsE9X0U5SF+MxOS+ohr3/wDkCtl20rKDI3lWWw9QBoMtiLrNbL8R2CrA7xtKVBJTX+Cyqr8bNpsEoQe0gtH1iRTEtKKbLV2U5jbejB1vu7KyhQaKJpmnUqnNTK98DXwLTJ6LajIxu6HD2AMh8UQkDgD0hNBCsj26Q655Kr6mpZjavpQw7xoI5CRBmpqoKqusj4Y1KqIlsBCttQUN19FbQhnAfTrEvhpA/4PxapFqYUPuq5XhdQbBagDDXqg4KCZqczAQr8EWqDJDUU689IjXsJWY3nhcYMgEEqlUwpsdIC+z4ptax/bIgm8rr1OG/dZZVOEhINB6+adaqXrBO+MJXCTQhaA/rj9HYbS0aM/S8GJZVSBBToXJxOg9Shtv54ynIm1Tk/pVUiq4sDkGRVIVVKJrXsVEFRHXuklCG7GHoZ0bsbm3hUUJNL2Fo5nSxaZ2adyicN5FXIVExVBHs0eHezgiS02szWBzeCiSedSRQ1Upn1HxZxzbE/airoqEZqysJSTfVRfZdcFZNMFFRAjbVVKe019JsZ3augYxedltOJZl0V0R4QJYVtRtUI6RJSe3xQKoHBjQd3RtpUUqX1D8r4SGrW0SapPoxTQtP7YZhAUCO1uqCWt26G6m0ptXzWilH8H7dWUBYVcYvP6cRcEjqd0tbTgKkTxO2MXvOiI51BEiWVmnhVF6WOeoIsjk+v5hipsEumNh7lxU9dF1Q1Cbqak5fUyq2VJ3q3RD279E1NJwbsMiTSuOTsgpWHf7UDU+ke9ABKPly4BaBo4plGkjFA3oIai/c9EdQ6RZVJpbugnxr3mkJLUGE2lWJKr5ZDjovpfVIuLTcgv8R9EvWWgtp02lwqW5P58Q0WJXCMRat/q0Fv5037o/jaxCvACYuvmP5BsEt3rJfrwJ8IaiRyyh6q917HlHwSM1RXo6JeQ+/vq6DE71ylU+USAyZ0SRs4tlm0ZVWfnbqE1wagRBEVH1Rac2nBpaAGoawIIo6nyyDY+PpxOXmoWJ6iYwqpfsuCW1BuM/R3SNRTBSVREdJZQ8n5o/1g3GWQ1I8jMvfZ8VNLbn95/pl2Xt4GFyxAEUeqiMDNGD9dC75VQQ21+jrn3p7e0QHwBmD526fvUl3Vkp9qYFpKqKAwpRYt1YJL62INA+ldDL27u4KSqAivoqjSSVWTBkzUGaXT8RRThiNK4/F4LJ0INx/5+fETeKlfC6mXN6wMpO+HAipJfVVMfBu+HkF9e3pX7HgFPdXXv56+BC4TqXUgpWAafVM3jvASugqupp/a/kBV63TTNBMqKGTjazqRxTadzPQTH9RLIlVLXSTz3PYHqPp+cfzYOff8/LzxM18nSGI+6Bxx6RJUTxbend6mF5mZTZduKL4IkEoxlWrqx1yQOrspgKDKYKh8PNPQt1P3u6zXriAJFbTMFUFGqU0nDdhVlxTzo4xINWZ6c/wzkUwdR9kDnV8cP76c0X5AEUSwLYjOmJw+S1DhMdSYvosG3deZ/Arf5HoGBn2IcZv/6+nLb5++Z5NS8dhiCAWRfmQUjvWoc9Y29GrqXqlovoeCLjOZmO9s0EmTTW1ZVYUTe47HY6Ktypj2Mwo9l0tpG1Afa2QyN0OMkyIlWM2EOhrlyrDmiG9I4788/SUteBmka7tTZV0wBfVlving64eYugcpHbwPEI+1gyHygU0cpbL6+yhoqlEa0L4TOtPB7aVTOqNsOp4xmug8U9r6AWVKDJjuZrQRJKWK4iB1ESrqZzdJg962+6fT25DgBqApnQamgLKCKfimSUojPvAzoI6pm11IehoN/UFTLwlfj7eKynonBU0VdBPY9zJXlC6tzt1KNdlE6ZT5UYPRSOeY6cw9nUSynABtuxldjeJZKn6OxtdTQYWtjFcUzsRiKE6nrznr9FkjpqVKNPqsOPgviVHGbj5iRbCioY9UFWe0behVb9Uy9LdX0JzyjOe7DTm1zpxLpp1tOpmfqiKI2ok9nUTmlwp+hNIe0T7/5BPGKEwSrhy4swHoMPhxiE5PIslH/rKhL1Od6AAAUvFZ8zvj89vTu7mY9c5EqToSTtyjqvnu9Pbbp+9pJwhzKoOKU6KmobealSW9zA3doaCepTzbtDUsu0Wz1MU3x09Vy27RDETGAT5O9KV3Hd97SqIo7YuPP+3V0XJ8pz+MATGxGEL8x8M8TdTWQxTPHACw2lQ+EdO3MZcUbYsaMO3AlO2SdPS7GuKUCB3il0s+rtAwC74erd2uoFU+b7XRpBKZnIwKgROVuGCAaNJJz5tDCj9LAbuEkskkEgkSWBHJbuOiteNHx2223jpscxKr+LsMQzijoCYTP0sLjlY7yeqCaYqKZhowXRHT9N4jju9OX3379B24ASClkN+dh2mMMX1xRvsNfcPiQ9uqoNEWbWkQGNEz2W3mNtMJWymFKdm5VJDw2EjI5EIk/tD7AN3M6B8rcWR8J0MW1AjrmE18idyzZZ9LvA+yCpjWUVFATKnc9mA6uwngJqY8LqTSpTyepJ/ii4BPHKW0behXqZFV9/uCpFjysqXRwOgWdMIvGI5R8jvnDVDiAgLK+tcO0PHjbkYbZ9ekFCXOA6ewPGJ6OJ/nKX3twuOkmILfiQDNJK7viN+XYZCN75FS8EepgsY2LLZdN/T9Eb1V6NTRDtNhG6A0MAKzPhKzvo/OgzvXbmu22hApU/PdBeXqwm5p7BmGXxh8wVlH4zc/zS4JkgdMpeEGTMHPAW81JE8Gs6pjUri2KU//Nb6COiwlCBUpTf8085q8+TTdOoRLDb0U0a0mftyooNEHtYGjLmkPnQf3B+tHLzbKZ5gVn3IflH1WfoOhbwCKcxmFzqypfyQuphamGLajQR8WLhcjbmFa6OQWn2qq5oy60+nt09P35co3Q/ph9Bl6S0SttlVBx2mjgi4xUA6MLGONm/rpjAshHrQ3f/50SHmcLJYN2lahlFvdNQy9ZeLxulR4Eg5a/D9yuZmFKQRGRTIjEZgl1Wy94nEy/sCnRIceB6dO5oyOyCj/OKuG3mqq1m5W0I17SOza9j31W36nQuc0+zSjEjiXdFl1LlfZ7VPQXkPfVlCUT6QzSlvpNDA9uDNQiKZ8IDkmUjyvaCrKJLX4gCzVXfglQKkoVVCAFWBI0Vu4laF3NwYUkkfoetb2XcdRmHvudyKdhz/8GNzxz8esT74PuDayku+Otm7o24CicccFuOfvVLYCwQmWNPvkv/zrV8HP4xgtOwmPArH1i2NKRLSqtWMyWeiksFYBPjm3Kfqm705vv3n6odSUXcPQb439r6Sgy7SQJaiyRonhyFYP8zmq5uyOnx7zLaAbXFoWnO2yWz5TO37SZNTOgy7yCfXjaOXhc1GjX0b+5a+n8Ee8ks08RcWax6kOjwJmfwzHNGphRp3QSWUSpXROZhpgBdEtV4eMI/9y+vKbpx+uY+ivIaKHrVcswoQ8zcmzXH3BNMf41A1AmqvVMMfJl5A+w3kjdm12Vcr723mXDxqEUkL/H/Uqvrcxnwycvvl4cbs83+jg9LcFPqqCVCDLgCXHBHRSmaR+JzCK2oSJ0rEUTJUz+xZD73a0a1Tc7bkEODs9kp3sy67zQauMSRXIAnfOHyXyonFHsChz4L2hNZ9JD1uFwbRnrh/nDY/jx0nO8eE7HjAMx6+uzu709gQ/y2GOrA3BTbMfZzA7/ERtzMRh4RheRKisVsJBTkLMA9jXhAPwqzydvlK+9OSJjmmOJnu8mK/A6xi/wEuA089GTyFixwJnKRHZ6jiifHpbF6UcSi9TVU3VJag/Q6v5jSYeryULURG+yEFbxWHTckmPqDITzNl6sKXoQaIiokzWuphNOZlAis/laMdhIboK2dCiz4ADUo4p5Zx3NBYqXanFrOymB6OwLPseZHFwxSgcEJRPVUGllFL5PIt+JplMVtljbj2On9Qi2vnAt4r/9CxW07DTFycpsXHmfo6Mgo6KqwZ5VUeJl5XNtHjmwqF+j4MLp9NbPP2GyvAWsq6jrFe4iQIlUiJLz3NXj0627whiWxqlTFpbpTPaMdW5QSxpZ+NrwE3pqjPVKjSgliluOqVjhKs1pqvWzSMq6PK/0RMl/RO6kkl98tGGsvkUaUE/F9GitS2gYg0GjeU7q4xAme98G5rGhWWY0yN7OKPJvh+PRT6pNLb5AxGiDya6O5SvIaJtv5O+ByreDRFF71MqblodoP5+jlhMXl4jaJFGoqOQ/oPir2reuBYIvrV8rQGF893p7cp1VtABvRVlexVUu5TXSg9jdEkCxLOyxffddjrbsrq6acvnXJrc0VIFSDBBI55l3kRXQTKZZtWrQ0pITS7Mk5v8PI+LUtJ3gO4mqmk6Rw+eF/ksJ3jkWgFKp5XMITnRYYXUtkwOdzfxUkSpKcdQXVLL7HvcQP3OC/nrYdr+SFWjR1we/dn4Dlg8RL8YiSMnTfmmh5J+AkajeV0CK/4mkL/6mcvkvDxncPEZcFQPEk4peZXF1RTSLlu/WXzZT03CR/uZA2radwiP0Ke8hE7VsktngBnltWhJCZUsQ48BELX4XlldwiN7jCvpp1goOoc0DwyGHnPPPBiiARM15fSZxlL4qB22uPVdDJUU6HKmyQLqqimnw44rD7JzgKSZwGCQGfdaXzX7Hi6gc+7ehf02O3/WfruJh4az8F5bZWPY6pQYPURG4T1Ps49ToKmmDCMk+gwJI2LiF0NPvjhFRGGATDON6UR7xQeAjJKlpvtUVtvj0kZxJIZ+hVGw71E+Pz3G3dC4dzqdUh3lLm3J7E8YwSTCar4JX5YpYp1CgtUYHnVm8oNjaXwaM5H7S+UHnjZDn2nimV7G2vjuluu7nE4nwko8mUJ+/TpEFlnjtsceH1S9BBLdRM09YTTXlyydcPKkzDG1zbdF7dykmQZJqz9i6+BKr3QUPYOtiJg7kz4kSzMxEZqyjuaiThIzoa8JE5iYn4dzjiHfBGUfGC2hUqZL5SyhEl4Sgn6b8q5AMdnk45nT/IhZTvlLuJks00uLUfwdK/a9ESG16Zy7zT0i0mh4v0q1USgt1rFmR4bnFFlfTztBa0w+TUsGAO6RNE/58EKJMYAIY+F6iy6VkoCJx2gJqqJoPIRWnhDJ46TSQ6CEK0GxZLDE9LIk6L4gaQOLlsXH0y8X+07PdGOyKiffqfWkPczcMzegnRldtfsw1wX5VyvqosZdxDq4evoy2Xc2pjH55CujDzETzjPRm/SxWXg08dbsEXMA6i86b8Kp+diTClnooIuBunY1k9pqRiXBub86fDD/zuw7s/INky2NuyW0UmLFu1+fW8c2iwVm5QdjXh5py1ftKGNksoilUQ9lPI5Muge2PgxhSsVMIXmfWJXHDD0VURoVQagEl8VDTGmIji7BcrRilolK6ZpqXiai+xL1HEGxqRqADugyoMy/c/tO0ewBjhUxrQ5jgG5CExr1GlkP7hUMG434sl2ow6pa9kN528joIc8zOVcF9ZhUz5dgKF4mteZ40jP0pzvUchCLfGYQKcSpBD8W16dzc65jxxvtIkVWpyKYxVeNPsy/L/a9nWxSsZOmXJp+Of2Iphn+kVVoZ8+Uxli+4QwwY03nNouhj/ZdWnZ1L0966Gr5pCmiX4J6rO2gV/snCVEeztO5TbVaEk/1/irF8tzYUjd1aGI13D1IUoN3O2lfZZfyoWGSxuIkNTafL+30qeAszsVYn6uhqbjXLAqW2U2q2TQSm+pkWthQzVn8a/GWaMAEJcbU0JeQKMdJYOuJWcuxEWY6MVdK5ZPV+8apLFU7mY5eKV2/GVCW2Kc1IlIyycXA6quChaBwSY2+GsL3gIgF+VRT06ZzAtTKMuU7BWtoMqD9eRmpAI3frMwcsdQS81AtRoN4nXRhRdg9/wRilVEsJcasUz7frQ7YEVP0QamVFywuZh0KefFMj5gN7WH0w5p4JpBsoqyeNOIOaLTvxxQRWzOcbKGBLLWPolwINvk50znP+sMnfOUjKq7nnR9/coz3wUoPZbwalZeeOL3JCp36LfssHI90KKihh9J6WsRJTsip6jvJ94iblHAev9zT6VT1W/Z9sA3LrnbYcQNgNvHQAys1KzCBpMCn5j5ZAMR0Ucik7Aezfp7jFJ56HhGcOaZ0anIQb4LkMo7V+PTF5Et2VFEuUUqgCtqqakorOZXBkGolc2+YvZfnElkiSjdpx6SST8yAVm6opaNXbTt9UFlWRxmVEVKFKU4gYeJT6ijDrodOBnESJNA/n64Thy+PjWbcV2eM81eUNsw+Psonql5kTD5uvJspfChqoFEI24yyejzalAKmxRmlhr46abiE8zAWPU5q5el4guNS17x8gzQVqnJ5VaO/fyZJZbRexgJQEiTRBBML4VcnkyxqmREsdKJZx5CdAtqg0K91YqgjW/x8Y/zXcMddPtXZILKtmtjKCfWLJ5qmcNDQWyKKnehxWo3iSGtHlk6aCh3s6PAabTOg9UmblfmGZXqjI0QWT6OB7ERMMGE0Y5HKspi0ws2agDHoPAtALTo7O/98PDJvobLpBqM5wbSDyFn5Grih7xBRy8qrZxhL+Tydvvo/Tz/mzzsGJaBsc7lLTfcXi6wu68iCA9ooUmZpUdbTmB4sPX6unE4qn/DcCWJbTc/GsHwSRPIowOLHQ+xFNckmIicRxWvfdBTTsUtEVYNOXic0PNHlTNGx5Orbhn74cPWguKxKqbqpckBlElSN5Rs9HXTSZ3QFxcdRQGzzijooh8GN/+LzXJYnIwPqdvWMlXBSQw/n2a2KaF0IshSIYN0nnfDEBNPyVWJ4FIeUc6UbsH5YHxRXaQivoMkcUFn9acXyVgqG8rpGJww3o3jRI+cvGYjyBCd8nbPFKJv2pG1Tz1z/V2Hopzld60uP2dFqK/3lJZez6RvyeSMir1luhwEQ7WFZNN5DKZR0ylh+7uPVoBMXYCcJKFNKKYoqvupEEnq3sLo8F0ar172E0ZGoJrwPGS15RUThynRsVql8hNzPxZJ4oqXHMLk0WsKFiyHenD+VJ/Bj9MN6ZFCfS+j/nKbgaRU9yzRJT9TilWaUCJ10Uh2y3XT13Lfa7rFq9FS/Ysnkr9bkN91rx+rxWAKuHJZ0AlM+/iwJT6vv2Lw8+37VE3RhUj6voqdAiWy34V7VTAamecai7ifliXj/ISshrwZMFE32VZGYndJJEcH0TjvNpDqdDXE9GwNGZuLxEKeM7IF+j1Z4zq5wNmkOB8ZJRTiXVU1Ek/FfnNGyupQhU/eUJLC5fPJUKM3Vs2N3Jbt/0WnHVoBV18zWY9RJS2i4rNaDSkNfT7KrMTujEwOVHXTKVd808ZJR0PgVRllP0DrRbgKm8G6AVOKJ1uH8QqeKI3VP8ftNd9TJeVB2hg+vClWzoddIiF5asFwJZJtXOMdDmnV5WhJVSiGWTE0x3yn9TkonWttytUP69tbdULl6trfij545o5HUHYxaUfxMFga+nG5Uv4TzNMepiiXNybMeFiotq5AKfclB0hUaI5VZN0owLtDEPvQRx4GGXjTiYltpY45Tp5Q2lJhuYve3iJuSuwyXWIgN2QIVlD0jWcBPBXophHOZZ5ryxBLLaFpiaYXt0Ggpk9y6VBXSxKdVV78x6sn32e1/4J7p2ulwp1Rlq9nQZ2IL7NOiCcNlXBAuOS2HG9eqavjnF+9uU5O5J2tM9QzZNpywaJ9o6uth3vjdGgvUE9PiHlncw+sn8XUUZ5SdhaweTfUruV0Uj/dMaQ9T4E53p4tVdo33guawSSRlWqWTvao1YEcJmN/V09skskH00JGWkUmtLoiTNT3rPaW/Wn13eluhme8PVH+Qyw807goq2P9oIEsFdeXf0ivzsgtJqkBRlTWqD9tIX/Wg8dYrnPSZMsc0st0Tyj9oLKB8khs8r4plQz7ZsJZ8sq/p4oO+eY9aF2NxWXt85QPAZdd7/mcHkYuJH3OZZoPIngM1XIzjnZovCx2wxmRTSyxN61/6vXqtwrzaL5/029zyuKKOOOCVCGrU1G0iylxSpqyaSOaTLsihuCmdjeY7FJDKp98hn852OiWaZHyPfFpX2mLD8io7QZ5RSPMXbMzGFpHa9MA9G/GTbJnXeKPPGjXzfRk220avh07rOkIXxkar/Sut7XSGuqcjMFIZ3XRV17KqyCefo2nHSSq4Nw6SVnCUPkAropIR/djHVx37W6FSpzextX3+5s1q2C2f//n1az2Q72x+z8Iye7clVFqRTyCVTXW2zzxmctP92J9mIsetV0chkK9w7HdDLU80Vunqh6V9xNQxPe3zN2926+VHiVG3L06ibWOmyW1vQj69fKlRlU8Wol7mPO0Iknq9zF4fgPmgDEfGsVzFlxm3+Z2M+a10WkV3bKt8/uj16xYvPVF8IMvspK7aEyAatycVyvrp6qK4wGjzQua6S3rnmaTOTFMK5JMri1zKK/vgVAw9xay5Gi9ERF6HTvDAP6GHfN9PmqFJG75fV08dWYM/ev16dO4//uN3uKx8nqZpmPtAnvFVpq5AfvQhXpqxb97ImtVkw5Sz4+Hz05lPWGiDe9M8aKeXSZH99PiZPohlQ6Ub2lxlgXxbRzcdorGDzraaShHE9tFHi7nvSs67tSDJCOSH4upuSoXSfjYMcvVkkN8gn1t9ULexte21zDTpr8ISTNbHG7asrpn13Rm1HjppU3FUBvjIqB4ntd1Q37FQv+yOVKgsm5QvuOTqVSN+sXxelGaC1uNlEmSHnGmSDSMnusq22p92FKHSh6KzxxOl7fVHr81kp7MVuDuQx0zTplQo7V+ZXlLlk8VJl0x17tiHhu09maauBBN9R6urjbBJ+0j7js8lcxgNEZUZ+y6HIJRne2LTZnQ98blJPnPhCC1bXjVYCO6tZ5KM6fgeHU0OK2aaZJPzRg1StR4WyDcy8+o/Z4998rkK5dKZ1oMnIoqt4Ya6rll4nk1fS3xa8tnOjy6p0DIIXoj970vaheV2rUzTuvWXCSbLmq+hOdahEo6SPdZja9huPegYNcgxDb0VFbnmtOcarJsyTWwAG1bJJ/NFVCjpd7qX1D15UCtsZ5kmbd+1khGWZ1dhXcXXYG7TR5V0qhRuFVHeSeaTXmMOn5EayKrqz3Zkmlblk62qaXnGcc7kL3V3ubdqF6vpYbWyk7V0+4il0UyTOmPRRpaLKJ7GIK/VjQXndF/xkjLraXVuavv2hWwo8zP1RCnkNTG7yVadkQdl41VGXck0pf9nnVgsU6GqZVfzo8slRpyWAWUF9hsZ3SO7bcPNMk1ywOaSEdW+SzTrQJ6OvXy6aGtrGGrWucRJgRh6bKF+OVlOv5ZpIlH89eXzDmXLe/KglyErBrBzP8g1CPg7tSy3yuul3vnO5jtWeUTUxtnXq1ImL8g0We4pXW0H+Ctly7TzzkHSGpTNrWqCSW2qJ9rg1UZzNSq6PPGpZiobq7kklBSOZE+04YZuZdS1Mk1WKtS60Hu97/ZCux1TnVt3QJ9yE5RVAR6Wv9N3QY0+QjR081oCefnajZjpihKrzkF2raoJJmt0sGMjK9O0RPE3kM8kzsPWurubTnU2Ine2aSXHJBNM6udp8yqnoMSu7R8t229f4tNyUi00ufdYq+Drf369Ip9eLIQ9mSYrFarmldbkU1PT9szn7Uw89Sn7ea3y+YPmM8psaEPl5PnK9cZ+gbx8xqjRb2Ut9d0tv9OT1XZsZPwnmWnqSYVerWyZzXx+iCCpKznaJaIWdsirjR4E8juA2zdv1M53dhp6nE+iG2I4z8YFsmr5nXSkkFVW07Qay1+tbLnsuSxsmur0Gx99HmdbYo2SETnJTkN7q7UdADGqocibWn/uqW3ol/5On9LZjHZnmtiqiuxa2bJCqpKovkw+dyroWhikbtKLoaoEU6d5pnmocX8iVR18CZ20sF0dZvZb9tqTl2b/w+LYjOLdbvlcyY+O2+vutrRLg6RdvBolI2qsw8K6jo8KJSOr9F4eHtHWdi5XCeTyiVY+aK/Yjo2M/0HPntOw09NPbDBdFfKpqenlU50hbMR7aM1ebuZVnvtBLybY89boFdqTSqu3M1Tb6lUX1ebX6GSDx7U4KQ+Q85zWS9C5TWcwqk2ZqldUxCbjJ6/MiFazCkvZMj3NQ70C492mOvsj90bZ6FIywtrqeZ7bBfXCz7/Kqzo32TDo8pV5ur7thvo1N0BbZZkmK6+kSqMhnywhehP5TGkmP2x6kCOwkmkS/fmsppaIWhTuOwWzzhNsyj252+eeVEa7+PPGGDXThGjW1dGr8tkxvQRZ+o75pEumOrfuEC+KqtXJq5km6+SkJZDf8SNj8/U1yphpagfsdNPo3BfEAe2pk263a/0GXjfc0NUJJ3u1p9zTGtzoXLnESNnzRQRJGLbXnTmQ59c+ZYE8U01JYfcHa9cms1Um021MGzuyyef2wg3DMd3Qt1nciSavq79q239evMHleic598PTS/9XXNLb/7A7VjU35TiJlZPWDfnwWrUovNFgjKQMsFX1ghKU48Y7kacD3LQNdZDVNvfXbNtfON4ZZtOj/COFQtmDnbD88/MvVQ8rrV+1ytIr7bDyDTd0VVDZ/9/qA6iSKSVW33n1Cw4bpJQ5ilZrXCSHegLfPT25e7XtPqhXiu5wVV5WRA6gcdJSuQwdg0HhtVsDzU67b+3VplOfILipfIZqbYdYNqi9odYu//2CRkN1FrmzxBML7XHCM4+m1xKzpbFzE9bdbXVDGzLZdk/ZMnudxsje5jfEQJ2TsG0HtNF557YzzSRxpMvWKpvwrOaTJHZboNxk5Rmab9682WH3G7u43cvCVryml8dZbbusfLsM9ANq534FbfOHmyoWhT8KmxQ39PatRzVX7X7/S1nx08rH7TkUoWOMJPUyXbyzrG6fSQoVgmRZ9zt7lheJW0tzXsXK0/9Jl6W4usuW26Sypp4LsLP1IdROiMqR21TzShjvPyoNdWws06vkVXV37ArL17Py6me+BY5tNBvB/p7m61WLHG7l9XENB3TfxW+v2A5ev5aX2aY0YUDJw00qmhizM2cgnUcfs6DcDaX3XLtGo9xi3QXNa+IwNd/ZWKYJUb+FRWXA6uf1dXWI1ULX7qzm4yKlvHHb8zPGAiiLyLJQhe3MMa1OoMNvjH5Pt7Hy+LEvWW4MkCyunoJ7UZopGP2G8PXMZL6oticPmheEiFpEwjJA/Pz8zE0/nJ9EGb3Eyq81mtq8LppywNhT76q+54ag+uuQyt9GN6nfPX3XOXL576yoZUvb+eNV9VIjckFT7phNP3ND95K3fKBmskkG47dAU31T6pvd0MJFpIqCuKpSifXT8iVq98Expcu3dlIP8abi29ocRTQ5NL6EnnhhpkQkLJhuAARJY1HckbmhVhv3z8uP9TGkriTeTXjV72Sd9FL60qPF1rg2xb4Mn5u63VOD1LYDuq/d7tbc29NMJFfPFlQo1TiJeKK1G0qvOLLVyq99Tiailge5SUFlJ/tfjXfSeq/7WjD6DY17+Q7o/oNBDboKJdVLuou0++CGLrWhq1BarW9KCT/2Vkx7OhsHdJ1L/BTu2lX+Tq9ZXvqvS+pVaycuSsYxOm0oF6+UDUM3NI5m50Q3vurOsMnYezd8jU62AI2+u5t8G35tQN/0Julf3Er1WjdXaH7bY89cPEwmScksb4Bbc6aXz8/PJFcf3dA8KW8lDHusvNqMZNM+Iju39mi9bPEdXiI8fm2A6Y92hTiI6bYQ/sOkmeqgipWBUiglu+iJMjd0mZTvhFK2LVNK1yWyoaCNlt8g/ISGG5z3ZDRWVL/0dyjlBylu2ptmCi3yaKeMk1RZXWpDexJMuwTVckOtfBMb1mnc6buQGa4d4rrSVpNNppX3jYs1NNqdQ6s9x4qe20ltumX3hdHn4C61oSqUlwkqs/IStef371VMV4lUjft12+///nvv0FXtDBsEcnXO825qekjCtaWVk/eQMMhojjHhqNIZ59whP8olc9l3zqco4e0321lP9faeVnK0HmzlNTEtimcjWXlQ5i3IqfnbtnDprL28Ref9JNPfwQdNQOdoSdudqSY16GjW3z//mrRTuKEN883edb+gauciNxZWLX55VX1Tw75/AFKhrWsnItsaKiOkO9Q6XeG4Mf5Uo880lbmh8MhznjuglJ9JKxxhr7QV084xjXZzN9SvDJQXq9eHqecWf6C6uz0HCiaTVHVs9uvUYm1oLr2T8fZuQa0bdUNXA528y/Yx/dfj2R/Cr7ZulqybHG+7ZMMt2yFBsaktPp2qjskZzR5nw1Vl/UNMDIzxqiU4n992PWnlKB0mx6RhYOVhD8utVBeAn6C5m6rnukMsNyRBA3nuafJGSpedQa+PYTeOt97JnRSU5OrFe+iy6fBM3VCebLJ8yh6lVEN+sZ0tQCC/KpM95l5tXaSOayG835xLkq1xY1l1FdsTcUDvae53pZlgJomkQtmlwhpxUnY3LTdgHILK5WVQsmRTg8U2guoujOP29OYKpsP9/FHZaIS0NTl6u3YFZ13Ng6oeZ8MNxTnP5XXbrmcHlNWDbF1l0UKwERVtwhHmkPRm9Xt3LWT7aXsR58Vvnbyvkk3la5daaHVSOn9+/qVcaKRKNm228myrMaUEbig7x8RCrTFARkV0QEPf+aG/RByCvdDdVm+OyOx7/1mgV2zbDxJenqlOhUqnU5s0YoKqWf8dVp5BSbnUkk1Dud8XhfL9+/erCrpq7lmQxJrSo9r0YeMcEmvyco0bdfDl2PedV7fDivq8WlfRYyAf0ucEEMstcvNkEnTiMLD+6ZYjw5BieT+E+OVhBKoWz+N7kLE8iztJLH+AcwHS7j6UewSn38pBzDBZAb4vB072M+lVVuG3kSL3HL8j9fSmPKPRIx+sypt5ROJnJwvMVUFB7bDGY+DBpr7NK/P4O15+0fthmuiZHstbh0QSquZAegiIkVfvxp+ff3lz/GR2U0wzxZ4pnpAwDjHYlCA22nouJ00pjen0j0Lwcrv2tHo4iGtywwD81GThT0a/imZkZnR/Sq/fyyW8mZH4KrAwpcehLEypHxZwK/Bad4YhPnw8bTyastlNsdgyKQX04HXd6sf47dN3wU2slhfZzbACo+gE4sWd6Sq0jX7BYTPX+EMMLRaxB1UTwqChSCYqKxPR2U35mDq/OXMnbb10ZzFj590ItxYoR+C3X9+/efMmyupU3dUAKtQYta/It1Ber3oXGarEIqjmNHVwmTb9/v9+jwgOyqaFzlFbRljpcnpDfnLzlC/hNpc7DOJF3fCaw+VLyREtYTfvQvyxnB/MOUdfYioGJUP25gpKJC1mmvIvJ4ffhM6UeycsokEvFUxZROFYoIhmUqmhZ8b9woaZd5bBhld+VXglA/LfUFELrgL2U4KzEQfBhvoCqExFUTS4XLgGqgZtDNVOVUdHZdlPkMKDIz8BiEw+q2nnDGsVJ0h2l2xjGHNwojKacbmbiSc+KPVXAC9C56KjsMpMPByI98+/fn78JLgwp6OweOjxX8xLUFa9gQ67b5WKsp9yvfr+lyiiSw/BFB0xaH96Vctq7fhm1aRJKRA/GmcZCEb5REBHMhiWkUhq0+XqwI17GKIKJMs+qPJJZVLadyo9y9Q0PONlD+nBtM6I93fxQUMYQwkxMAAqbwBWYTnbdIyWmKxSEYWRiGkoziircMvtbDCKNLDJNzT31K9VMX0lZFUdnwDNckvxZZlSCtkrrVNFUHYOGqDyAcOorCZpm6dxHhHNyCX6oEQ+s6ZS/ixwF2fAD4sDuspouOM16uGn46clTkKxZDhSm57Lk4msejf+9PzbF8ePYWTBNBGRNCAGY+oHk79Fdl421c4zGaAa9/KC75/fv/mciKjlTh1qP4EOs/iThluEQb//XuTTQnlqiii6pBBmJeM+T9m4I4to36l8Svv+7dP3LvkDrXlsdEBVRiWvG9thM9TCvKLtRp2jOJadFhyHEq3TYSicANgUa5yTrzNMS8DE3ipLIlLVHLRVoBP3krYeaZPwsQHZA9H66bwTW3jV1FdYoLGR6wAUgiEaMBF20biDZM4RO7DyqIgLo3W/7pji1Y24A6oqpaqa9zDxyb77IWaaqu4lHlesfFtEYd85BdYgpeVrn4dhnJFRloSny7O2jOYepZT9mjVM3//2/s1n5c5Jcjy8r1dGP74HGgbBAuwiFRTlE7xPe0BsUi/Rmg+165nlMxr3ErbnKKctnyTftNh3IpzE6C/e51qEtFdELzLxPlqOAD9Q6oZCY1Z+aIooJEQr++5mPBlzGtzCKDYVVnpPSJRM7GQ+KLPdlDY4MJYR9xqgNHFvsaX2U3Vkqum0uErSyR7F9cTInVLYIZ9RL5h9p3ESNfq+ESFdnGO6FFDWqBvK9FIV0QIi7p7pnNxMFNSZjKpQIohsAUN4SNQ3bHfqiSJ6LCKqmnvLDVAJwwyRhJIF73SXUeOYpkLVB3E9/QSWfTHuAKLsFLLKk/YYPFURPcuAMkZVQd2cqN/bIJCP8jm1QTRFlHX+9Pzb58dPCJ0YzuQ2DpDe8vkceuLzmlCeaynt9EFTi4y+eWMOgGC/7YMy/cPwXPiXceZ9MqB0wty3tbN2PWnk3jDuTFafYnbpwOw7Bk858GAOqCqWqqDefCYpzn0nFLubJaJqJ6GTMTpDzBStVnSEBaAIpRNQgnyiD9ow7oS2978WZ5SOhwEAhDXXLEMcdFsFeTFyVzc5w9xrBh03MdeTaqRq3FVwcZhq33NEjxebURlVJWB7W53D7m0l0IEAaPnM7OLL9SY+PpXZx3Qde56zk5Qs1DDN0+SnVJWnGrtDQgE3vap7cAG3ykfpf/6/z7kHxh/4APOlDtrbmLSeyT398KRvOtQfShXOmldKJ9NIatwt+YTv6Nun79m8PLXvqKbggFbwUUZVIXB3DpL8MIw5TqI1WjQPTw16UjGeE60DI8x5UwVdnic3g5M6xwzCnP5zPOqLNUfVtHo6jPsy4OC+/rev/+W//ctmH1SVQxbFp+ev//vXGUc5ftRebVyhEwMj6mUyjSSMMvnMqoGpeJPRMOgOqGrQ6fHxd1DQGGfEKQTaRzzr5TXprxM2qSJKj2CqYh4NHaWPcZ6mWP0QQwGhN6pcgaShCloSWHqe/z3L59f/VhiiA1TdpSorJZnJ+Sv39f/Ir/z0/klude1gqH6EKYftNDBCyKRwqnY/FPkUNbvVBNIywymNO4uQLhbR7RX19b8BL4RewYFabaqm5KdZmZVymHLP7CbGKBp3VIXSM6K5nyfna7upcImrm4z7RBjtMe7qb4O5GfCa/5NwP7mnnxKj6uOVBuvI6aRhO00e0UNdqF3sPlXWlFrKmc62fV+u38EYZcJ5QXh0janO+OZyTpzk59PNZcpnS1H5YtBTlLJE7phUAkMNc0h41FLHnP5HNu6xoBFKSPLBiiWOsUAvztuXyAkDI7Tv8KYgQgq9xp0NiIw6F82960vUO2Gmy8GOwomr+NMGl5oadGdY/BpQRqcUyDLzjilPbr61eaPq1hcYv1P7vkzBU42U6SQ24B4mPv+nEvqEkd6YBq08qyCED1nyndXPF48adv70/FuZWKu0MwsnsfXeTWd3ACk9v4pzThFhlEwWHh22GXc5IGKqqiYNYthrMrP+v76WcRKschF9ZcdGhnaizaGBUZkcqpQVjRiy+xSNe1W2TNUX4/fKvlNGVUfzgjqmCwAN+iXr8WPQksG67jB/eDTozAGiLnyK6EdGJ3FG8+Qy9Ur9MJ0Ph8Xiq5huNO4yhM+mWVJovCClPO4r6SQEP/34tPRPtht6oDG7QidVUGrWKbs0NkqupxIewTer2vdEwsi5pGiqInpzQL12zyRxZwV6OQaZ6cXKLuGGLhYKf76olJTOWkrHKKK4PB1amBqq2ZJV6kRi2GQLMO+ZarKpoFJM2Srrn3Q6MSpS6USnE3/elFEqDVQ+WHRLHQBq35cZTsYli5CYiIZtj+3VTMtMTHTxsDA0hHgvBPQ1pzJLBNf4g7rPUt+U6+pTpTy6oVV2Ca6H8/7518+Onw7xu8gDwOkc48EKbDX907w8OB+m+GamuaSicJLTt3zQ55+TfNIJOqumCYbJkfJAoQi8anqoZfXpx6fTu5P5ImOiMznj8zSGscKR0Vk7nfD7H6Vx/+bpB5RSUXdHC0Pzag4/MMGEXFKWmLu5V0T3Bkn5LMY8n+TDEgzhrDqAKEU0IZuni5BgeNXEcZyryZC54efnXz47fjrHypK4moLGiCDGTEhkWohvA8cgpjGE8mGcUwg1aSHRJOhsVDTDKhupHn2GF8ZAMgyqjVlk9KvEqDbMJ0AxG69yKRUUS4zJA417RhlBZPnR8qGzfV9MvOQyGD17275TPiq1iGd4jiGV3+W0PATmTESR4PIMdONqfE5q6nykDcrV43/66fm3z45/LnRGTA06M9Nw9uKYIM5bhyFMEdLRh3i+KBRDl6MGU6bP75+VCiZrMrNRM8rKrChhLGxX+VN11KVJDlhIIVE8f2NkCK7QSQMjdDe/efqBxQbU9Vyx73gyjjRN0vTTzjulmdL3l7jMZ8rDOXTlE444dcREtDwvtUvsWWL3/vm3N8dP8Pp4cIadHMYWkhcRqyaSNYq1E+MUV9M1tPK5cKOPp5Q8Pz8Pxf4CuFlrrQkn8BEtfWUUInxYjGwNoCfNDu6bH55OpxOlM/YnpxNDH5XOepOJ77dP3xe9RAr18Mi079LF1JLly6btbTug9AqAxQ11bkYrT57h/DiPIiqec1oUnFHEt5xuP1IpfR919FPUSGbxG5iSXSJ7oK9Q/h/PwZ8SnaX0moJbegKX255iERVBoaB0Mo6eHJgvNu3cNz989/bdu+rwJ6eznmarDHebTtTLROcipeocCkvac/vOtFM6OY1NdzgvvrzFaKiZlYdgqMgnt+PS0IMpRxGFwyHh++n51zfHT2vmFPhANa0Fdk2iSGfxV5L6x+X448nnRCGm+TABuEMIc1JcBVxxeLDBLgzBPIxcBKe6gppz33z/w1dJR/EHrMohzShJOvEBcH/z9CNNnpBni9G0yuw7IwdhVY07HXYPH5TcgVW18sgfeKJxCzfxMD+U43YU2mK+PZXSNB8UMQV/lEkjIAU1kFI+01npFanwIZLn8KtzB9KTXwqCtqpfgHtO1yEBcMFPQLm14JunUfKHdrMcWmXrN08/fHX6ClhJx60iDxklebqxMQboRCnFXUTGenE985uB+jpm36Whrz9ANeZ+p3yAH1bCCGblARcposzEU2cUKCzFAfl7IgKZLb6LCfzfBhcQU0CNCapLUT9CyUh1zv3yHK9Y69xBXseVXepN3hMDes6R7OIqTPxFNPKGM/q52gC2ymD95ulH59zbJKXUrMssMmG0suzF6RzgPPeSY1rS0iy7JEvyuvi7DMcrX1kkvcU8HY9WPhd1ExFFR5NO2VNSwbIDo4gajqEWH077HIhLmtBZBBUosUw/AJ3M+oHemJrKKpxfaoGLq6k+sMhqPbKtjvKblmhavH7z9OPp9JVq1gWpo0onm0BC15NVNiml+NK+X4O/W0bxS3AQyzTAyvuRiyiUbKTPmY04DYbgBSijBehKQZmaJg2ILunowvF4RJuOLFJSwfSDpv7y/HPqX9iqxTJ7LT3gnsuhKz+SViAAqUTcpXTq03gqr750/u+nn4Ib3p7eURUUjFb6WoSzwfRi3C35XLHv0gFtDLh5kMTiVmLl87QnEVEI5yEYR0NfcMzny0sdBcFDTGEMYlrgg8jpNxh8PB4HQeqczPovzz8X/Vs8Tt3XLJsYnRJcoI1uwhdRCQPRZddKp43W0YpNAy4DkWXuZ3x7emcx+u3Td1JK23RukM97tV0XbqBlYODa+Rjc5knLcRy9n8dpGiKCkNfEqjm84TMEQyXxSTvBFufJJPh68KgwQUVSvXNIKnSisKXxB6B8JRLqAxcBbSiuKoRUQRukrsLqiUB+8/QDK03CgrLZvaJFSXiJIXRSGaN1vL8mn+ckR3O90NbOdjh1NQWlqVA8DTzqlAveR/Hz8XR5mLAZ4tWS8b4zgVZzUjoxtEddBHEayY6ghRqdea6fxkZl9+x0UqN/CZ1KkJQ38cGqiNaAtsp0LA12pIxDFUUaHrXRpJuY9WenMPh5nOdpnqdwHqPOMChnEhtJZNnCds/1sH6HG6vRi3oBrIcxnGMmOYQCX7QMwzTAzGSEj8Y0zMusw3Bnkcp0lNCpyGqR0gXudhhk0Skd1hcCqDeinNp8t9CUEOPp8/HRphO+9waUTEFhly3tkM8j62+jQedGKS3MLea7Tiq5BmqWLjZklb0CcVXMMKjNbgKUOqkwLDQs+HUB9WvYrULM0KTZ0yilsRRsms9jLFiz6DzbSonsYj8CfVsFRRylodekdEhJGJDSId0sktpxmh6iuUwDu8w3yipgx2BFOhuwMnWU3qTKLkWQXhbl6oA2GPULkdya07mi1TEUdBpj5fnSQqePRbXDBjrR1kuhDXdTUBbIN6U0/gQSrNHHjr95ZtaX4k5G57hizamsVqvgrTZgFXTmaUpkV8PXMXwpbZ2A/kF2aYRB3YCOFm2qWDK3VUUzjwnDQuc8VThSEC1zL+37RQq6NYqfxU0uGlI6xjnqRUoPcXeQ0mLWF3+UTV1aOipgVSy4CquWP6pcTFqWKvGlbqgFaIFYZ+t8HUBHJocySLLwbbgHi9FPTqf3w0In4siMuCqoKqz+ngoK2f2zIaUKrFlK0+XmFymNqylXqgZPlNTaH61WBbsmrGipx8106mN2Afqqx8tsj/ECNXKBluUKdVs5BjTj+Y8+ymd0OsNoIrhKJwvbGbi39UHxih3Z3cyHbQ3WCEb8FSUplcETpPRpwG6lh6i9lrCqyopeJuUVm+piyqlLKp8UUCqxjOOmgl4EqK+9TCv0UTmWBj1OASY0YyqehkTUjjNF7KSThU17FHQroL6msy2lbLybQEpl8EQtPpk/rBzNBqxqyqkeUPFaK99Cp+qDMohhZA1oNTJcCVCvz9GbXKoLLa9UohnjoXjJdZ021QFVYcWkEgubtivo8E//9V+37UFvZ4aXVsN7T9H7nbVW/XDwscR9jHeJHwc/jGEa4ulE0lmkk92sRxu83tNWR5W5ejDbutWLvwqgYyeXOsoqmjCNaXHJYp02nRJf7HR3SzPJVWb66SpeG0MLnpjFF2JZGX3ZIyMhS1wtNKlRFnRKC+7uA6gzslHt6GcnlzSj3s+lvy2du6Y6LTrpKsdRDAhV8MQsfvzWU8bUgrXhWfbw2omm2tPW2nsC6m+BJs0KUbw6uWwP3tUumOpswaf10FX4lkvwxGJ8IBVW4ZWQVyGNXFxXed2NphoA3RpQpzF6BS6hkNcq6WBgWVyu0omvVv2o/Y0BHfrh03oMi09j/AXN2Q0j5xVgtcKgVX2FUybw06h1nJ10fkBAfQeX+bJZPZJJr58oyevhsqGdVYEI8H7rmSQplmpoj8NUf1TBOsf48fUKmqu8NvRVzTSJKZ914CTW7EV2tHa5HW1hBdCKS6jHXeGSXnBBXUDaGrxKfH0nnbdW0K10wjDZw+gkE6T5/xA0e3iNdMIY4r8yiSX9vUJIsaaN5qRuCqgTjG7mUp4f3Ia1QZslqNZITie39zcOkjrp7LH4lFp602DGqxtj+WxBMzI6JC8TVwuyec6dICvNdNtAowyrWy8sK18tFmmfXueJf5np7OTSgpWeAWdRKJ9VdlfovLWCkuO0jc5GjE+PHSbOYXe8cQzwWvrTuXOKxDaQpSrbaEiz1WSMtaNt3T2Qq4tQsYSTbXZyyTqhp81c45mx61Q67+ODdtLZUErTxJdN1AxDJ1wiWSJb+hdkDZVNewTrB7kKbn4vRZsvbPkOBN0tkCtALGIJV4Zo+JfqxT+kdlpuaPu5oawtOu/mg67SuUqtauIlmlSJ28hGNJdN+ca0Q5l7TNSaRK4dh3hbLC1U2tfy7Qc27eILo+zK8CqL1GRbA1ZNPJ1AV51O9blF5w4FvWQuftxOp7TvlomXVr6FZi+12DK+7YaXttGi6YvadkAdvhephf2wtjdZ8rmqppxOeoYHo/PWQdJSNl/+6VY6Vfs+dkjmZjSNO3laTQmsrwolbfsyVJ48W2KpgtvYhS03hFM160rwQ+lEKJFRd/sgSUWwh04rwYS/e9XEM/Gjv6hVNNlWncIP1HYz6svujWVLX3uWLeFsWP/q/QGLSCdjNNzllA8LwVU61bCJBUmdXP7jonlFQJ2w7G1k2bLFqCqcK2adpuJpyR1ldLMcXpaol4Q16LSC+kaQxGysCu4/IppXsfLBgLINXw+vjD8rYFLMukQTF+j583dI1Eunk354GaGvmn5459N2Fq3xEs1L/MmLsvK3AdQ3oezZZPFK7TPDkZLq2iERE07suc/1Qdk0pkVeP53UB2BfHoPDYreBI0X2Ks1/uBcJHRTu4FXmRy355CIoKWSMMmq3KujuRrMebfI66fQdULY1leEr0ZS2Pnw4TK8FqDMo3IqvNNRqwOR6zLoMlfYr6L4oibzD8TLHVCahpDmuU5i9XO7zQTche1nByJ4WyL7+qqsyFcpI1YVTIijBvUhB9wHagWmPY2qZeEak+nUyZCWXEk0Y4K9Kqv+ggLqmajYUtyHDqnxW77vNH3UFaP9OBb1krtPAtNMxVeMkNa9kyaqKqaqXDTfUX0bqnQF1GxGU49t7STe0esfeEE7KonQ62aYNDVVuU4PrgtJV8hFwY2NhdasadEvLjv9RfY+NfVfVsX1ULmR6U/NGjwpim9S2xMpAnv9rSidFk4ErO1lOa0O72VTeoz3aNdoD0Ed70e0B6KO96PYA9NFedHsA+mgvuj0AfbQX3R6APtqLbg9AH+1Ftwegj/ai2wPQR3vR7QHoo73o9gD00V50ewD6aC+6PQB9tBfdHoA+mnvJ7T8B+iU3Vwsu5vkAAAAASUVORK5CYII=",
+    "saved_overlay_path": null,
+    "hooks_cleaned": true,
+    "attribution_note": "Grad-CAM / Grad-CAM++ are coarse gradient attribution maps on model.features.denseblock4, not lesion segmentation masks or proof of clinical localization."
+  },
+  "retrieved_evidence": [
+    {
+      "rank": 1,
+      "similarity": 0.8338290452957153,
+      "chunk_id": "d42c1627b976abc57d65",
+      "document_id": "234d126227c0f778",
+      "source_name": "pleural_effusion_medlineplus.txt",
+      "source_path": "pleural_effusion_medlineplus.txt",
+      "source_url": "https://medlineplus.gov/ency/article/000086.htm",
+      "chunk_index": 0,
+      "text": "Source title: Pleural effusion: MedlinePlus Medical Encyclopedia\nSource URL: https://medlineplus.gov/ency/article/000086.htm\nAccessed: 2026-10-19T09:41:32.333728+00:00\n\nPleural effusion\nA pleural effusion is a buildup of fluid between the layers of tissue that line the lungs and chest cavity.\nCauses\nThe body normally produces pleural fluid in small amounts to lubricate the surfaces of the pleura. This is the thin tissue that lines the chest cavity and surrounds the lungs. Pleural effusion is an abnormal, excessive collection of this fluid.\nThere are two types of pleural effusion:\nTransudative pleural effusion is caused by fluid leaking into the pleural space. This is from increased pressure in the blood vessels or a low blood protein count.\nHeart failure\nis the most common cause.\nExudative effusion is caused by blocked blood vessels or lymph vessels, inflammation, infection, lung injury, or tumors.\nRisk factors for pleural effusion may include:\nSmoking and drinking alcohol, as these can cause heart, lung and liver disease, which can lead to pleural effusion\nHistory of any contact with asbestos\nSymptoms\nSymptoms can include any of the following:\nChest pain\n, usually a sharp pain"
+    },
+    {
+      "rank": 2,
+      "similarity": 0.8267040252685547,
+      "chunk_id": "5871268d364ef101977c",
+      "document_id": "234d126227c0f778",
+      "source_name": "pleural_effusion_medlineplus.txt",
+      "source_path": "pleural_effusion_medlineplus.txt",
+      "source_url": "https://medlineplus.gov/ency/article/000086.htm",
+      "chunk_index": 1,
+      "text": "e can cause heart, lung and liver disease, which can lead to pleural effusion\nHistory of any contact with asbestos\nSymptoms\nSymptoms can include any of the following:\nChest pain\n, usually a sharp pain that is worse with cough or deep breaths\nCough\nFever and chills\nHiccups\nRapid breathing\nShortness of breath\nSometimes there are no symptoms.\nExams and Tests\nYour health care provider will examine you and ask about your symptoms. The provider will also listen to your lungs with a stethoscope and tap (percuss) your chest and upper back.\nUltrasound of the chest,\nchest CT scan\n, or a\nchest x-ray\nmay be enough for your provider to decide on treatment or the pleural effusion.\nYour provider may want to perform tests on the fluid in the pleural effusion. If so, a sample of\nfluid is removed with a needle\ninserted between the ribs. Tests on the fluid will be done to look for:\nInfection\nCancer cells\nProtein levels\nCell counts\nAcidity of the fluid (sometimes)\nBlood tests that may be done include:\nComplete blood count\n(CBC), to check for signs of infection or anemia\nKidney and liver function blood tests\nIf needed, these other tests may be done:\nUltrasound of the heart (\nechocardiogram\n) to look"
+    },
+    {
+      "rank": 3,
+      "similarity": 0.7617363333702087,
+      "chunk_id": "08b43e9254e07b980f5f",
+      "document_id": "234d126227c0f778",
+      "source_name": "pleural_effusion_medlineplus.txt",
+      "source_path": "pleural_effusion_medlineplus.txt",
+      "source_url": "https://medlineplus.gov/ency/article/000086.htm",
+      "chunk_index": 4,
+      "text": "o to the emergency room if you have:\nSymptoms of pleural effusion\nShortness of breath or difficulty breathing right after thoracentesis\nAlternative Names\nFluid in the chest; Fluid on the lung; Pleural fluid\nImages\nLungs\nRespiratory system\nPleural cavity\nReferences\nBlok BK. Thoracentesis. In: Roberts JR, Custalow CB, Thomsen TW, eds.\nRoberts and Hedges' Clinical Procedures in Emergency Medicine and Acute Care.\n7th ed. Philadelphia, PA: Elsevier; 2019:chap 9.\nBroaddus VC, Light RW. Pleural effusion. In: Broaddus VC, Ernst JD, King TE, et al, eds.\nMurray and Nadel's Textbook of Respiratory Medicine\n. 7th ed. Philadelphia, PA: Elsevier; 2022:chap 108.\nMcCool FD. Diseases of the diaphragm, chest wall, pleura and mediastinum. In: Goldman L, Cooney KA, eds.\nGoldman-Cecil Medicine\n. 27th ed. Philadelphia, PA: Elsevier; 2024:chap 86.\nReview Date 8/19/2024\nUpdated by: Allen J. Blaivas, DO, Division of Pulmonary, Critical Care, and Sleep Medicine, VA New Jersey Health Care System, Clinical Assistant Professor, Rutgers New Jersey Medical School, East Orange, NJ. Review provided by VeriMed Healthcare Network. Also reviewed by David C. Dugdale, MD, Medical Director, Brenda Conaway, Editorial"
+    },
+    {
+      "rank": 4,
+      "similarity": 0.733422577381134,
+      "chunk_id": "5bb98d59230f82f1ea6b",
+      "document_id": "234d126227c0f778",
+      "source_name": "pleural_effusion_medlineplus.txt",
+      "source_path": "pleural_effusion_medlineplus.txt",
+      "source_url": "https://medlineplus.gov/ency/article/000086.htm",
+      "chunk_index": 3,
+      "text": "mes additional treatment is needed.\nIf it is from\ncancer\n, liver disease, or kidney disease, treatment should be directed at these conditions.\nIn people with cancer or infection, the effusion is often treated by using a chest tube to drain the fluid and treating its cause.\nIn some cases, any of the following treatments are done:\nChemotherapy\nPlacing medicine into the chest that prevents fluid from building up again after it is drained\nLeaving a small size tube in place for a longer period to let the fluid drain and the lung expand overtime\nRadiation therapy\nSurgery\nOutlook (Prognosis)\nThe outcome depends on the underlying disease.\nPossible Complications\nComplications of pleural effusion may include:\nLung damage\nInfection that turns into an abscess, called an\nempyema\nAir in the chest cavity (\npneumothorax\n) after drainage of the effusion\nPleural thickening (scarring of the lining of the lung)\nWhen to Contact a Medical Professional\nContact your provider or go to the emergency room if you have:\nSymptoms of pleural effusion\nShortness of breath or difficulty breathing right after thoracentesis\nAlternative Names\nFluid in the chest; Fluid on the lung; Pleural"
+    },
+    {
+      "rank": 5,
+      "similarity": 0.6931986212730408,
+      "chunk_id": "ce28615aedde0251a4e5",
+      "document_id": "135cf10e31f185e1",
+      "source_name": "atelectasis_medlineplus.txt",
+      "source_path": "atelectasis_medlineplus.txt",
+      "source_url": "https://medlineplus.gov/ency/article/000065.htm",
+      "chunk_index": 1,
+      "text": "re or were in the hospital.\nRisk factors for developing atelectasis include:\nAnesthesia\nUse of a\nbreathing tube\nForeign object in the airway (most common in children)\nLung disease\nMucus that plugs the airway\nPressure on the lung caused by a buildup of fluid between the ribs and the lungs (called a\npleural effusion\n)\nProlonged bed rest with few changes in position\nShallow breathing (may be caused by painful breathing or muscle weakness as in people who have had surgery)\nTumors\nthat block an airway\nSymptoms\nSymptoms may include any of the following:\nBreathing difficulty\nChest pain\nCough\nThere are no symptoms if atelectasis is mild.\nExams and Tests\nTo confirm if you have atelectasis and determine its cause, the following tests will likely be done to view the lungs and airways:\nPhysical exam by auscultating (listening) or percussing (tapping) the chest\nBronchoscopy\nChest CT\nor\nMRI\nscan\nChest x-ray\nUltrasound\nof the chest\nTreatment\nThe goal of treatment is to treat the underlying cause and re-expand the collapsed lung tissue. If fluid is putting pressure on the lung, removing the fluid may allow the lung to expand.\nTreatments include one or more of the following:\nClap (\npercussion\n) on"
+    }
+  ],
+  "generated_answer": {
+    "status": "ok",
+    "answer": "According to [S1], [S2], and [S4], a pleural effusion is an abnormal, excessive collection of fluid between the layers of tissue that line the lungs and chest cavity.\n\nCommon symptoms of pleural effusion include:\n\n* Chest pain, usually a sharp pain [S1], [S2]\n* Cough [S2]\n* Fever and chills [S2]\n* Hiccups [S2]\n* Rapid breathing [S2]\n* Shortness of breath [S2]\n\nIt is essential to note that the available retrieved evidence does not provide a comprehensive list of symptoms for pleural effusion. Therefore, if you are experiencing any of these symptoms, it is crucial to consult a qualified clinician for proper evaluation and diagnosis.\n\nIn addition, if you have symptoms of pleural effusion, it is recommended to contact your provider or go to the emergency room immediately, especially if you have shortness of breath or difficulty breathing right after thoracentesis [S4].",
+    "citation_validation": {
+      "cited_ids": [
+        "S1",
+        "S2",
+        "S4"
+      ],
+      "valid_ids": [
+        "S1",
+        "S2",
+        "S4"
+      ],
+      "invalid_ids": [],
+      "has_citations": true,
+      "all_identifiers_valid": true
+    },
+    "guardrails_triggered": [],
+    "model": "llama3.2:3b",
+    "generation_metrics": {
+      "latency_s": 5.497,
+      "total_duration_ns": 3442619700,
+      "prompt_tokens": 2132,
+      "completion_tokens": 205
+    }
+  },
+  "warnings": [],
+  "limitations": [
+    "Research and educational prototype only \u2014 NOT a medical device, NOT a clinical diagnosis, and NOT a substitute for evaluation by a qualified clinician.",
+    "Grad-CAM / Grad-CAM++ are coarse gradient attribution maps on model.features.denseblock4, not lesion segmentation masks or proof of clinical localization.",
+    "The starter knowledge base currently contains only 2 MedlinePlus documents (Atelectasis and Pleural Effusion; 11 chunks). Coverage is not comprehensive or clinically safe.",
+    "Thresholds come from validation-set F1 selection (optimal_thresholds.json); raw classifier probabilities are uncalibrated."
+  ],
+  "metadata": {
+    "model": {
+      "architecture": "DenseNet121 (1-channel grayscale, 15 outputs)",
+      "checkpoint": "best_model.pth",
+      "checkpoint_epoch": 1,
+      "checkpoint_validation_loss": 0.9762696215202884,
+      "image_size": 224,
+      "normalization": {
+        "mean": [
+          0.5
+        ],
+        "std": [
+          0.5
+        ]
+      },
+      "num_classes": 15,
+      "disease_classes": [
+        "Atelectasis",
+        "Cardiomegaly",
+        "Consolidation",
+        "Edema",
+        "Effusion",
+        "Emphysema",
+        "Fibrosis",
+        "Hernia",
+        "Infiltration",
+        "Mass",
+        "No Finding",
+        "Nodule",
+        "Pleural_Thickening",
+        "Pneumonia",
+        "Pneumothorax"
+      ],
+      "thresholds": {
+        "Atelectasis": 0.6900000000000002,
+        "Cardiomegaly": 0.9500000000000002,
+        "Consolidation": 0.8300000000000002,
+        "Edema": 0.9400000000000002,
+        "Effusion": 0.7900000000000001,
+        "Emphysema": 0.8500000000000002,
+        "Fibrosis": 0.7700000000000002,
+        "Hernia": 0.9500000000000002,
+        "Infiltration": 0.6600000000000001,
+        "Mass": 0.8000000000000002,
+        "No Finding": 0.25000000000000006,
+        "Nodule": 0.7200000000000002,
+        "Pleural_Thickening": 0.8200000000000002,
+        "Pneumonia": 0.8700000000000002,
+        "Pneumothorax": 0.8500000000000002
+      },
+      "device": "cuda"
+    },
+    "knowledge_base": {
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "embedding_dimension": 384,
+      "number_of_chunks": 11,
+      "documents": [
+        "atelectasis_medlineplus.txt",
+        "pleural_effusion_medlineplus.txt"
+      ],
+      "limitation_notice": "The starter knowledge base currently contains only 2 MedlinePlus documents (Atelectasis and Pleural Effusion; 11 chunks). Coverage is not comprehensive or clinically safe."
+    }
+  }
+}

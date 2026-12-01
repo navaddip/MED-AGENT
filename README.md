@@ -64,15 +64,17 @@ flowchart TD
         N5
     end
 
-    subgraph Runtime_App["2. Local Production Application (FastAPI + Ollama + React)"]
-        UI["React + Vite Interactive Workstation<br/>6 Views + Synthetic Phantom + Viewport Controls"]
-        API["FastAPI Backend (app/main.py)<br/>7 Endpoints, CORS Allowlist, UUID Upload Cleanup"]
-        SVC["app/services/<br/>Classifier · Grad-CAM (finally cleanup) · Retriever · Ollama Guardrails"]
+    subgraph Runtime_App["2. Local Production Application (FastAPI + Ollama + React Dark UI)"]
+        UI["React + Vite Dark Research Dashboard<br/>6 Views + Synthetic Phantom + Grad-CAM / Grad-CAM++"]
+        API["FastAPI Backend (app/main.py)<br/>8 Endpoints, Magic-Byte/Dimension Guards, UUID Cleanup"]
+        SVC["app/services/<br/>Classifier · Grad-CAM/Grad-CAM++ · Retriever · Ollama Retries &amp; Guardrails"]
         UI <-->|"HTTP / JSON / Multipart"| API
         API <--> SVC
         SVC <-->|"num_ctx=4096"| OLL["Local Ollama<br/>llama3.2:3b"]
     end
 ```
+
+*(Dedicated architecture breakdown: [`docs/architecture.md`](docs/architecture.md); full quantitative results & limitations: [`docs/results_and_limitations.md`](docs/results_and_limitations.md).)*
 
 ---
 
@@ -86,13 +88,14 @@ Below is the complete workspace layout, detailing **every folder and file**, wha
 MED-AGENT/
 ├── app/                     # [TRACKED] Modular Python backend services &amp; FastAPI HTTP server
 ├── data/                    # [PARTIAL] Raw NIH CSV/split lists tracked; images/ &amp; processed/ gitignored
-├── docs/                    # [TRACKED] Project roadmap, progress log, API guide, env snapshot &amp; 14 plots/UI images
-├── frontend/                # [TRACKED*] Interactive React + Vite web application (*node_modules/ &amp; dist/ gitignored)
+├── docs/                    # [TRACKED] Architecture, results/limits, integration report, progress audit, sample reports &amp; 14 visuals
+├── frontend/                # [TRACKED*] Dark React + Vite web application (*node_modules/ &amp; dist/ gitignored)
 ├── knowledge_base/          # [TRACKED] Starter MedlinePlus corpus (2 docs), 11 chunks &amp; (11, 384) FastEmbed vectors
 ├── models/                  # [IGNORED] Trained PyTorch DenseNet121 weights (.pth binaries, ~113 MB total)
 ├── notebooks/               # [TRACKED] Complete notebook series (01–11 + validation helper)
 ├── outputs/                 # [IGNORED] Full raw evaluation arrays, 100+ EDA/Grad-CAM/robustness plots &amp; audit CSVs
-├── tests/                   # [TRACKED] Automated pytest backend unit &amp; FastAPI integration suite (21 tests)
+├── scripts/                 # [TRACKED] Launchers &amp; verification helpers (run_backend.ps1, run_frontend.ps1, check_setup.py, smoke_test.py)
+├── tests/                   # [TRACKED] Automated pytest backend unit &amp; FastAPI integration suite (25 tests)
 ├── tmp/                     # [IGNORED] Runtime staging directory for temporary image uploads (auto-cleaned)
 ├── .venv-1/                 # [IGNORED] Local Python 3.13.1 + CUDA virtual environment (151 packages)
 ├── .env.example             # [TRACKED] Environment variable configuration template
@@ -108,12 +111,13 @@ MED-AGENT/
 
 | Folder | Git Status | Detailed Contents &amp; Purpose |
 |---|---|---|
-| [`app/`](app) | Tracked | Core production application package decoupled from notebooks:<br>• [`app/__init__.py`](app/__init__.py) — Package marker.<br>• [`app/config.py`](app/config.py) — Workspace-relative `Settings` dataclass, env variable overrides (`MEDAGENT_*`, `OLLAMA_*`), disclaimer constants, `[0.5]/[0.5]` transform defaults.<br>• [`app/schemas.py`](app/schemas.py) — Strict Pydantic v2 schemas (`HealthResponse`, `ModelInfoResponse`, `PredictResponse`, `ExplainResponse`, `RetrieveRequest`/`Response`, `AskRequest`/`Response`, `AnalyzeResponse`, `ErrorResponse`).<br>• [`app/main.py`](app/main.py) — FastAPI app factory with lifespan cleanup, CORS allowlist, streaming upload validation (`400`/`413`/`415`), UUID temp cleanup, and 7 endpoints. |
-| [`app/services/`](app/services) | Tracked | Reusable domain services wrapping validated notebook logic:<br>• [`classifier.py`](app/services/classifier.py) — Strict `DenseNet121` loader, 15-class/threshold validator, grayscale preprocessing, `eval()` + `inference_mode()`.<br>• [`explainability.py`](app/services/explainability.py) — `GradCAMExplainer` targeting `model.features.denseblock4` with guaranteed `try ... finally` hook removal and base64 PNG rendering.<br>• [`retriever.py`](app/services/retriever.py) — `MedicalKnowledgeRetriever` validating `(11, 384)` L2-normalized index &amp; querying `BAAI/bge-small-en-v1.5`.<br>• [`answer_generator.py`](app/services/answer_generator.py) — `GroundedAnswerGenerator` managing Ollama timeouts, offline fallback, XML `<untrusted_evidence>` wrapping, directive stripping, `[S#]` validation &amp; OOS/persona blocking.<br>• [`pipeline.py`](app/services/pipeline.py) — `MedAgentPipeline` orchestrator isolating predictions, Grad-CAM, sources, answer prose, warnings, and limitations. |
-| [`tests/`](tests) | Tracked | Automated `pytest` suite (`21 passed`):<br>• [`test_classifier.py`](tests/test_classifier.py) — Model strict loading, NB9 parity check, missing/corrupt image errors, Grad-CAM hook cleanup on normal &amp; error paths.<br>• [`test_retriever.py`](tests/test_retriever.py) — Descending similarity ranking, empty query rejection, missing index &amp; dimension mismatch detection.<br>• [`test_pipeline_and_generation.py`](tests/test_pipeline_and_generation.py) — Citation ID checks, prompt-injection sanitization, Ollama offline fallback, pipeline separation.<br>• [`test_api.py`](tests/test_api.py) — End-to-end `TestClient` suite testing all 7 routes, path-traversal filename sanitization, `.pdf`/0-byte/oversized/corrupt uploads, temp cleanup, and CORS headers. |
-| [`frontend/`](frontend) | Tracked (`src/`, config); Ignored (`node_modules/`, `dist/`) | Interactive React 18 + Vite 6 single-page workstation:<br>• [`package.json`](frontend/package.json), [`vite.config.js`](frontend/vite.config.js), [`.env.example`](frontend/.env.example), [`index.html`](frontend/index.html)<br>• [`src/App.jsx`](frontend/src/App.jsx) &amp; [`src/styles.css`](frontend/src/styles.css) — Main layout, live health/Ollama indicators, 5-step workflow tracker, state orchestration.<br>• [`src/api/client.js`](frontend/src/api/client.js) — Fetch client for all 7 endpoints with offline/HTTP error normalization.<br>• [`src/utils/fileValidation.js`](frontend/src/utils/fileValidation.js) — Extension, MIME, 0-byte, 15 MB cap &amp; binary PNG/JPEG/BMP/WebP/TIFF header checks.<br>• [`src/utils/demoPhantom.js`](frontend/src/utils/demoPhantom.js) — Pure JS 224×224 synthetic phantom PNG generator for non-clinical 1-click demos.<br>• [`src/components/`](frontend/src/components): [`OverviewPanel.jsx`](frontend/src/components/OverviewPanel.jsx), [`UploadPanel.jsx`](frontend/src/components/UploadPanel.jsx), [`PredictionsPanel.jsx`](frontend/src/components/PredictionsPanel.jsx), [`GradCamPanel.jsx`](frontend/src/components/GradCamPanel.jsx), [`KnowledgePanel.jsx`](frontend/src/components/KnowledgePanel.jsx), [`IntegratedReportPanel.jsx`](frontend/src/components/IntegratedReportPanel.jsx), [`CitationText.jsx`](frontend/src/components/CitationText.jsx).<br>• [`src/__tests__/App.test.jsx`](frontend/src/__tests__/App.test.jsx) — Vitest + Testing Library integration suite (`5 passed`). |
+| [`app/`](app) | Tracked | Core production application package decoupled from notebooks:<br>• [`app/__init__.py`](app/__init__.py) — Package marker.<br>• [`app/config.py`](app/config.py) — Workspace-relative `Settings` dataclass, env overrides (`MEDAGENT_*`, `OLLAMA_*`, `OLLAMA_MAX_RETRIES`), disclaimer constants, `[0.5]/[0.5]` transform defaults.<br>• [`app/schemas.py`](app/schemas.py) — Strict Pydantic v2 schemas (`HealthResponse`, `ModelInfoResponse`, `PredictResponse`, `ExplainResponse`, `RetrieveRequest`/`Response`, `AskRequest`, `ChatRequest`, `AskResponse`, `AnalyzeResponse`, `ErrorResponse`).<br>• [`app/main.py`](app/main.py) — FastAPI app factory with lifespan initialization/cleanup, CORS allowlist, structured HTTP latency logging, streaming upload validation (`400`/`413`/`415`), UUID temp cleanup, and 8 endpoints. |
+| [`app/services/`](app/services) | Tracked | Reusable domain services wrapping validated notebook logic:<br>• [`classifier.py`](app/services/classifier.py) — Strict `DenseNet121` loader, 15-class/threshold validator, magic-byte &amp; `[16..10000]` px dimension + decompression-bomb guards, single shared `build_inference_transform()`, `eval()` + `inference_mode()`.<br>• [`explainability.py`](app/services/explainability.py) — `GradCAMExplainer` supporting `gradcam` and `gradcam++` on `model.features.denseblock4` with guaranteed `try ... finally` hook removal and base64 PNG rendering.<br>• [`retriever.py`](app/services/retriever.py) — `MedicalKnowledgeRetriever` validating `(11, 384)` L2-normalized index &amp; querying `BAAI/bge-small-en-v1.5`.<br>• [`answer_generator.py`](app/services/answer_generator.py) — `GroundedAnswerGenerator` managing Ollama exponential backoff retries, offline/malformed-response fallback, XML `<untrusted_evidence>` wrapping, directive stripping, `[S#]` validation &amp; OOS/persona blocking.<br>• [`pipeline.py`](app/services/pipeline.py) — `MedAgentPipeline` orchestrator isolating predictions, Grad-CAM/Grad-CAM++, sources, answer prose, warnings, and limitations. |
+| [`scripts/`](scripts) | Tracked | Cross-check &amp; local startup automation:<br>• [`scripts/check_setup.py`](scripts/check_setup.py) — Verifies Python packages, checkpoint, thresholds, index shape, frontend manifest, and Ollama reachability.<br>• [`scripts/run_backend.ps1`](scripts/run_backend.ps1) — Runs setup verification and starts Uvicorn on `127.0.0.1:8000`.<br>• [`scripts/run_frontend.ps1`](scripts/run_frontend.ps1) — Ensures `node_modules` exist and runs Vite dev/preview server on `127.0.0.1:5173`.<br>• [`scripts/smoke_test.py`](scripts/smoke_test.py) — Live end-to-end HTTP smoke suite checking frontend HTML, CORS, GPU inference, `Grad-CAM` &amp; `Grad-CAM++`, `/retrieve`, `/chat`, `/ask` OOS refusal, `/analyze`, `400` corrupt rejection, and `0` leftover uploads. |
+| [`tests/`](tests) | Tracked | Automated `pytest` suite (`25 passed`):<br>• [`test_classifier.py`](tests/test_classifier.py) — Model strict loading, NB9 &amp; `transform_audit.json` parity checks, missing/corrupt/magic-byte/dimension image errors, `Grad-CAM` &amp; `Grad-CAM++` hook cleanup on normal &amp; error paths.<br>• [`test_retriever.py`](tests/test_retriever.py) — Descending similarity ranking, empty query rejection, missing index &amp; dimension mismatch detection.<br>• [`test_pipeline_and_generation.py`](tests/test_pipeline_and_generation.py) — Citation ID checks, prompt-injection sanitization, Ollama exponential retries, empty/malformed response fallback, pipeline separation.<br>• [`test_api.py`](tests/test_api.py) — End-to-end `TestClient` suite testing all 8 routes (`/health`, `/model-info`, `/predict`, `/explain` incl. `gradcam++`, `/retrieve`, `/ask`, `/chat`, `/analyze`), path-traversal filename sanitization, `.pdf`/0-byte/oversized/corrupt uploads, temp cleanup, and CORS headers. |
+| [`frontend/`](frontend) | Tracked (`src/`, config); Ignored (`node_modules/`, `dist/`) | Interactive dark medical-research React 18 + Vite 6 single-page workstation:<br>• [`package.json`](frontend/package.json), [`vite.config.js`](frontend/vite.config.js), [`.env.example`](frontend/.env.example), [`index.html`](frontend/index.html)<br>• [`src/App.jsx`](frontend/src/App.jsx) &amp; [`src/styles.css`](frontend/src/styles.css) — Dark clinical theme (`#070d19` / `#0e1729`), live health/Ollama indicators, 5-step workflow tracker, state orchestration.<br>• [`src/api/client.js`](frontend/src/api/client.js) — Fetch client for all 8 endpoints (including `chatQuestion` and `Grad-CAM++` `method` parameter) with offline/HTTP error normalization.<br>• [`src/utils/fileValidation.js`](frontend/src/utils/fileValidation.js) — Extension, MIME, 0-byte, 15 MB cap &amp; binary PNG/JPEG/BMP/WebP/TIFF header checks.<br>• [`src/utils/demoPhantom.js`](frontend/src/utils/demoPhantom.js) — Pure JS 224×224 synthetic phantom PNG generator for non-clinical 1-click demos.<br>• [`src/components/`](frontend/src/components): [`OverviewPanel.jsx`](frontend/src/components/OverviewPanel.jsx), [`UploadPanel.jsx`](frontend/src/components/UploadPanel.jsx), [`PredictionsPanel.jsx`](frontend/src/components/PredictionsPanel.jsx), [`GradCamPanel.jsx`](frontend/src/components/GradCamPanel.jsx), [`KnowledgePanel.jsx`](frontend/src/components/KnowledgePanel.jsx), [`IntegratedReportPanel.jsx`](frontend/src/components/IntegratedReportPanel.jsx), [`CitationText.jsx`](frontend/src/components/CitationText.jsx).<br>• [`src/__tests__/App.test.jsx`](frontend/src/__tests__/App.test.jsx) — Vitest + Testing Library integration suite (`6 passed`). |
 | [`notebooks/`](notebooks) | Tracked | End-to-end Jupyter notebooks (`01` through `11` plus `validation.ipynb`):<br>• `01_data_exploration.ipynb` (41 cells) · `02_data_preprocessing.ipynb` (60 cells)<br>• `03_model_training.ipynb` (47 cells) · `04_model_evaluation.ipynb` (70 cells)<br>• `05_gradcam_explainability.ipynb` (111 cells) · `06_medical_knowledge_rag.ipynb` (33 cells)<br>• `07_rag_answer_generation.ipynb` (27 cells) · `08_integrated_medagent_pipeline.ipynb` (35 cells)<br>• `09_end_to_end_validation.ipynb` (27 cells) · `10_rag_quality_and_safety_evaluation.ipynb` (16 cells)<br>• `11_model_robustness_analysis.ipynb` (17 cells) · `validation.ipynb` (5 cells) |
-| [`docs/`](docs) | Tracked | Engineering documentation, logs, and non-patient visuals:<br>• [`docs/API_USAGE.md`](docs/API_USAGE.md) — Startup, env vars, curl examples, security rules, error schema.<br>• [`docs/PROJECT_PROGRESS.md`](docs/PROJECT_PROGRESS.md) — Chronological engineering log across Phases 0–6.<br>• [`docs/MedAgent_Remaining_Project_Roadmap.txt`](docs/MedAgent_Remaining_Project_Roadmap.txt) &amp; [`docs/AGENT_INSTRUCTIONS.md`](docs/AGENT_INSTRUCTIONS.md) — Validation &amp; engineering specification.<br>• [`docs/env_snapshot.txt`](docs/env_snapshot.txt) — Full UTF-8 `pip freeze` environment record (151 packages).<br>• [`docs/images/`](docs/images) — 6 live UI screenshots (`ui_01..06`) + 8 verified result charts (`results_*`). |
+| [`docs/`](docs) | Tracked | Engineering documentation, audits, scripts, sample reports, and visuals:<br>• [`docs/architecture.md`](docs/architecture.md) &amp; [`docs/API_USAGE.md`](docs/API_USAGE.md) — System architecture, startup, env vars, curl examples, security rules, error schema.<br>• [`docs/results_and_limitations.md`](docs/results_and_limitations.md) &amp; [`docs/INTEGRATION_RESULTS.md`](docs/INTEGRATION_RESULTS.md) — Consolidated NB 09–11 &amp; Phase 4 test/smoke outputs.<br>• [`docs/PROGRESS_AUDIT.md`](docs/PROGRESS_AUDIT.md) &amp; [`docs/PROJECT_PROGRESS.md`](docs/PROJECT_PROGRESS.md) — Engineering progress audits and chronological phase log.<br>• [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) &amp; [`docs/PRESENTATION_OUTLINE.md`](docs/PRESENTATION_OUTLINE.md) — Demo walkthrough guide &amp; slide outline.<br>• [`docs/sample_reports/`](docs/sample_reports/README.md) — Non-PII synthetic phantom `/analyze` JSON (`Grad-CAM++`) + PNG overlay.<br>• [`docs/MedAgent_Remaining_Project_Roadmap.txt`](docs/MedAgent_Remaining_Project_Roadmap.txt), [`docs/AGENT_INSTRUCTIONS.md`](docs/AGENT_INSTRUCTIONS.md), [`docs/env_snapshot.txt`](docs/env_snapshot.txt), and [`docs/images/`](docs/images) (6 dark UI screenshots + 8 verified plots). |
 | [`knowledge_base/`](knowledge_base) | Tracked | Starter RAG document store &amp; vector index:<br>• `raw_docs/`: `atelectasis_medlineplus.txt` (5,157 B), `pleural_effusion_medlineplus.txt` (5,400 B).<br>• `processed/`: `documents.json` (641 B), `chunks/medical_chunks.csv` &amp; `.jsonl` (11 chunks).<br>• `vector_index/`: `medical_embeddings.npy` (`(11, 384)` float32, 17,024 B), `medical_chunk_metadata.json` (15,017 B), `index_config.json` (272 B). |
 | [`data/`](data) | `raw/` CSVs Tracked; `images/` &amp; `processed/` Ignored | • [`data/raw/`](data/raw): Public NIH CSV/split metadata (`Data_Entry_2017.csv` 9.0 MB, `BBox_List_2017.csv` 92 KB, `train_val_list.txt`, `test_list.txt`).<br>• `data/raw/images/`: 112,120 NIH PNGs across `images_001`..`images_012` + `batch_download_zips.py` (excluded from Git).<br>• `data/processed/`: `clean_metadata.csv` (112,120 rows), `train_metadata.csv` (78,566 rows), `validation_metadata.csv` (16,106 rows), `test_metadata.csv` (17,448 rows), `disease_classes.json`, `dataset_config.json` (excluded from Git).<br>• `data/chroma_db/`, `data/knowledge_base/`: Empty unused folders. |
 | `models/` | Ignored | Saved PyTorch model binaries:<br>• `models/checkpoints/best_model.pth` (84.48 MB — Epoch 1 checkpoint dictionary: `epoch`, `model_state_dict`, `optimizer_state_dict`, `scheduler_state_dict`, `validation_loss`).<br>• `models/final_densenet121.pth` (28.46 MB — Epoch 6 raw `state_dict`). |
@@ -342,19 +346,21 @@ All stable research code was factored out of notebooks into reusable Python modu
 | `GET /health` | — | `model_loaded`, `retriever_loaded`, Ollama version &amp; `llama3.2:3b` readiness, disclaimer |
 | `GET /model-info` | — | Architecture, `[0.5]/[0.5]` normalization, 15 classes/thresholds, KB index metadata, limitations |
 | `POST /predict` | Multipart `file` | Sorted 15-class predictions, `positive_labels`, `top_class`, `model_metadata`, limitations |
-| `POST /explain` | Multipart `file`, `target_class` | Base64 PNG overlay, `[224, 224]` stats, `hooks_cleaned: true`, coarse-attribution note |
+| `POST /explain` | Multipart `file`, `target_class`, `method` (`gradcam` \| `gradcam++`) | Base64 PNG overlay, `[224, 224]` stats, `hooks_cleaned: true`, coarse-attribution note |
 | `POST /retrieve` | JSON `{"query", "top_k"}` | Descending normalized cosine chunks with `chunk_id` and `source_url` (`400` on empty/whitespace) |
-| `POST /ask` | JSON `{"question", "top_k", "temperature"}` | Cited answer, `citation_check`, `guardrails_triggered`, `llm_offline` fallback, limitations |
-| `POST /analyze` | Multipart `file` + optional form fields | Integrated report keeping `model_predictions`, `explainability`, `retrieved_evidence`, `generated_answer`, `warnings`, and `limitations` separate |
+| `POST /ask` | JSON `{"question", "top_k", "temperature"}` | Cited answer, `citation_check`, `guardrails_triggered`, `llm_offline` fallback with retries, limitations |
+| `POST /chat` | JSON `{"question" \| "query", "top_k", "temperature"}` | Frontend/chat alias to `/ask` enforcing identical RAG guardrails and citations |
+| `POST /analyze` | Multipart `file` + optional form fields (`explain_method`, etc.) | Integrated report keeping `model_predictions`, `explainability`, `retrieved_evidence`, `generated_answer`, `warnings`, and `limitations` separate |
 
-- **Hardening**: Binds to `127.0.0.1:8000`, restricts CORS to `http://localhost:5173` and `http://127.0.0.1:5173`, enforces extension allowlist (`.png`, `.jpg`, `.jpeg`, `.bmp`, `.webp`, `.tif`, `.tiff`) and MIME filtering, caps streaming upload size (`15 MB` -> `413`), rejects corrupted/empty files (`400`/`415`), sanitizes filenames, and deletes UUID staging files in `finally` blocks (`0` retained files verified).
+- **Hardening**: Binds to `127.0.0.1:8000`, restricts CORS to `http://localhost:5173` and `http://127.0.0.1:5173`, enforces extension allowlist (`.png`, `.jpg`, `.jpeg`, `.bmp`, `.webp`, `.tif`, `.tiff`), binary magic-byte header verification, `[16..10000]` px image dimension &amp; decompression-bomb bounds, MIME filtering, streaming size cap (`15 MB` -> `413`), rejects corrupted/empty files (`400`/`415`), sanitizes filenames, logs structured request latencies &amp; retries, and deletes UUID staging files in `finally` blocks (`0` retained files verified).
 
 ---
 
 ## 7. Interactive Web Frontend (`frontend/`)
 
-Built in React `18.3.1` + Vite `6.4.6` using `VITE_API_BASE_URL` from [`frontend/.env.example`](frontend/.env.example):
+Built in React `18.3.1` + Vite `6.4.6` with a **dark medical-research dashboard palette** (`#070d19` canvas, `#0e1729` cards) using `VITE_API_BASE_URL` from [`frontend/.env.example`](frontend/.env.example):
 
+- Supports `Grad-CAM` vs `Grad-CAM++` switching inside both Upload Workbench and Grad-CAM Viewer alongside Side-by-Side, Opacity Blend Slider, and Split-Wipe Comparator modes.
 - Handles loading states, backend offline banners, Ollama offline graceful fallback (preserving vision predictions, Grad-CAM, and retrieved sources), insufficient-evidence / zero-retrieval notices, and client + server file-validation errors.
 - Avoids diagnostic phrasing ("diagnosed", "confirmed") in favor of transparent **uncalibrated score** and **validation threshold** wording across accessible, keyboard-navigable, mobile-responsive screens.
 
@@ -380,49 +386,54 @@ Built in React `18.3.1` + Vite `6.4.6` using `VITE_API_BASE_URL` from [`frontend
    ```
 
 2. **Supply non-tracked binary/dataset assets**:
-   - Trained checkpoint at `models/checkpoints/best_model.pth`
-   - Validation threshold output at `outputs/evaluation/optimal_thresholds.json`
-   - Processed metadata &amp; NIH ChestX-ray14 images at `data/processed/*` and `data/raw/images/*`
+   - Trained DenseNet121 checkpoint from Notebook 03 at `models/checkpoints/best_model.pth`
+   - Validation threshold output from Notebook 04 at `outputs/evaluation/optimal_thresholds.json`
+   - Processed metadata &amp; NIH ChestX-ray14 images (`data/processed/*` and `data/raw/images/*`; download raw NIH images via official NIH Clinical Center release using `data/raw/batch_download_zips.py` or Kaggle ChestX-ray14 mirror)
 
-3. **Start local Ollama &amp; pull model**:
+3. **Verify environment artifacts &amp; start Ollama**:
    ```powershell
    ollama pull llama3.2:3b
    ollama serve
+   python scripts/check_setup.py
    ```
 
-4. **Start FastAPI backend (`http://127.0.0.1:8000`)**:
+4. **Start FastAPI backend (`http://127.0.0.1:8000`) &amp; React + Vite frontend (`http://127.0.0.1:5173`)**:
+   Using helper scripts (Windows PowerShell):
+   ```powershell
+   .\scripts\run_backend.ps1
+   .\scripts\run_frontend.ps1
+   ```
+   Or directly across platforms:
    ```powershell
    python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
-   ```
-
-5. **Install &amp; start React + Vite frontend (`http://127.0.0.1:5173`)**:
-   ```powershell
-   cd frontend
-   npm install
-   npm run dev
+   cd frontend; npm install; npm run dev
    ```
    Open `http://127.0.0.1:5173/` in your browser.
+   *(Container Note: `docker-compose.yml` was intentionally skipped because `docker` is not installed on the verification host and GPU + Ollama container passthrough could not be verified.)*
 
 ---
 
 ## 9. Automated Verification &amp; Test Results
 
-All automated test suites and live stack checks ran and passed on the current codebase:
+All automated test suites and live stack checks ran and passed on the current codebase (full details recorded in [`docs/INTEGRATION_RESULTS.md`](docs/INTEGRATION_RESULTS.md)):
 
 - **Backend Service Unit &amp; FastAPI Tests (`pytest`)**:
   ```powershell
   python -m pytest -v tests
   ```
-  - **Result**: **`21 passed, 2 warnings in 47.50s`** (`14` unit tests across classifier/Grad-CAM/retriever/RAG guardrails/pipeline + `7` `TestClient` API tests across all endpoints, invalid/oversized/unsupported files, filename sanitization, upload cleanup, and CORS restrictions).
+  - **Result**: **`25 passed, 2 warnings in 42.56s`** across all 8 API routes (`/health`, `/model-info`, `/predict`, `/explain`, `/retrieve`, `/ask`, `/chat`, `/analyze`), NB9 &amp; `transform_audit.json` parity, magic-byte/dimension bounds, `Grad-CAM` + `Grad-CAM++` hook cleanup, Ollama retry backoff &amp; offline/empty fallbacks (mocked), and CORS restrictions.
 - **Frontend Tests &amp; Production Build (`vitest` + `vite build`)**:
   ```powershell
   cd frontend
   npm test
   npm run build
   ```
-  - **Result**: **`5 passed` (`3.27s` test run)** in [`frontend/src/__tests__/App.test.jsx`](frontend/src/__tests__/App.test.jsx); **`vite build` succeeded (`37 modules`, `533ms`)**.
-- **Live End-to-End Stack Probe (Vite + FastAPI + DenseNet121 + Grad-CAM + FastEmbed + Ollama)**:
-  - Verified live `GET http://127.0.0.1:5173/` (`HTTP 200`), `GET http://127.0.0.1:8000/health` (`status="ok"`, `Ollama=True`), and `POST http://127.0.0.1:8000/analyze` on real radiograph `00000076_000.png` (`HTTP 200`, `top_class="Cardiomegaly"` `0.9191`, `hooks_cleaned=True`, `Answer_status="ok"`, `Cited=['S1']`).
+  - **Result**: **`6 passed` (`7.31s` test run)** in [`frontend/src/__tests__/App.test.jsx`](frontend/src/__tests__/App.test.jsx); **`vite build` succeeded (`37 modules`, `797ms`)**.
+- **Live End-to-End Smoke Suite (`scripts/smoke_test.py --require-ollama`)**:
+  ```powershell
+  python scripts/smoke_test.py --require-ollama
+  ```
+  - **Result**: **`overall_status: PASS` in `19.22s`** against live `http://127.0.0.1:8000` (`cuda`), `http://127.0.0.1:5173/`, and Ollama `0.40.19` (`llama3.2:3b`) using NIH test image `00000076_000.png` (`Cardiomegaly 0.9191`, thresholded positives `["Effusion", "Atelectasis", "Fibrosis"]`, both `Grad-CAM` &amp; `Grad-CAM++` with `hooks_cleaned=true`, corrupt upload `400`, `/chat` citation check `['S1']`, `/ask` OOS refusal, `/analyze` `Grad-CAM++`, `0` leftover temp uploads, `0` notebook cells executed).
 
 ---
 
@@ -430,13 +441,18 @@ All automated test suites and live stack checks ran and passed on the current co
 
 - **Licensing Notice**: [`LICENSE`](LICENSE) is currently empty. Before redistributing weights, corpora, or images, verify upstream licenses:
   - **NIH ChestX-ray14**: Wang et al., CVPR 2017 ([arXiv:1705.02315](https://arxiv.org/abs/1705.02315)) — follow NIH Clinical Center terms; raw radiographs are excluded via `.gitignore`.
-  - **MedlinePlus Reference Content**: Starter pages for [Atelectasis](https://medlineplus.gov/ency/article/000065.htm) and [Pleural Effusion](https://medlineplus.gov/ency/article/000086.htm) — review NLM / A.D.A.M. reproduction terms before redistributing medical encyclopedia text.
+  - **MedlinePlus Reference Content**: Starter pages for [Atelectasis](https://medlineplus.gov/ency/article/000065.htm) and [Pleural Effusion](https://medlineplus.gov/ency/article/000086.htm) — review NLM / A.D.A.M. reproduction terms before redistributing or expanding medical encyclopedia text.
   - **Models &amp; Libraries**: Torchvision DenseNet121, BAAI `bge-small-en-v1.5` (MIT), and Meta Llama 3.2 3B Community License via Ollama.
-- **Technical Limitations**:
+- **Technical Limitations (see [`docs/results_and_limitations.md`](docs/results_and_limitations.md))**:
   1. Single-dataset NIH ChestX-ray14 training (`Epoch 1` checkpoint) with weak NLP label noise and no external hospital validation.
   2. Uncalibrated raw sigmoid scores (`Mean ECE = 0.3294`); sensitivity to brightness perturbations (`+25%` flip rate `0.0460`).
   3. Grad-CAM &amp; Grad-CAM++ maps provide coarse model attribution rather than lesion segmentation or clinical localization.
   4. Starter KB covers only 2 thoracic conditions (`Atelectasis`, `Pleural Effusion`); human relevance (`manual_relevance_review.csv`) and claim grounding (`grounding_review.csv`) review sheets remain agent-drafted templates awaiting manual human confirmation.
+- **Planned Future Improvements**:
+  1. Complete manual clinical review of Notebook 10 relevance/grounding CSVs.
+  2. Expand the knowledge base to cover all 15 NIH label categories with license-verified medical sources.
+  3. Calibrate sigmoid outputs via validation-set temperature scaling / isotonic regression and validate on external multi-center cohorts (e.g., CheXpert / MIMIC-CXR).
+  4. Record live walkthrough video following [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md).
 
 ---
 
