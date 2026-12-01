@@ -38,6 +38,8 @@ export default function UploadPanel({
   onQuestionChange,
   explainClass,
   onExplainClassChange,
+  explainMethod,
+  onExplainMethodChange,
   includeGradcam,
   onIncludeGradcamChange,
   topK,
@@ -343,6 +345,19 @@ export default function UploadPanel({
                       {cls}
                     </option>
                   ))}
+                </select>
+              </div>
+
+              <div className="form-field">
+                <label htmlFor="explain-method-select">Attribution Method</label>
+                <select
+                  id="explain-method-select"
+                  value={explainMethod || "gradcam"}
+                  onChange={(e) => onExplainMethodChange?.(e.target.value)}
+                  disabled={busy}
+                >
+                  <option value="gradcam">Grad-CAM</option>
+                  <option value="gradcam++">Grad-CAM++</option>
                 </select>
               </div>
 

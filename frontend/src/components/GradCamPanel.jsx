@@ -25,6 +25,8 @@ export default function GradCamPanel({
   diseaseClasses,
   selectedClass,
   onSelectClass,
+  explainMethod,
+  onExplainMethodChange,
   onRunExplain,
   loadingGradCam,
   hasFile,
@@ -90,7 +92,9 @@ export default function GradCamPanel({
       <div className="card">
         <div className="section-head">
           <div>
-            <h2 id="gradcam-heading">Grad-CAM Feature Attribution ({explainData.target_class})</h2>
+            <h2 id="gradcam-heading">
+              {explainData.method || "Grad-CAM"} Feature Attribution ({explainData.target_class})
+            </h2>
             <p className="muted-text">
               Target layer: <code>{explainData.target_layer}</code> · Class index #{explainData.class_index} · Model
               score: <strong>{(explainData.probability * 100).toFixed(2)}%</strong> (val threshold{" "}
@@ -114,10 +118,34 @@ export default function GradCamPanel({
                   </option>
                 ))}
               </select>
+              <div className="sort-toggle" role="group" aria-label="Explainability algorithm">
+                <button
+                  type="button"
+                  className={`btn btn-small ${(explainMethod || "gradcam") === "gradcam" ? "btn-primary" : "btn-secondary"}`}
+                  disabled={loadingGradCam}
+                  onClick={() => {
+                    onExplainMethodChange?.("gradcam");
+                    onRunExplain(selectedClass || explainData.target_class, "gradcam");
+                  }}
+                >
+                  Grad-CAM
+                </button>
+                <button
+                  type="button"
+                  className={`btn btn-small ${explainMethod === "gradcam++" ? "btn-primary" : "btn-secondary"}`}
+                  disabled={loadingGradCam}
+                  onClick={() => {
+                    onExplainMethodChange?.("gradcam++");
+                    onRunExplain(selectedClass || explainData.target_class, "gradcam++");
+                  }}
+                >
+                  Grad-CAM++
+                </button>
+              </div>
               <button
                 type="button"
                 className="btn btn-primary"
-                onClick={() => onRunExplain(selectedClass || explainData.target_class)}
+                onClick={() => onRunExplain(selectedClass || explainData.target_class, explainMethod || "gradcam")}
                 disabled={loadingGradCam}
               >
                 {loadingGradCam ? "Updating..." : "Recompute Overlay"}

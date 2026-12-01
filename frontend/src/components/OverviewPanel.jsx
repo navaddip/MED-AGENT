@@ -51,10 +51,10 @@ export default function OverviewPanel({
       ctaView: "upload",
     },
     gradcam: {
-      title: "2. Grad-CAM Gradient Attribution",
+      title: "2. Grad-CAM / Grad-CAM++ Attribution",
       badge: "model.features.denseblock4",
       summary:
-        "Computes spatial class-activation gradients for the highest-scoring or user-selected disease class, cleaning PyTorch hooks inside a try/finally guard after every call.",
+        "Computes spatial class-activation gradients (standard Grad-CAM or second-order Grad-CAM++) for the top or chosen disease class, cleaning PyTorch hooks inside a try/finally guard after every call.",
       details: [
         "Hook Safety: Forward and backward hooks verified removed on success and error paths",
         "Interactive Modes: Compare side-by-side, blend opacity slider, or split-wipe against original X-ray",

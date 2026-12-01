@@ -2,6 +2,7 @@ import React from "react";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import App from "../App";
+import { chatQuestion } from "../api/client";
 
 const CLASSES_15 = [
   "Atelectasis",
@@ -419,23 +420,30 @@ describe("MedAgent Frontend Application", () => {
     });
 
     // 1. Overview interactive pipeline stage click + 1-click synthetic phantom loader
-    fireEvent.click(screen.getByRole("tab", { name: /Grad-CAM Gradient Attribution/i }));
-    expect(screen.getByRole("tabpanel")).toHaveTextContent(/Coarse convolutional attribution map/i);
+    fireEvent.click(screen.getByRole("tab", { name: /Grad-CAM \/ Grad-CAM\+\+ Attribution/i }));
+    expect(screen.getByRole("tabpanel")).toHaveTextContent(/second-order Grad-CAM\+\+/i);
 
     fireEvent.click(screen.getByRole("button", { name: /Load Interactive Demo Phantom/i }));
     await waitFor(() => {
       expect(screen.getByText("synthetic_chest_phantom.png")).toBeInTheDocument();
     });
 
-    // 2. Display-only windowing / invert controls in Upload Workbench
+    // 2. Display-only windowing / invert controls + Attribution Method selector
     fireEvent.click(screen.getByRole("button", { name: /Invert Grayscale/i }));
     expect(screen.getByRole("button", { name: /Inverted: On/i })).toBeInTheDocument();
+    const methodSelect = screen.getByLabelText(/Attribution Method/i);
+    fireEvent.change(methodSelect, { target: { value: "gradcam++" } });
+    expect(methodSelect).toHaveValue("gradcam++");
 
     // 3. Run Integrated Analysis -> clicks [S1] inline citation pill to highlight passage
     fireEvent.click(screen.getByRole("button", { name: "Run Integrated Analysis" }));
     await waitFor(() => {
       expect(screen.getByRole("heading", { name: "Integrated Research Analysis Report" })).toBeInTheDocument();
     });
+    const analyzeCalls = globalThis.fetch.mock.calls.filter(([u]) => String(u).endsWith("/analyze"));
+    expect(analyzeCalls).toHaveLength(1);
+    expect(analyzeCalls[0][1].body.get("explain_method")).toBe("gradcam++");
+
     const citeButtons = screen.getAllByRole("button", { name: "[S1]" });
     fireEvent.click(citeButtons[0]);
     expect(screen.getByRole("button", { name: /Clear Highlight \(\[S1\]\)/i })).toBeInTheDocument();
@@ -447,11 +455,116 @@ describe("MedAgent Frontend Application", () => {
     fireEvent.change(screen.getByPlaceholderText("Filter 15 labels..."), { target: { value: "Hernia" } });
     expect(within(screen.getByRole("table")).getAllByRole("row")).toHaveLength(2);
 
-    // 5. Grad-CAM split-wipe & blend modes
+    // 5. Grad-CAM split-wipe, blend modes & Grad-CAM++ algorithm switcher
     fireEvent.click(screen.getByRole("button", { name: /4\. Grad-CAM Viewer/i }));
     fireEvent.click(screen.getByRole("button", { name: "Overlay Blend Slider" }));
     expect(screen.getByLabelText(/Heatmap Opacity/i)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Split Wipe Comparator" }));
     expect(screen.getByLabelText(/Wipe Position/i)).toBeInTheDocument();
+  });
+
+  it("switches to Grad-CAM++ inside GradCamPanel and posts chatQuestion to /chat", async () => {
+    const preds = makeSamplePredictions();
+    globalThis.fetch.mockImplementation((url, options) => {
+      if (url.endsWith("/health")) {
+        return jsonResponse({
+          status: "ok",
+          model_loaded: true,
+          retriever_loaded: true,
+          ollama: { reachable: true, version: "0.40.19", expected_model: "llama3.2:3b", model_available: true },
+          disclaimer: "Research prototype only",
+        });
+      }
+      if (url.endsWith("/model-info")) {
+        return jsonResponse({
+          model: { num_classes: 15, disease_classes: CLASSES_15, checkpoint: "best_model.pth", checkpoint_epoch: 1 },
+          knowledge_base: { number_of_chunks: 11, documents: ["atelectasis_medlineplus.txt", "pleural_effusion_medlineplus.txt"] },
+          limitations: ["Prototype only", "2 MedlinePlus docs only"],
+        });
+      }
+      if (url.endsWith("/analyze")) {
+        return jsonResponse({
+          project: "MedAgent",
+          generated_at: "2026-12-01T12:00:00Z",
+          input: { image_filename: "sample_xray.png", user_question: "", retrieval_query: "Atelectasis" },
+          model_predictions: { predictions: preds, positive_labels: ["Atelectasis"], top_class: "Atelectasis", top_probability: 0.9 },
+          explainability: {
+            method: "Grad-CAM",
+            target_layer: "model.features.denseblock4",
+            target_class: "Atelectasis",
+            class_index: 0,
+            probability: 0.9,
+            threshold: 0.5,
+            heatmap_shape: [224, 224],
+            heatmap_stats: { min: 0, max: 1, mean: 0.35 },
+            overlay_base64: "iVBORw0KGgo=",
+            hooks_cleaned: true,
+            attribution_note: "Coarse gradient map",
+          },
+          retrieved_evidence: [],
+          generated_answer: { status: "insufficient_evidence", answer: "Insufficient evidence.", citation_validation: {}, guardrails_triggered: [] },
+          warnings: [],
+          limitations: ["NOT a clinical diagnosis"],
+          metadata: {
+            model: { checkpoint: "best_model.pth", checkpoint_epoch: 1 },
+            knowledge_base: { number_of_chunks: 11, documents: ["atelectasis_medlineplus.txt", "pleural_effusion_medlineplus.txt"] },
+          },
+        });
+      }
+      if (url.endsWith("/explain")) {
+        expect(options.body.get("method")).toBe("gradcam++");
+        return jsonResponse({
+          method: "Grad-CAM++",
+          target_layer: "model.features.denseblock4",
+          target_class: "Atelectasis",
+          class_index: 0,
+          probability: 0.9,
+          threshold: 0.5,
+          heatmap_shape: [224, 224],
+          heatmap_stats: { min: 0, max: 1, mean: 0.41 },
+          overlay_base64: "iVBORw0KGgo=",
+          hooks_cleaned: true,
+          attribution_note: "Grad-CAM++ note",
+        });
+      }
+      if (url.endsWith("/chat")) {
+        const body = JSON.parse(options.body);
+        expect(body).toEqual({ question: "What is atelectasis?", top_k: 4, temperature: 0.2 });
+        return jsonResponse({
+          status: "ok",
+          answer: "Atelectasis is lung collapse [S1].",
+          citation_validation: { valid_ids: ["S1"], invalid_ids: [], all_identifiers_valid: true, has_citations: true },
+          retrieved_evidence: [],
+        });
+      }
+      return jsonResponse({}, 404);
+    });
+
+    render(<App />);
+    await waitFor(() => {
+      expect(screen.getByText("API: Ready")).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: /2\. Upload & Preview/i }));
+    const input = document.getElementById("xray-upload-input");
+    fireEvent.change(input, { target: { files: [makeFakePngFile("sample_xray.png")] } });
+    await waitFor(() => expect(screen.getByText("sample_xray.png")).toBeInTheDocument());
+    fireEvent.click(screen.getByRole("button", { name: "Run Integrated Analysis" }));
+    await waitFor(() => {
+      expect(screen.getByRole("heading", { name: "Integrated Research Analysis Report" })).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: /4\. Grad-CAM Viewer/i }));
+    await waitFor(() => {
+      expect(screen.getByRole("heading", { name: /Grad-CAM Feature Attribution \(Atelectasis\)/i })).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: "Grad-CAM++" }));
+    await waitFor(() => {
+      expect(screen.getByRole("heading", { name: /Grad-CAM\+\+ Feature Attribution \(Atelectasis\)/i })).toBeInTheDocument();
+    });
+
+    const chatResult = await chatQuestion("What is atelectasis?", 4, 0.2, "http://127.0.0.1:8000");
+    expect(chatResult.status).toBe("ok");
   });
 });

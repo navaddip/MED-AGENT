@@ -47,6 +47,7 @@ export default function App() {
   // Shared analysis controls
   const [question, setQuestion] = useState("");
   const [explainClass, setExplainClass] = useState("");
+  const [explainMethod, setExplainMethod] = useState("gradcam");
   const [includeGradcam, setIncludeGradcam] = useState(true);
   const [topK, setTopK] = useState(5);
   const [temperature, setTemperature] = useState(0.1);
@@ -178,15 +179,17 @@ export default function App() {
     }
   };
 
-  const handleRunExplain = async (targetOverride) => {
+  const handleRunExplain = async (targetOverride, methodOverride) => {
     if (!selectedFile || fileError) return;
     const chosen = typeof targetOverride === "string" ? targetOverride : explainClass;
+    const chosenMethod = typeof methodOverride === "string" ? methodOverride : explainMethod;
     setLoadingState({ active: true, mode: "explain" });
     setApiError("");
     try {
-      const res = await explainImage(selectedFile, chosen, apiBaseUrl);
+      const res = await explainImage(selectedFile, chosen, apiBaseUrl, undefined, chosenMethod);
       setExplainData(res);
       setExplainClass(res.target_class || chosen);
+      setExplainMethod(chosenMethod);
       setBackendOffline(false);
       setActiveView("gradcam");
     } catch (err) {
@@ -209,6 +212,7 @@ export default function App() {
           explainClass,
           includeGradcam,
           topK,
+          explainMethod,
         },
         apiBaseUrl,
       );
@@ -446,6 +450,8 @@ export default function App() {
             onQuestionChange={setQuestion}
             explainClass={explainClass}
             onExplainClassChange={setExplainClass}
+            explainMethod={explainMethod}
+            onExplainMethodChange={setExplainMethod}
             includeGradcam={includeGradcam}
             onIncludeGradcamChange={setIncludeGradcam}
             topK={topK}
@@ -481,7 +487,9 @@ export default function App() {
             diseaseClasses={diseaseClasses}
             selectedClass={explainClass}
             onSelectClass={setExplainClass}
-            onRunExplain={(cls) => handleRunExplain(cls)}
+            explainMethod={explainMethod}
+            onExplainMethodChange={setExplainMethod}
+            onRunExplain={(cls, meth) => handleRunExplain(cls, meth)}
             loadingGradCam={loadingState.mode === "explain"}
             hasFile={Boolean(selectedFile && !fileError)}
             onNavigateUpload={() => setActiveView("upload")}

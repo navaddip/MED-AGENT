@@ -80,12 +80,19 @@ export function predictImage(file, baseUrl = getApiBaseUrl(), signal) {
   return requestJson("/predict", { method: "POST", body: formData, signal }, baseUrl);
 }
 
-export function explainImage(file, targetClass = "", baseUrl = getApiBaseUrl(), signal) {
+export function explainImage(
+  file,
+  targetClass = "",
+  baseUrl = getApiBaseUrl(),
+  signal,
+  method = "gradcam",
+) {
   const formData = new FormData();
   formData.append("file", file);
   if (targetClass && targetClass.trim()) {
     formData.append("target_class", targetClass.trim());
   }
+  formData.append("method", method || "gradcam");
   return requestJson("/explain", { method: "POST", body: formData, signal }, baseUrl);
 }
 
@@ -121,8 +128,34 @@ export function askQuestion(
   );
 }
 
+export function chatQuestion(
+  question,
+  topK = 5,
+  temperature = 0.1,
+  baseUrl = getApiBaseUrl(),
+  signal,
+) {
+  return requestJson(
+    "/chat",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question, top_k: topK, temperature }),
+      signal,
+    },
+    baseUrl,
+  );
+}
+
 export function analyzeCase(
-  { file, question = "", explainClass = "", includeGradcam = true, topK = 5 },
+  {
+    file,
+    question = "",
+    explainClass = "",
+    includeGradcam = true,
+    topK = 5,
+    explainMethod = "gradcam",
+  },
   baseUrl = getApiBaseUrl(),
   signal,
 ) {
@@ -136,5 +169,6 @@ export function analyzeCase(
   }
   formData.append("include_gradcam", includeGradcam ? "true" : "false");
   formData.append("top_k", String(topK));
+  formData.append("explain_method", explainMethod || "gradcam");
   return requestJson("/analyze", { method: "POST", body: formData, signal }, baseUrl);
 }

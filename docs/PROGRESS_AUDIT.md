@@ -47,7 +47,7 @@
 ### Phase 3: Frontend (`frontend/`, React + Vite)
 - [x] **DONE (`skipped: already complete`)** — React + Vite app in `frontend/` with env-driven `VITE_API_BASE_URL` (`frontend/.env.example`, `frontend/src/api/client.js`).
 - [x] **DONE (`skipped: already complete`)** — Overview with live backend/model/index/Ollama status (`OverviewPanel.jsx`), X-ray upload & preview with client validation + replace/remove (`UploadPanel.jsx`), 15-class predictions table/bars with threshold & decision (`PredictionsPanel.jsx`), interactive Grad-CAM viewer (`GradCamPanel.jsx`), medical knowledge QA with citations & clickable source URLs (`KnowledgePanel.jsx`), separated Integrated Report (`IntegratedReportPanel.jsx`), prominent non-diagnostic banners, and loading/offline/insufficient-evidence/error states (`frontend/src/App.jsx`).
-- [ ] **PARTIAL** — **Dark medical-research dashboard theme & Grad-CAM++ toggle**: `frontend/src/styles.css` currently uses a light theme (`#f3f6fb` / `#ffffff`) instead of the requested *"Dark, professional medical-research dashboard"*, and `GradCamPanel.jsx` / `UploadPanel.jsx` need a `Grad-CAM` vs `Grad-CAM++` selector once `Grad-CAM++` is added to `/explain`.
+- [x] **DONE** — **Dark medical-research dashboard theme, `/chat` client helper & `Grad-CAM++` toggle**: Converted `frontend/src/styles.css` to a dark clinical-research palette (`#070d19` / `#0e1729`), added `Grad-CAM` / `Grad-CAM++` attribution switcher in `UploadPanel.jsx`, `GradCamPanel.jsx`, `OverviewPanel.jsx`, and `App.jsx`, added `chatQuestion()` for `POST /chat` in `frontend/src/api/client.js`, and verified `vitest run` (`6 passed`) and `vite build`.
 
 ---
 
