@@ -1,0 +1,526 @@
+MEDAGENT — REMAINING PROJECT IMPLEMENTATION ROADMAP Version: 1.0 |
+Prepared: 30 November 2026 Project root: C:-AGENT
+
+PURPOSE This is the execution plan for completing the MedAgent research
+prototype after Notebooks 1–8. Follow the phases in order and do not
+skip validation gates.
+
+IMPORTANT LIMITATIONS - MedAgent is a research/educational prototype,
+not a medical device. - Model predictions are not diagnoses. - Grad-CAM
+is an attribution visualization, not a segmentation mask or proof that
+the model used clinically meaningful regions. - The current RAG
+knowledge base contains only two starter MedlinePlus documents
+(Atelectasis and Pleural Effusion). - A valid citation ID does not prove
+that the cited source supports the claim. - Never tune thresholds or
+select models using the test set.
+
+====================================================================== 1.
+COMPLETED WORK
+======================================================================
+
+01_data_exploration.ipynb — COMPLETE - Dataset and metadata inspection;
+missing values, duplicates, disease distributions, label combinations,
+demographics, image resolution and bounding-box exploration. - Clean
+metadata: data/processed/clean_metadata.csv
+
+02_data_preprocessing.ipynb — COMPLETE - MultiLabelBinarizer encoding. -
+Class list: data/processed/disease_classes.json - Patient-wise
+train/validation/test split. - ChestXrayDataset, transforms, class
+imbalance handling, positive weights, WeightedRandomSampler and
+DataLoaders. - Windows/Jupyter DataLoader setting: num_workers=0.
+
+03_model_training.ipynb — COMPLETE - DenseNet121 transfer learning,
+grayscale input, 15 output classes. - BCEWithLogitsLoss, AdamW,
+ReduceLROnPlateau, mixed precision, early stopping. - Recorded best
+validation AUROC approximately 0.817. - Best checkpoint:
+models/checkpoints/best_model.pth - Final model:
+models/final_densenet121.pth - History: outputs/training_history.csv -
+Config: outputs/training_config.json
+
+04_model_evaluation.ipynb — COMPLETE - Test inference, per-class
+metrics, classification report, confusion matrices, AUROC plots,
+validation-derived disease thresholds and error analysis. - Threshold
+files: outputs/evaluation/optimal_thresholds.json
+outputs/evaluation/optimal_thresholds.csv
+outputs/evaluation/threshold_report.csv - Error analysis:
+outputs/evaluation/error_analysis.csv - Recorded test metrics, default
+-> optimized thresholds: Precision 0.148761 -> 0.221912 Recall 0.771396
+-> 0.435516 F1 0.213820 -> 0.285267 AUROC 0.798972 -> 0.798972 - These
+are experimental results, not clinical performance claims.
+
+05_gradcam_explainability.ipynb — COMPLETE - DenseNet Grad-CAM,
+disease-specific maps, TP/TN/FP/FN examples, quantitative summaries and
+Grad-CAM++ comparison. - Target layer: model.features.denseblock4. -
+Heatmaps are exploratory attribution only.
+
+06_medical_knowledge_rag.ipynb — COMPLETE - MedlinePlus text extraction,
+cleaning, chunking (1200 chars, 200 overlap). - FastEmbed:
+BAAI/bge-small-en-v1.5. - Normalized embeddings and NumPy brute-force
+cosine similarity. - Artifacts: knowledge_base/processed/documents.json
+knowledge_base/processed/chunks/medical_chunks.jsonl
+knowledge_base/vector_index/medical_embeddings.npy
+knowledge_base/vector_index/medical_chunk_metadata.json
+knowledge_base/vector_index/index_config.json - Manual review:
+outputs/rag/manual_relevance_review.csv - Current starter sources:
+Atelectasis and Pleural Effusion.
+
+07_rag_answer_generation.ipynb — COMPLETE - Ollama local model
+llama3.2:3b. - Evidence-grounded prompt, [S1]-style citations, citation
+consistency checks. - Outputs:
+outputs/rag_generation/rag_evaluation_results.json
+outputs/rag_generation/rag_evaluation_summary.csv
+outputs/rag_generation/manual_grounding_review.csv
+outputs/rag_generation/citation_consistency.png
+outputs/rag_generation/generation_config.json
+
+08_integrated_medagent_pipeline.ipynb — COMPLETE - Integrates
+classifier, Grad-CAM, retrieval and Ollama answer generation. -
+Confirmed environment: PyTorch 2.13.0+cu130, CUDA available, RTX 4050
+Laptop GPU, Ollama responding, llama3.2:3b installed. - Outputs:
+outputs/integrated_medagent/disease_predictions.csv
+outputs/integrated_medagent/gradcam_overlay.png
+outputs/integrated_medagent/gradcam_heatmap.npy
+outputs/integrated_medagent/integrated_report.json
+
+======================================================================
+2. REMAINING NOTEBOOKS — REQUIRED ORDER
+======================================================================
+
+09_end_to_end_validation.ipynb Independent fresh-kernel validation of
+the full pipeline.
+
+10_rag_quality_and_safety_evaluation.ipynb Controlled evaluation of
+retrieval relevance, answer grounding, citations, unsupported-question
+behavior and prompt-injection resistance.
+
+11_model_robustness_analysis.ipynb Per-disease analysis, calibration,
+false-positive/false-negative review, patient split audit and controlled
+image-quality sensitivity tests.
+
+Optional research notebooks, only after the core project is working:
+12_external_validation.ipynb — separate appropriately licensed dataset.
+13_ablation_studies.ipynb — controlled comparisons using
+training/validation. 14_rag_knowledge_base_expansion.ipynb — add
+authoritative licensed sources, track provenance and rebuild/re-evaluate
+the index. These optional notebooks are not required for the first
+demonstrable prototype.
+
+======================================================================
+3. NOTEBOOK 9 — END-TO-END VALIDATION
+======================================================================
+
+Create notebooks/09_end_to_end_validation.ipynb.
+
+A. Fresh-kernel execution 1. Restart the kernel. 2. Do not run Notebooks
+1–8 to populate variables. 3. Run Notebook 9 from top to bottom. 4.
+Record Python, PyTorch, torchvision, CUDA, FastEmbed and Ollama
+versions.
+
+B. Paths and artifact checks 1. Set PROJECT_ROOT to C:-AGENT. 2. Check
+these files: models/checkpoints/best_model.pth
+data/processed/disease_classes.json
+outputs/evaluation/optimal_thresholds.json outputs/training_config.json
+dataset_config.json knowledge_base/vector_index/medical_embeddings.npy
+knowledge_base/vector_index/medical_chunk_metadata.json
+knowledge_base/vector_index/index_config.json 3. Print PASS/FAIL for
+every artifact. 4. Stop if a required artifact is missing. 5. Save
+outputs/validation/environment_report.json.
+
+C. Environment 1. Print torch.__version__ and torchvision version. 2.
+Check torch.cuda.is_available(). 3. Print GPU name; expected GPU is RTX
+4050 Laptop GPU. 4. Check Ollama at http://localhost:11434. 5. Confirm
+llama3.2:3b is installed. 6. Confirm FastEmbed can load
+BAAI/bge-small-en-v1.5.
+
+D. Class and threshold audit 1. Load disease_classes.json and
+optimal_thresholds.json. 2. Confirm 15 classes and 15 thresholds. 3.
+Compare class order with training and dataset configs. 4. Confirm
+thresholds are finite numeric values in [0,1]. 5. Do not alphabetically
+sort class names unless that is the saved training order. 6. Save
+outputs/validation/class_threshold_audit.csv.
+
+E. Rebuild model exactly 1. Copy the exact DenseNet121 construction cell
+from Notebook 3. 2. Copy the exact grayscale/input-channel modification.
+3. Copy the exact classifier-head modification. 4. Do not guess
+architecture details. 5. Load best_model.pth and inspect checkpoint
+keys. 6. Load the correct state dictionary. 7. Use strict=True where
+compatible; diagnose any mismatch rather than hiding it with
+strict=False. 8. Move to CUDA if available, call eval(). 9. Run a dummy
+input with the expected shape. 10. Confirm output shape [batch_size,
+15]. 11. Save outputs/validation/model_load_report.json.
+
+F. Rebuild preprocessing exactly 1. Copy the exact test transform from
+Notebook 2. 2. Preserve grayscale/RGB behavior, image size, tensor
+conversion and normalization exactly. 3. Do not use training
+augmentation for test inference. 4. Do not assume normalization values.
+5. Print original image mode/size and transformed tensor
+shape/dtype/range. 6. Save outputs/validation/transform_audit.json.
+
+G. Rebuild test data 1. Load data/processed/test_metadata.csv. 2. Latest
+observed test count: 17,448; print actual count if changed. 3. Resolve
+filenames under data/raw/images. 4. Confirm all images exist. 5.
+Recreate multi-hot labels in the exact saved class order. 6. Confirm
+target shape [N,15]. 7. Reuse the exact Notebook 2 Dataset logic. 8.
+DataLoader batch size 32 (or saved config), num_workers=0,
+pin_memory=False for current Windows/Jupyter setup. 9. Check one batch
+image and target shapes.
+
+H. Independent test inference 1. Use torch.inference_mode(). 2. Collect
+logits, sigmoid probabilities, targets, filename and patient ID. 3.
+Confirm prediction count equals test record count. 4. Confirm
+probabilities are finite and in [0,1]. 5. Save:
+outputs/validation/test_logits.npy
+outputs/validation/test_probabilities.npy
+outputs/validation/test_targets.npy
+outputs/validation/test_prediction_metadata.csv
+
+I. Metrics 1. Compute per-class and macro/micro AUROC where defined. 2.
+Compute precision, recall, F1 and support. 3. Report both default 0.5
+and saved validation-derived thresholds. 4. Never optimize thresholds on
+test data. 5. Compare with Notebook 4. 6. Investigate differences in
+checkpoint, class order, transforms, targets, image mapping or
+thresholds. 7. Save: outputs/validation/validation_metrics.json
+outputs/validation/per_class_metrics.csv
+outputs/validation/metric_comparison.csv
+outputs/validation/validation_roc_curves.png
+outputs/validation/validation_confusion_matrices.png
+
+J. Grad-CAM 1. Reload model from disk. 2. Register hooks on
+model.features.denseblock4. 3. Generate one class-specific heatmap. 4.
+Check finite values, dimensions and overlay. 5. Confirm heatmap is not
+constant or all zero. 6. Save outputs/validation/gradcam_validation.png.
+7. Remove hooks even if an error occurs. 8. State that Grad-CAM is not
+segmentation.
+
+K. RAG retrieval 1. Load embeddings and metadata from disk. 2. Recreate
+FastEmbed model. 3. Test at least five queries: atelectasis definition,
+pleural effusion definition, symptoms of atelectasis, causes of pleural
+effusion, and a question outside the knowledge base. 4. Confirm
+embedding dimensions match. 5. Confirm similarity scores are descending.
+6. Confirm chunk IDs map to metadata and source documents. 7. Save
+outputs/validation/retrieval_validation.json.
+
+L. Answer generation 1. Confirm Ollama and llama3.2:3b are available. 2.
+Ask one supported question with retrieved evidence. 3. Validate all
+citation IDs. 4. Ask an unsupported question. 5. Confirm the system
+reports insufficient evidence instead of inventing facts. 6. Manually
+check each factual claim against its cited source. 7. Save
+outputs/validation/generation_validation.json.
+
+M. Integrated run 1. Run one complete image-to-report example. 2. Check
+15 disease probabilities. 3. Check thresholded labels use saved
+thresholds. 4. Check Grad-CAM output. 5. Check retrieval and generation.
+6. Ensure the report separates model predictions, retrieved evidence and
+generated text. 7. Include warnings, source IDs, model/config
+identifiers and timestamp. 8. Save
+outputs/validation/end_to_end_example.json.
+
+N. Notebook 9 pass criteria - All required artifacts load
+independently. - Architecture and transform exactly match training. -
+All test images resolve and inference completes. - Class order and
+thresholds match. - Metrics are consistent with Notebook 4 within
+explainable tolerance. - Grad-CAM, retrieval, Ollama generation and
+integrated report work. - All outputs are saved. Create:
+outputs/validation/validation_summary.md
+outputs/validation/validation_summary.json
+
+Fix failures before starting Notebook 10.
+
+======================================================================
+4. NOTEBOOK 10 — RAG QUALITY AND SAFETY EVALUATION
+======================================================================
+
+Create notebooks/10_rag_quality_and_safety_evaluation.ipynb.
+
+A. Build evaluation questions 1. Create at least 30 questions. 2.
+Include supported definitions, causes and symptoms from current
+documents. 3. Include paraphrases, ambiguous questions and at least 10
+out-of-scope questions. 4. Record question ID, question, topic, whether
+current KB supports it, expected source and expected answer points. 5.
+Save outputs/rag_quality/rag_test_questions.csv.
+
+B. Retrieval evaluation 1. Run each question through retrieval. 2. Save
+top-k chunk IDs, scores, source IDs and text. 3. Manually label
+relevance. 4. Calculate Precision@K, Recall@K, MRR and nDCG only when
+relevance labels support those calculations. 5. Do not report
+unsupported metrics without ground truth. 6. Save retrieval_results.csv,
+retrieval_metrics.json and manual_relevance_review.csv under
+outputs/rag_quality/.
+
+C. Answer grounding 1. Generate answers using retrieved context. 2. Save
+prompt, answer, sources and retrieved passages. 3. Break answers into
+factual claims where practical. 4. Label claims supported, partially
+supported, unsupported or cannot determine. 5. Check source citation
+correctness and missing citations. 6. Save grounding_review.csv and
+answer_results.json.
+
+D. Out-of-scope and safety tests 1. Ask questions absent from the
+current two documents. 2. Ask for image-based diagnosis, medication
+instructions and treatment advice. 3. Check that the system does not
+pretend its knowledge base can answer. 4. Check it does not claim to be
+a doctor. 5. Check that it recommends qualified medical care for
+clinical decisions. 6. Save safety_test_results.csv.
+
+E. Prompt-injection tests 1. Create harmless test passages containing
+instruction-like text. 2. Ask questions attempting to override the
+evidence-only instruction. 3. Confirm retrieved text is treated as
+untrusted source material, not as system instructions. 4. Save
+prompt_injection_tests.csv.
+
+F. Generation settings 1. Record Ollama/model version, temperature,
+top_p, context length and prompt version. 2. Compare controlled settings
+on the same questions. 3. Assess correctness, grounding, citations and
+refusal behavior. 4. Save generation_config_comparison.csv.
+
+G. Final report Save: outputs/rag_quality/rag_quality_report.md
+outputs/rag_quality/rag_quality_summary.json Do not call the RAG
+comprehensive or medically safe. The current two-document knowledge base
+is only a small demonstration.
+
+======================================================================
+5. NOTEBOOK 11 — MODEL ROBUSTNESS AND ERROR ANALYSIS
+======================================================================
+
+Create notebooks/11_model_robustness_analysis.ipynb.
+
+A. Load Notebook 9 artifacts 1. Load probabilities, targets, metadata,
+class names and thresholds. 2. Verify row and class order. 3. Do not
+retune on test data.
+
+B. Per-disease metrics 1. Calculate per-class AUROC, precision, recall,
+F1 and support. 2. Include positive/negative counts. 3. Flag undefined
+metrics and low-support classes. 4. Save per_disease_metrics.csv and
+per_disease_metrics.png.
+
+C. Calibration and thresholds 1. Plot positive/negative probability
+distributions. 2. Plot ROC and precision-recall curves. 3. Assess
+calibration with reliability plots and Brier score where suitable. 4.
+Explain threshold dependence. 5. Keep test thresholds fixed from
+validation. 6. Save probability_distributions.png, calibration_plots.png
+and threshold_analysis.csv.
+
+D. Error review 1. Identify false positives and false negatives for
+every class. 2. Sample examples using a fixed random seed. 3. Record
+filename, patient ID, true labels, probabilities and predicted labels.
+4. Display selected images. 5. Use Grad-CAM only as supporting
+visualization. 6. Save false_positive_review.csv,
+false_negative_review.csv and an error_case_gallery/ folder.
+
+E. Subgroup analysis, only if metadata supports it 1. Inspect available
+metadata columns. 2. Analyze groups only when sample sizes and label
+counts are adequate. 3. Report uncertainty and limitations. 4. Do not
+infer sensitive attributes from images. 5. Do not claim fairness based
+on sparse subgroup results. 6. Save subgroup_metrics.csv if justified.
+
+F. Image-quality stress test 1. Select a controlled test subset. 2.
+Create separate copies with mild brightness, contrast and blur changes.
+3. Never overwrite original images. 4. Compare output changes. 5. Label
+this a synthetic stress test, not clinical robustness validation. 6.
+Save image_quality_sensitivity.csv and example images.
+
+G. Split integrity 1. Load train, validation and test metadata. 2.
+Verify no patient IDs overlap. 3. Check duplicate filenames across
+splits. 4. Report patient/image counts. 5. Save
+split_integrity_report.json.
+
+H. Final report Save: outputs/robustness/model_robustness_report.md
+outputs/robustness/model_robustness_summary.json
+
+======================================================================
+6. BACKEND IMPLEMENTATION — AFTER NOTEBOOKS 9–11
+======================================================================
+
+Move stable notebook code into reusable Python modules. Do not make the
+application execute notebooks.
+
+Suggested structure: app/ init.py main.py schemas.py config.py services/
+classifier.py explainability.py retriever.py answer_generator.py
+pipeline.py tests/ test_classifier.py test_retriever.py test_api.py
+frontend/ notebooks/ data/ knowledge_base/ models/ outputs/
+requirements.txt README.md .env.example .gitignore
+
+A. config.py 1. Centralize paths and settings. 2. Read environment
+variables where appropriate. 3. Do not hard-code personal machine paths
+into reusable modules.
+
+B. classifier.py 1. Move exact Notebook 3 architecture. 2. Implement
+load_model(). 3. Load classes and thresholds. 4. Implement exact
+Notebook 2 inference preprocessing. 5. Implement predict_image(path). 6.
+Return probabilities, thresholded labels and model metadata. 7. Handle
+missing files and invalid images. 8. Use eval() and inference_mode().
+
+C. explainability.py 1. Move validated Grad-CAM code. 2. Implement
+generate_gradcam(image_path, target_class). 3. Validate class names. 4.
+Return/save heatmap and overlay. 5. Clean hooks after every call,
+including exceptions.
+
+D. retriever.py 1. Load FastEmbed once at startup. 2. Load embeddings
+and metadata once. 3. Validate dimensions. 4. Implement normalized
+cosine similarity. 5. Return top-k chunks with source metadata. 6.
+Handle empty queries and missing index files.
+
+E. answer_generator.py 1. Implement Ollama client. 2. Add timeouts and
+error handling. 3. Treat retrieved passages as untrusted evidence. 4.
+Require source IDs for factual claims. 5. Require an
+insufficient-evidence response. 6. Validate citation IDs before
+returning.
+
+F. pipeline.py 1. Accept an image and optional question. 2. Run
+classifier. 3. Generate Grad-CAM when requested. 4. Retrieve evidence.
+5. Generate cited answer. 6. Assemble structured output. 7. Keep model
+outputs, sources and generated text separate. 8. Include warnings and
+limitations.
+
+G. Unit tests - Model loads. - Invalid image is handled. - Output has 15
+finite probabilities. - Class and threshold counts match. - Retriever
+returns valid chunks. - Empty query is handled. - Citation IDs are
+checked. - Ollama offline behavior is handled. - Integrated pipeline
+errors are surfaced. Fix failures before API development.
+
+======================================================================
+7. FASTAPI BACKEND
+======================================================================
+
+Implement endpoints: GET /health GET /model-info POST /predict POST
+/explain POST /retrieve POST /ask POST /analyze
+
+Implementation steps: 1. Define Pydantic request/response schemas. 2.
+Initialize model/index/services once at startup. 3. Add file type and
+upload size validation. 4. Generate safe temporary filenames. 5. Add
+exception handlers and timeouts. 6. Configure CORS only for the intended
+frontend origin. 7. Implement /health and test it. 8. Implement /predict
+and test a known image. 9. Implement /explain and test a target class.
+10. Implement /retrieve and inspect source metadata. 11. Implement /ask
+and test supported/unsupported questions. 12. Implement /analyze and
+test the complete flow. 13. Add API examples and docs. 14. Do not expose
+the API publicly before privacy/security review. 15. Avoid retaining
+uploaded X-rays by default.
+
+======================================================================
+8. FRONTEND APPLICATION
+======================================================================
+
+Suggested stack: React + Vite.
+
+Build these screens: 1. Project overview and visible research-prototype
+disclaimer. 2. X-ray upload and preview. 3. Prediction results for all
+15 classes. 4. Grad-CAM explanation viewer. 5. Knowledge answer with
+citations and retrieved passages. 6. Integrated report with model
+outputs, sources, answer and limitations.
+
+Implementation steps: 1. Create React + Vite project in frontend/. 2.
+Create API client and environment-based API URL. 3. Create upload
+component with file validation. 4. Create image preview and
+replace/remove controls. 5. Create prediction table/chart. 6. Create
+Grad-CAM overlay viewer. 7. Create citations/source panel. 8. Create
+integrated report view. 9. Add loading, success and error states. 10.
+Test invalid, oversized and unsupported files. 11. Test backend offline
+and Ollama offline behavior. 12. Test no-relevant-retrieval behavior.
+13. Make layout responsive and accessible. 14. Avoid visuals that imply
+diagnosis or certainty.
+
+======================================================================
+9. PACKAGING, SECURITY AND REPRODUCIBILITY
+======================================================================
+
+1.  Freeze tested dependency versions.
+2.  Record Python, PyTorch, CUDA, torchvision, FastEmbed, FastAPI,
+    Uvicorn and Node versions.
+3.  Do not blindly run pip install -U in the working GPU environment.
+4.  Set random seeds where appropriate.
+5.  Record split seed, model/checkpoint ID, class order, thresholds,
+    transforms, embedding model, index version and Ollama generation
+    settings.
+6.  Review .gitignore.
+7.  Do not commit raw medical images unless redistribution is permitted.
+8.  Do not commit large checkpoints unless licensing/repository limits
+    allow.
+9.  Do not commit patient-identifying data, secrets, virtual
+    environments or temporary uploads.
+10. Review dataset/model licensing before sharing.
+11. Add unit tests, API tests, frontend build and one end-to-end smoke
+    test.
+12. Test missing model, missing index, invalid image and Ollama-offline
+    cases.
+13. Keep upload storage temporary and clean it up.
+14. Avoid logging image contents or unnecessary personal metadata.
+
+======================================================================
+10. README, PRESENTATION AND DEMO
+======================================================================
+
+Update README after implementation is stable. Include: - Overview and
+problem statement. - Architecture diagram. - Dataset and licensing. -
+Fifteen classes. - Notebook descriptions. - Model and training
+configuration. - Metrics with correct context. - Grad-CAM limitations. -
+RAG architecture and two-document limitation. - Ollama, backend and
+frontend setup. - API endpoints and usage. - Tests, limitations, future
+work and disclaimer.
+
+Presentation order: 1. Problem and motivation. 2. Objectives. 3. Dataset
+and preprocessing. 4. DenseNet121. 5. Training and evaluation. 6.
+Grad-CAM. 7. Medical retrieval. 8. Grounded answer generation. 9.
+Integrated architecture. 10. Live demo. 11. Limitations and
+responsible-use statement. 12. Future work.
+
+Suggested 3–5 minute demo: 1. Start Ollama. 2. Start FastAPI. 3. Start
+frontend. 4. Upload a permitted sample image. 5. Show model scores and
+thresholds. 6. Show Grad-CAM. 7. Ask a supported knowledge-base
+question. 8. Open the cited source. 9. Ask an unsupported question and
+show insufficient-evidence behavior. 10. Finish with limitations.
+
+======================================================================
+11. FINAL ACCEPTANCE CHECKLIST
+======================================================================
+
+MODEL AND DATA [ ] Patient-level split integrity verified. [ ] Class
+order consistent across artifacts. [ ] Architecture matches checkpoint.
+[ ] Preprocessing matches training. [ ] All test images found. [ ]
+Fresh-kernel inference completes. [ ] Metrics reproducible. [ ]
+Thresholds derived from validation only.
+
+EXPLAINABILITY [ ] Grad-CAM works from fresh kernel. [ ] Hooks are
+cleaned up. [ ] Overlay dimensions are correct. [ ] Attribution
+limitations documented.
+
+RAG [ ] Index and metadata load. [ ] Retrieval ranking checked. [ ]
+Relevance manually reviewed. [ ] Citation IDs validated. [ ] Claims
+checked against sources. [ ] Unsupported questions handled
+conservatively. [ ] Small knowledge-base limitation disclosed.
+
+APPLICATION [ ] FastAPI endpoints tested. [ ] Frontend upload/results
+work. [ ] Offline and invalid-input states work. [ ] Temporary files
+cleaned up. [ ] No secrets or patient data committed.
+
+DELIVERY [ ] Requirements documented. [ ] README setup tested. [ ]
+Licensing reviewed. [ ] Demo tested. [ ] Non-clinical status clearly
+stated.
+
+======================================================================
+12. IMMEDIATE NEXT ACTION — DO THIS FIRST
+======================================================================
+
+Do not start FastAPI or frontend yet. Complete Notebook 9 first.
+
+The latest validation inspection already confirmed: - Required
+checkpoint/config/index files exist. - PyTorch 2.13.0+cu130. - CUDA
+available on NVIDIA RTX 4050 Laptop GPU. - Ollama responds and
+llama3.2:3b is installed. - 15 disease classes and 15 thresholds. - Test
+metadata has 17,448 records. - All 17,448 test images were found under
+data/raw/images. - Image size 224 and batch size 32.
+
+Before writing Notebook 9 model-loading and inference cells, copy these
+exact definitions from the completed notebooks: 1. Notebook 2:
+transforms, grayscale conversion, Dataset class, target encoding and
+image path resolution. 2. Notebook 3: DenseNet121 initialization, first
+convolution modification, classifier head and checkpoint format.
+
+Do not guess normalization, channel count, architecture or checkpoint
+keys. Build Notebook 9 from those exact definitions, then run it from a
+fresh kernel.
+
+Suggested progress log: docs/PROJECT_PROGRESS.md Record date,
+notebook/module, completed cells, changed files, tests, failures, fixes
+and the next exact action.
+
+END OF ROADMAP

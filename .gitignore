@@ -2,14 +2,28 @@
 # Python
 # -----------------------------
 __pycache__/
+.pytest_cache/
 *.py[cod]
 *.pyo
 *.pyd
+.pytest_cache/
 
 # -----------------------------
 # Virtual Environment
 # -----------------------------
 .venv/
+.venv-1/
+.venv*/
+venv/
+env/
+
+# -----------------------------
+# Temporary Uploads & Runtime Scratch
+# -----------------------------
+uploads/
+app/uploads/
+tmp/
+temp/
 
 # -----------------------------
 # Jupyter
@@ -25,6 +39,9 @@ __pycache__/
 # Environment Variables
 # -----------------------------
 .env
+.env.local
+.env.*.local
+!.env.example
 
 # -----------------------------
 # Large Dataset (DO NOT PUSH)
@@ -50,3 +67,15 @@ logs/
 
 # Outputs
 outputs/
+
+
+# -----------------------------
+# Frontend (React + Vite)
+# -----------------------------
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+!frontend/.env.example
