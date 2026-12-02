@@ -56,14 +56,11 @@ The runnable backend lives under [app/](../app/main.py) (reusing existing modula
 
 ## 3. Frontend Architecture (`frontend/src/`)
 
-Built with React + Vite using an env-configured API base URL (`VITE_API_BASE_URL`, defaulting to `http://127.0.0.1:8000`) and a dark medical-research visual theme (`#070d19` canvas, `#0e1729` cards):
+Built with React + Vite using a **ChatGPT-style dark multimodal workspace** (`VITE_API_BASE_URL`, defaulting to `http://127.0.0.1:8000`) with persistent research-only safety banners:
 
-1. [OverviewPanel.jsx](../frontend/src/components/OverviewPanel.jsx): Live status pills, non-diagnostic safety banner, interactive 4-stage pipeline inspector, and 15-label scope explorer.
-2. [UploadPanel.jsx](../frontend/src/components/UploadPanel.jsx): Client-side extension/magic-byte/size validation, synthetic chest phantom generator, zoom/brightness/contrast/invert display windowing, `Grad-CAM` / `Grad-CAM++` selector, and `Predict Only` / `Grad-CAM Only` / `Run Integrated Analysis` triggers.
-3. [PredictionsPanel.jsx](../frontend/src/components/PredictionsPanel.jsx): Full 15-class table comparing uncalibrated sigmoid score vs locked validation F1 threshold, filter/sort controls, educational cutoff sensitivity simulator, and quick jump to Grad-CAM or KB.
-4. [GradCamPanel.jsx](../frontend/src/components/GradCamPanel.jsx): Side-by-side, opacity blend slider, and split-wipe comparator with class switcher, `Grad-CAM` / `Grad-CAM++` toggle, and hook cleanup badge.
-5. [KnowledgePanel.jsx](../frontend/src/components/KnowledgePanel.jsx): Evidence-grounded QA panel supporting clickable `[S#]` inline pills that highlight verbatim chunks and open clickable `medlineplus.gov` links.
-6. [IntegratedReportPanel.jsx](../frontend/src/components/IntegratedReportPanel.jsx): Strictly separated 4-section view + JSON clipboard/file export.
+1. [App.jsx](../frontend/src/App.jsx) & [ChatSidebar.jsx](../frontend/src/components/ChatSidebar.jsx): Multi-thread conversation history, `+ New Case Chat`, live service readiness badges, guardrail tester toggle, and Architecture & 15-Label Scope modal ([OverviewPanel.jsx](../frontend/src/components/OverviewPanel.jsx)).
+2. [ChatComposer.jsx](../frontend/src/components/ChatComposer.jsx): Sticky prompt input (`Enter` to send), drag-and-drop / file picker X-ray staging with magic-byte/size validation, synthetic phantom loader, inline display windowing, `Grad-CAM` / `Grad-CAM++` selector, and image (`analyze`/`predict`/`explain`) or text (`chat`/`retrieve`) mode controls.
+3. [ChatMessage.jsx](../frontend/src/components/ChatMessage.jsx): Multimodal conversation cards rendering separated sections directly inside each assistant response: cited LLM prose ([CitationText.jsx](../frontend/src/components/CitationText.jsx)) with JSON export, embedded [PredictionsPanel.jsx](../frontend/src/components/PredictionsPanel.jsx) (15-class score table & Cutoff Sensitivity Simulator), embedded [GradCamPanel.jsx](../frontend/src/components/GradCamPanel.jsx) (Side-by-Side, Opacity Blend Slider, Split-Wipe Comparator & in-place `Grad-CAM++` toggle), and highlighted verbatim `[S1..Sk]` source cards.
 
 ---
 

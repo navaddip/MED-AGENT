@@ -24,17 +24,16 @@
 ## 2. Automated Frontend Suite & Build (`vitest run` + `vite build`)
 
 - **Command**: `Push-Location c:\Users\HP\MED-AGENT\frontend; npm test; npm run build`
-- **Vitest Observed Result**: **`1 test file passed, 6 passed (6)`** (`Duration: 7.31s`, `tests 1.52s`)
-  1. Non-diagnostic safety banner + graceful handling when backend API is offline (`TypeError: Failed to fetch` -> `API: Offline` + alert).
-  2. Client-side file rejection (unsupported extension, empty/corrupt magic bytes, oversized upload simulation) and upload preview/replace/remove.
-  3. Ollama offline & zero-retrieval handling while keeping Predictions, Grad-CAM, LLM Synthesis, and Sources strictly separated.
-  4. Backend HTTP 400 error display, `Grad-CAM Only` recompute flow, and `insufficient_evidence` `/ask` status badge.
-  5. Interactive 4-stage pipeline explorer, 1-click synthetic phantom loader, radiograph display windowing/invert controls, `Attribution Method` selector (`gradcam++`), cutoff sensitivity simulator, `[S#]` inline citation highlighting, and Grad-CAM blend/split-wipe modes.
-  6. `GradCamPanel` live switcher from `Grad-CAM` -> `Grad-CAM++` (`/explain` multipart `method=gradcam++`) + `chatQuestion()` helper hitting `POST /chat`.
-- **Vite Production Build Observed Result**: **`built in 797ms`** (`37 modules transformed`)
+- **Vitest Observed Result**: **`1 test file passed, 5 passed (5)`** (`Duration: 6.16s`, `tests 1.44s`) for the ChatGPT-style multimodal interface:
+  1. Prominent non-diagnostic safety banner + graceful handling when backend API is offline (`API: Offline` + alert).
+  2. Client-side upload validation in the sticky composer (unsupported `.pdf`, 0-byte, corrupt magic bytes, simulated `>15 MB` upload), preview windowing/invert controls, and `Remove`.
+  3. Ollama offline (`Status: llm_offline`) & zero-retrieval handling while rendering cleanly separated Answer prose, `15-Class Scores`, `Grad-CAM` map, and empty `Sources` directly inside the assistant chat turn.
+  4. `Predict Only` backend HTTP `400` error display, session X-ray re-attach -> `Grad-CAM Only` -> in-turn `Grad-CAM++` recompute, and out-of-scope `/chat` `insufficient_evidence` refusal (`oos_confabulation_blocked`).
+  5. Architecture & Scope modal (`Grad-CAM / Grad-CAM++` tab), 1-click ChatGPT starter phantom analysis card, `[S1]` citation pill highlight linkage, Cutoff Sensitivity Simulator, `Grad-CAM` Blend/Split-Wipe modes, `+ New Case Chat` thread creation, and direct `chatQuestion()` -> `POST /chat` call.
+- **Vite Production Build Observed Result**: **`built in 830ms`** (`37 modules transformed`)
   - `dist/index.html`: `0.45 kB` (`gzip: 0.31 kB`)
-  - `dist/assets/index-D6Yr1nSf.css`: `16.70 kB` (`gzip: 4.24 kB`)
-  - `dist/assets/index-DN_zOPtz.js`: `209.72 kB` (`gzip: 64.88 kB`)
+  - `dist/assets/index-CBbh4Oxe.css`: `27.46 kB` (`gzip: 6.29 kB`)
+  - `dist/assets/index-Cw2cke8c.js`: `212.14 kB` (`gzip: 65.84 kB`)
 
 ---
 
@@ -42,7 +41,7 @@
 
 - **Command**: `c:\Users\HP\MED-AGENT\.venv-1\Scripts\python.exe c:\Users\HP\MED-AGENT\scripts\smoke_test.py --require-ollama`
 - **Servers**: Uvicorn (`http://127.0.0.1:8000`, CUDA `best_model.pth`), Vite Preview (`http://127.0.0.1:5173`), Ollama `0.40.19` (`llama3.2:3b`)
-- **Observed Result**: **`overall_status: PASS` in `19.22s`**
+- **Observed Result**: **`overall_status: PASS` in `19.67s`**
 
 | Check | Live Observed Outcome |
 | :--- | :--- |
@@ -61,12 +60,12 @@
 ## 4. Browser Dark-UI Verification & Verification Boundaries
 
 - **Dark UI Screenshots Captured via Headless Edge DevTools (`1440x960`)**:
-  - [ui_01_overview.png](images/ui_01_overview.png) (`274,960` bytes)
-  - [ui_02_upload_workbench.png](images/ui_02_upload_workbench.png) (`123,826` bytes)
-  - [ui_03_predictions.png](images/ui_03_predictions.png) (`200,620` bytes)
-  - [ui_04_gradcam.png](images/ui_04_gradcam.png) (`191,108` bytes)
-  - [ui_05_knowledge_qa.png](images/ui_05_knowledge_qa.png) (`369,890` bytes)
-  - [ui_06_integrated_report.png](images/ui_06_integrated_report.png) (`383,865` bytes)
+  - [ui_01_overview.png](images/ui_01_overview.png) (`278,285` bytes)
+  - [ui_02_upload_workbench.png](images/ui_02_upload_workbench.png) (`311,637` bytes)
+  - [ui_03_predictions.png](images/ui_03_predictions.png) (`200,779` bytes)
+  - [ui_04_gradcam.png](images/ui_04_gradcam.png) (`205,462` bytes)
+  - [ui_05_knowledge_qa.png](images/ui_05_knowledge_qa.png) (`214,759` bytes)
+  - [ui_06_integrated_report.png](images/ui_06_integrated_report.png) (`202,650` bytes)
 - **What Used Mocks / What Was Live**:
   - Ollama offline, retry exhaustion, and empty-JSON fallback paths were verified with mocked `requests` sessions in `tests/test_pipeline_and_generation.py` and `tests/test_api.py` (while live `llama3.2:3b` online execution ran during `scripts/smoke_test.py` and Edge screenshot capture).
   - Frontend tests in `Vitest` stub `globalThis.fetch`; full live browser-to-FastAPI execution was verified via `uvicorn` + `vite preview` + `msedge.exe` CDP walkthrough and `scripts/smoke_test.py`.
