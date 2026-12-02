@@ -8,6 +8,18 @@
 > **Research &amp; Educational Prototype Only — NOT a Medical Device.**
 > MedAgent does **not** perform clinical diagnosis, prescribe medications or treatments, or provide verified pathology localization. Classifier probabilities are **uncalibrated** (`Mean ECE = 0.3294`), Grad-CAM overlays are coarse convolutional gradient maps rather than lesion segmentation masks, and the starter knowledge base contains **only 2 MedlinePlus articles** (*Atelectasis* and *Pleural Effusion*; 11 chunks). Raw NIH chest X-ray images and `.pth` checkpoints are excluded from Git tracking via [`.gitignore`](.gitignore) to respect upstream dataset licensing and repository limits.
 
+### Documentation & Verification Index
+
+| Document | Purpose |
+| :--- | :--- |
+| [`docs/architecture.md`](docs/architecture.md) | End-to-end Mermaid system diagram, module contracts (`app/` &amp; `frontend/`), security &amp; fallback boundaries |
+| [`docs/API_USAGE.md`](docs/API_USAGE.md) | FastAPI configuration variables, security controls, structured errors &amp; `curl` examples for all 8 routes |
+| [`docs/results_and_limitations.md`](docs/results_and_limitations.md) | Consolidated quantitative NB 09–11 metrics, calibration ECE, brightness stress tests &amp; known gaps |
+| [`docs/INTEGRATION_RESULTS.md`](docs/INTEGRATION_RESULTS.md) | Observed automated `pytest`, `vitest`, `vite build`, live smoke-run &amp; dark-UI browser verification outputs |
+| [`docs/PROGRESS_AUDIT.md`](docs/PROGRESS_AUDIT.md) | Verified phase-by-phase engineering checklist (`DONE` / `SKIPPED` / human owner `TODO`s) |
+| [`docs/sample_reports/`](docs/sample_reports/README.md) | Tracked non-PII live `POST /analyze` JSON report (`Grad-CAM++`) + PNG overlay preview |
+| [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) &amp; [`docs/PRESENTATION_OUTLINE.md`](docs/PRESENTATION_OUTLINE.md) | 4-minute live walkthrough guide &amp; 10-slide technical review outline |
+
 ---
 
 ## Table of Contents
@@ -127,25 +139,28 @@ MED-AGENT/
 
 ## 4. Live Interactive Web Application Screenshots
 
-Captured from the live production preview (`http://127.0.0.1:5173/`) connected to FastAPI (`http://127.0.0.1:8000`) and local Ollama (`llama3.2:3b`) using the non-clinical `synthetic_chest_phantom.png` test pattern:
+Captured from the live **dark medical-research dashboard** (`http://127.0.0.1:5173/`, `#070d19` canvas / `#0e1729` cards) connected to FastAPI (`http://127.0.0.1:8000`) and local Ollama (`llama3.2:3b`) using the non-clinical `synthetic_chest_phantom.png` test pattern:
 
 - **Screen 1 — Overview, Pipeline Explorer &amp; 15-Label Scope**: Interactive 4-stage pipeline inspector, live service badges (`API: Ready`, `Model: Loaded`, `Index: Loaded`, `Ollama: Online`), clickable 15-label explorer showing KB coverage, and 1-click **Load Interactive Demo Phantom**.
   ![Overview Screen](docs/images/ui_01_overview.png)
 
-- **Screen 2 — Radiograph Workbench &amp; Guardrail Tester**: Drag-and-drop / file picker upload, client-side extension/MIME/byte/magic-header validation, optional Upload Guardrail Simulator (`.pdf`, 0-byte, corrupt `.png`, >15 MB), and display-only X-ray viewport controls (`Zoom 1.0×–2.5×`, `Brightness`, `Contrast`, `Invert Grayscale`, `Reset View`).
+- **Screen 2 — Radiograph Workbench &amp; Guardrail Tester**: Drag-and-drop / file picker upload, client-side extension/MIME/byte/magic-header validation, optional Upload Guardrail Simulator (`.pdf`, 0-byte, corrupt `.png`, >15 MB), attribution method picker (`Grad-CAM` / `Grad-CAM++`), and display-only X-ray viewport controls (`Zoom 1.0×–2.5×`, `Brightness`, `Contrast`, `Invert Grayscale`, `Reset View`).
   ![Upload Workbench](docs/images/ui_02_upload_workbench.png)
 
 - **Screen 3 — 15-Class Classifier Scores &amp; Cutoff Sensitivity Simulator**: Sortable/searchable 15-class score table displaying uncalibrated probabilities, red validation threshold ticks (`optimal_thresholds.json`), educational **Cutoff Sensitivity Simulator** overlay, and quick `Inspect Grad-CAM` / `Ask KB` buttons.
   ![15-Class Predictions Table](docs/images/ui_03_predictions.png)
 
-- **Screen 4 — Interactive Grad-CAM Attribution Viewer**: Three comparison modes (**Side-by-Side**, **Overlay Blend Slider** 0–100%, **Split Wipe Comparator** divider), zoom control, quick predicted-class switcher chips, min/mean/max activation stats, and `hooks_cleaned: true` verification.
+- **Screen 4 — Interactive Grad-CAM / Grad-CAM++ Attribution Viewer**: Instant algorithm switcher (`Grad-CAM` vs `Grad-CAM++`), three comparison modes (**Side-by-Side**, **Overlay Blend Slider** 0–100%, **Split Wipe Comparator** divider), zoom control, quick predicted-class switcher chips, min/mean/max activation stats, and `hooks_cleaned: true` verification.
   ![Grad-CAM Blend Viewer](docs/images/ui_04_gradcam.png)
 
 - **Screen 5 — Cited Medical Knowledge QA**: Split-pane QA studio + verbatim MedlinePlus passage stack with cosine similarity bars, status badges, and synchronized clickable **`[S#]`** citation pills highlighting matching source cards.
   ![Cited Knowledge QA](docs/images/ui_05_knowledge_qa.png)
 
-- **Screen 6 — Integrated Analysis Report**: Cleanly separated vision probabilities, Grad-CAM attribution, grounded synthesis, verbatim passages, warnings, mandatory prototype limitations, clipboard copy, and JSON report download.
+- **Screen 6 — Integrated Analysis Report**: Cleanly separated vision probabilities, Grad-CAM / Grad-CAM++ attribution, grounded synthesis, verbatim passages, warnings, mandatory prototype limitations, clipboard copy, and JSON report download.
   ![Integrated Report](docs/images/ui_06_integrated_report.png)
+
+- **Tracked Sample `Grad-CAM++` Output Artifact**: Live non-PII `POST /analyze` JSON ([`sample_synthetic_phantom_report.json`](docs/sample_reports/sample_synthetic_phantom_report.json)) and PNG heatmap overlay (`No Finding` `0.7170`, `hooks_cleaned: true`, valid citations `['S1', 'S2', 'S4']`):
+  ![Sample Synthetic Phantom Grad-CAM++ Overlay](docs/sample_reports/sample_synthetic_phantom_gradcam_pp.png)
 
 ---
 
@@ -398,17 +413,19 @@ Built in React `18.3.1` + Vite `6.4.6` with a **dark medical-research dashboard 
    ```
 
 4. **Start FastAPI backend (`http://127.0.0.1:8000`) &amp; React + Vite frontend (`http://127.0.0.1:5173`)**:
-   Using helper scripts (Windows PowerShell):
+   Using helper scripts (Windows PowerShell; run `Set-ExecutionPolicy -Scope Process Bypass` first if script execution is restricted):
    ```powershell
    .\scripts\run_backend.ps1
-   .\scripts\run_frontend.ps1
+   # In a second terminal:
+   .\scripts\run_frontend.ps1            # Vite dev server
+   .\scripts\run_frontend.ps1 -Preview   # Or build + serve production dist/
    ```
    Or directly across platforms:
    ```powershell
    python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
    cd frontend; npm install; npm run dev
    ```
-   Open `http://127.0.0.1:5173/` in your browser.
+   Open `http://127.0.0.1:5173/` in your browser (`VITE_API_BASE_URL` defaults to `http://127.0.0.1:8000`; override via [`frontend/.env.example`](frontend/.env.example) copied to `frontend/.env`, or root [`.env.example`](.env.example)).
    *(Container Note: `docker-compose.yml` was intentionally skipped because `docker` is not installed on the verification host and GPU + Ollama container passthrough could not be verified.)*
 
 ---
@@ -417,23 +434,28 @@ Built in React `18.3.1` + Vite `6.4.6` with a **dark medical-research dashboard 
 
 All automated test suites and live stack checks ran and passed on the current codebase (full details recorded in [`docs/INTEGRATION_RESULTS.md`](docs/INTEGRATION_RESULTS.md)):
 
+- **Pre-Flight Environment & Artifact Check (`scripts/check_setup.py`)**:
+  ```powershell
+  python scripts/check_setup.py
+  ```
+  - **Result**: **`status: ok`** (`best_model.pth` `84.48 MB`, `optimal_thresholds.json`, `(11, 384)` FastEmbed index, `8/8` Python packages `ok`, Ollama `llama3.2:3b` reachable).
 - **Backend Service Unit &amp; FastAPI Tests (`pytest`)**:
   ```powershell
   python -m pytest -v tests
   ```
-  - **Result**: **`25 passed, 2 warnings in 42.56s`** across all 8 API routes (`/health`, `/model-info`, `/predict`, `/explain`, `/retrieve`, `/ask`, `/chat`, `/analyze`), NB9 &amp; `transform_audit.json` parity, magic-byte/dimension bounds, `Grad-CAM` + `Grad-CAM++` hook cleanup, Ollama retry backoff &amp; offline/empty fallbacks (mocked), and CORS restrictions.
+  - **Result**: **`25 passed, 2 warnings in 25.94s`** across all 8 API routes (`/health`, `/model-info`, `/predict`, `/explain`, `/retrieve`, `/ask`, `/chat`, `/analyze`), NB9 &amp; `transform_audit.json` parity, magic-byte/dimension bounds, `Grad-CAM` + `Grad-CAM++` hook cleanup, Ollama retry backoff &amp; offline/empty fallbacks (mocked), and CORS restrictions.
 - **Frontend Tests &amp; Production Build (`vitest` + `vite build`)**:
   ```powershell
   cd frontend
   npm test
   npm run build
   ```
-  - **Result**: **`6 passed` (`7.31s` test run)** in [`frontend/src/__tests__/App.test.jsx`](frontend/src/__tests__/App.test.jsx); **`vite build` succeeded (`37 modules`, `797ms`)**.
+  - **Result**: **`6 passed` (`9.86s` test run)** in [`frontend/src/__tests__/App.test.jsx`](frontend/src/__tests__/App.test.jsx); **`vite build` succeeded (`37 modules`, `835ms`)**.
 - **Live End-to-End Smoke Suite (`scripts/smoke_test.py --require-ollama`)**:
   ```powershell
   python scripts/smoke_test.py --require-ollama
   ```
-  - **Result**: **`overall_status: PASS` in `19.22s`** against live `http://127.0.0.1:8000` (`cuda`), `http://127.0.0.1:5173/`, and Ollama `0.40.19` (`llama3.2:3b`) using NIH test image `00000076_000.png` (`Cardiomegaly 0.9191`, thresholded positives `["Effusion", "Atelectasis", "Fibrosis"]`, both `Grad-CAM` &amp; `Grad-CAM++` with `hooks_cleaned=true`, corrupt upload `400`, `/chat` citation check `['S1']`, `/ask` OOS refusal, `/analyze` `Grad-CAM++`, `0` leftover temp uploads, `0` notebook cells executed).
+  - **Result**: **`overall_status: PASS` in `29.62s`** against live `http://127.0.0.1:8000` (`cuda`), `http://127.0.0.1:5173/`, and Ollama `0.40.19` (`llama3.2:3b`) using NIH test image `00000076_000.png` (`Cardiomegaly 0.9191`, thresholded positives `["Effusion", "Atelectasis", "Fibrosis"]`, both `Grad-CAM` &amp; `Grad-CAM++` with `hooks_cleaned=true`, corrupt upload `400`, `/chat` citation check `['S1']`, `/ask` OOS refusal, `/analyze` `Grad-CAM++` citations `['S1', 'S2']`, `0` leftover temp uploads, `0` notebook cells executed).
 
 ---
 
