@@ -12,6 +12,7 @@
 
 | Document | Purpose |
 | :--- | :--- |
+| [`docs/MEDAGENT_KNOWLEDGE_TRANSFER.md`](docs/MEDAGENT_KNOWLEDGE_TRANSFER.md) | **Master Single-File Knowledge Transfer (KT)** — full onboarding guide covering notebooks, backend, ChatGPT UI, runbook, tests &amp; limits |
 | [`docs/architecture.md`](docs/architecture.md) | End-to-end Mermaid system diagram, module contracts (`app/` &amp; `frontend/`), security &amp; fallback boundaries |
 | [`docs/API_USAGE.md`](docs/API_USAGE.md) | FastAPI configuration variables, security controls, structured errors &amp; `curl` examples for all 8 routes |
 | [`docs/results_and_limitations.md`](docs/results_and_limitations.md) | Consolidated quantitative NB 09–11 metrics, calibration ECE, brightness stress tests &amp; known gaps |
