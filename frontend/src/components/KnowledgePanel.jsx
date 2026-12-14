@@ -54,8 +54,9 @@ export default function KnowledgePanel({
             <h2 id="knowledge-heading">Evidence-Grounded Knowledge QA &amp; Source Passages</h2>
             <p className="muted-text">
               Retrieves chunks via FastEmbed (<code>BAAI/bge-small-en-v1.5</code>) and synthesizes cited prose via
-              local Ollama (<code>llama3.2:3b</code>). Coverage is strictly limited to 2 starter MedlinePlus
-              documents (Atelectasis and Pleural Effusion; 11 chunks).
+              local Ollama (<code>llama3.2:3b</code>). Educational corpus covers public-domain NLM MedlinePlus Health
+              Topics across chest findings, with partial proxy coverage for broad radiographic patterns and strict
+              abstention outside retrieved evidence.
             </p>
           </div>
           <button
@@ -70,9 +71,9 @@ export default function KnowledgePanel({
 
         {showKbScope && (
           <div className="callout callout-info" role="note">
-            <strong>Starter Vector Index Coverage:</strong> 2 MedlinePlus articles (
-            <code>atelectasis_medlineplus.txt</code>, <code>pleural_effusion_medlineplus.txt</code>) split into 11
-            L2-normalized 384-dim vectors. Questions outside these two conditions trigger abstention guardrails.
+            <strong>Vector Index Scope:</strong> Curated NLM MedlinePlus Health Topics and educational notes built
+            with 384-dim L2-normalized FastEmbed vectors (plus two retained baseline files). Questions outside
+            retrieved passages trigger strict abstention and safety warnings.
           </div>
         )}
 

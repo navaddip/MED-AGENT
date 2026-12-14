@@ -17,7 +17,7 @@ export default function ChatSidebar({
   onToggleSidebar,
 }) {
   const numClasses = modelInfo?.model?.num_classes || 15;
-  const numChunks = modelInfo?.knowledge_base?.number_of_chunks || 11;
+  const numChunks = modelInfo?.knowledge_base?.number_of_chunks || 74;
 
   return (
     <aside

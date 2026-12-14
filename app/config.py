@@ -17,9 +17,10 @@ GRADCAM_DISCLAIMER = (
 )
 
 KB_LIMITATION_TEXT = (
-    "The starter knowledge base currently contains only 2 MedlinePlus documents "
-    "(Atelectasis and Pleural Effusion; 11 chunks). Coverage is not comprehensive or "
-    "clinically safe."
+    "The expanded knowledge base uses curated NLM MedlinePlus Health Topics and "
+    "educational notes; coverage remains partial for non-standalone radiographic patterns "
+    "(such as Consolidation/Infiltration), relies on zero human-confirmed RAG labels yet, "
+    "and is NOT clinically comprehensive or cleared for care."
 )
 
 

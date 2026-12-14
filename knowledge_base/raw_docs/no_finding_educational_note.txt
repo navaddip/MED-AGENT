@@ -1,0 +1,14 @@
+Source title: Interpreting 'No Finding' and Negative Screening Limits in Chest Radiography
+Source URL: https://medlineplus.gov/xrays.html
+Publisher: MedAgent Educational Documentation (referencing NLM MedlinePlus X-Rays & NIH ChestX-ray14 Dataset Documentation)
+Permission: MIT License (Project Educational Note); NLM X-Rays reference is U.S. Government Public Domain
+Accessed: 2026-12-14T17:55:37.667078+00:00
+
+What 'No Finding' Means in NIH ChestX-ray14:
+In the NIH ChestX-ray14 benchmark dataset, 'No Finding' is NOT a disease diagnosis. It indicates that none of the 14 target radiographic pathology labels (Atelectasis, Cardiomegaly, Consolidation, Edema, Effusion, Emphysema, Fibrosis, Hernia, Infiltration, Mass, Nodule, Pleural Thickening, Pneumonia, Pneumothorax) were extracted as positive findings from the retrospective clinical radiology report.
+
+Limitations of a Negative or 'No Finding' Classifier Prediction:
+- Automated deep learning models trained on NLP-extracted report labels can produce false negatives, especially for subtle opacities, early infections, small nodules, or suboptimal inspiratory/portable projections.
+- An absence of one of the 14 NIH ChestX-ray14 classes does not exclude other cardiopulmonary, mediastinal, vascular, bony, or extra-thoracic abnormalities outside the 14 label definitions.
+- A standard chest radiograph (chest X-ray) may not detect every pulmonary, cardiac, or structural condition; follow-up clinical examination, additional views, or chest CT may be required by a qualified physician.
+- MedAgent outputs uncalibrated and calibrated research scores strictly for educational study; never use a high 'No Finding' score or below-threshold abnormality scores to rule out urgent clinical disease.

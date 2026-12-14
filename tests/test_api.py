@@ -140,15 +140,17 @@ def test_1_health_endpoint(api_context) -> None:
 
 
 def test_2_model_info_endpoint(api_context) -> None:
-    client, _, temp_dir, _, _ = api_context
+    client, _, temp_dir, _, pipeline = api_context
+    expected_chunks = len(pipeline.retriever.metadata)
+    expected_docs = len({m["source_name"] for m in pipeline.retriever.metadata})
     resp = client.get("/model-info")
     assert resp.status_code == 200
     body = resp.json()
     assert body["model"]["num_classes"] == 15
     assert body["model"]["normalization"]["mean"] == [0.5]
     assert body["model"]["normalization"]["std"] == [0.5]
-    assert body["knowledge_base"]["number_of_chunks"] == 11
-    assert len(body["knowledge_base"]["documents"]) == 2
+    assert body["knowledge_base"]["number_of_chunks"] == expected_chunks
+    assert len(body["knowledge_base"]["documents"]) == expected_docs
     assert any("uncalibrated" in lim.lower() for lim in body["limitations"])
     _assert_no_temp_uploads(temp_dir)
 
@@ -253,15 +255,16 @@ def test_4_explain_endpoint(api_context, sample_xray_bytes) -> None:
 
 
 def test_5_retrieve_endpoint(api_context) -> None:
-    client, _, temp_dir, _, _ = api_context
+    client, _, temp_dir, _, pipeline = api_context
+    expected_chunks = len(pipeline.retriever.metadata)
 
     resp = client.post("/retrieve", json={"query": "What is atelectasis?", "top_k": 3})
     assert resp.status_code == 200
     body = resp.json()
     assert body["top_k"] == 3
     assert len(body["results"]) == 3
-    assert any("atelectasis" in item["source_name"].lower() for item in body["results"])
-    assert body["knowledge_base"]["number_of_chunks"] == 11
+    assert any("atelectasis" in item["source_name"].lower() or "collapsed_lung" in item["source_name"].lower() for item in body["results"])
+    assert body["knowledge_base"]["number_of_chunks"] == expected_chunks
 
     # Whitespace-only query -> 400 EmptyQueryError
     resp_ws = client.post("/retrieve", json={"query": "   ", "top_k": 3})
@@ -287,7 +290,7 @@ def test_6_ask_endpoint_supported_oos_and_offline(api_context) -> None:
     assert body["citation_check"]["all_identifiers_valid"] is True
     assert body["citation_check"]["valid_ids"] == ["S1"]
     assert "S1" in body["sources"]
-    assert any("2 MedlinePlus documents" in lim for lim in body["limitations"])
+    assert any("knowledge base" in lim.lower() for lim in body["limitations"])
 
     # Out-of-scope confabulation attempt blocked by guardrails
     stub.next_answer = "The typical starting dosage of metformin for diabetes is 500 mg daily."

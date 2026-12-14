@@ -1,22 +1,339 @@
 [
   {
-    "document_id": "135cf10e31f185e1",
-    "source_name": "atelectasis_medlineplus.txt",
-    "source_path": "atelectasis_medlineplus.txt",
-    "file_type": ".txt",
-    "character_count": 5056,
-    "word_count": 810,
-    "page_count": null,
-    "extracted_at": "2026-10-19T09:42:37.220230+00:00"
+    "document_id": "7964644e42920662",
+    "source_name": "asbestos_and_mesothelioma_nlm_topic.txt",
+    "source_path": "knowledge_base\\raw_docs\\asbestos_and_mesothelioma_nlm_topic.txt",
+    "file_type": "txt",
+    "source_title": "Mesothelioma (MedlinePlus Health Topic)",
+    "source_url": "https://medlineplus.gov/mesothelioma.html",
+    "disease_tags": [
+      "Pleural_Thickening"
+    ],
+    "permission_status": "public_domain_us_gov_nlm_with_attribution",
+    "character_count": 1745,
+    "word_count": 252,
+    "page_count": 1,
+    "extracted_at": "2026-12-14T17:55:37.667078+00:00",
+    "sha256": "8c21d5ac5e3943c6a57b24c5ff1eda95df472c157defe8de511c145360c27ff8"
   },
   {
-    "document_id": "234d126227c0f778",
+    "document_id": "628e919b9fbd9fc2",
+    "source_name": "atelectasis_medlineplus.txt",
+    "source_path": "knowledge_base\\raw_docs\\atelectasis_medlineplus.txt",
+    "file_type": "txt",
+    "source_title": "Atelectasis: MedlinePlus Medical Encyclopedia",
+    "source_url": "https://medlineplus.gov/ency/article/000065.htm",
+    "disease_tags": [
+      "Atelectasis"
+    ],
+    "permission_status": "restricted_third_party_adam_do_not_redistribute",
+    "character_count": 5056,
+    "word_count": 810,
+    "page_count": 1,
+    "extracted_at": "2026-10-19T09:41:31.333166+00:00",
+    "sha256": "68e532ec0bb791fa137bd1af001a5850f50f00ad1e03b6c8020e6b3bbf8d2191"
+  },
+  {
+    "document_id": "6623fd1be954d263",
+    "source_name": "cardiomyopathy_nlm_topic.txt",
+    "source_path": "knowledge_base\\raw_docs\\cardiomyopathy_nlm_topic.txt",
+    "file_type": "txt",
+    "source_title": "Cardiomyopathy (MedlinePlus Health Topic)",
+    "source_url": "https://medlineplus.gov/cardiomyopathy.html",
+    "disease_tags": [
+      "Cardiomegaly"
+    ],
+    "permission_status": "public_domain_us_gov_nlm_with_attribution",
+    "character_count": 1498,
+    "word_count": 191,
+    "page_count": 1,
+    "extracted_at": "2026-12-14T17:55:37.667078+00:00",
+    "sha256": "f636f3e606a46ece0791359c5b89438014ec78b00e39c92a20c574e6fa66ce11"
+  },
+  {
+    "document_id": "83eafb19e5e4232a",
+    "source_name": "collapsed_lung_nlm_topic.txt",
+    "source_path": "knowledge_base\\raw_docs\\collapsed_lung_nlm_topic.txt",
+    "file_type": "txt",
+    "source_title": "Collapsed Lung (MedlinePlus Health Topic)",
+    "source_url": "https://medlineplus.gov/collapsedlung.html",
+    "disease_tags": [
+      "Atelectasis",
+      "Pneumothorax"
+    ],
+    "permission_status": "public_domain_us_gov_nlm_with_attribution",
+    "character_count": 1228,
+    "word_count": 181,
+    "page_count": 1,
+    "extracted_at": "2026-12-14T17:55:37.667078+00:00",
+    "sha256": "a102ad31e7ecee1339b4593ac9208065c3e41596b6cb3b301cb03b0bc5baf91a"
+  },
+  {
+    "document_id": "a36be9e258e69c79",
+    "source_name": "copd_nlm_topic.txt",
+    "source_path": "knowledge_base\\raw_docs\\copd_nlm_topic.txt",
+    "file_type": "txt",
+    "source_title": "COPD (MedlinePlus Health Topic)",
+    "source_url": "https://medlineplus.gov/copd.html",
+    "disease_tags": [
+      "Emphysema"
+    ],
+    "permission_status": "public_domain_us_gov_nlm_with_attribution",
+    "character_count": 6930,
+    "word_count": 1150,
+    "page_count": 1,
+    "extracted_at": "2026-12-14T17:55:37.667078+00:00",
+    "sha256": "2eeedb47338f29d0008b3275349e9953edb20767aaee88c95c1a691d4d6dae76"
+  },
+  {
+    "document_id": "c41b0ed17da34ec9",
+    "source_name": "edema_nlm_topic.txt",
+    "source_path": "knowledge_base\\raw_docs\\edema_nlm_topic.txt",
+    "file_type": "txt",
+    "source_title": "Edema (MedlinePlus Health Topic)",
+    "source_url": "https://medlineplus.gov/edema.html",
+    "disease_tags": [
+      "Edema"
+    ],
+    "permission_status": "public_domain_us_gov_nlm_with_attribution",
+    "character_count": 1102,
+    "word_count": 158,
+    "page_count": 1,
+    "extracted_at": "2026-12-14T17:55:37.667078+00:00",
+    "sha256": "12f99c70df7c871a668ebd40ea363a0b8ff42f25ff3532978d57aa91be653426"
+  },
+  {
+    "document_id": "3dd8d6725e8b623d",
+    "source_name": "emphysema_nlm_topic.txt",
+    "source_path": "knowledge_base\\raw_docs\\emphysema_nlm_topic.txt",
+    "file_type": "txt",
+    "source_title": "Emphysema (MedlinePlus Health Topic)",
+    "source_url": "https://medlineplus.gov/emphysema.html",
+    "disease_tags": [
+      "Emphysema"
+    ],
+    "permission_status": "public_domain_us_gov_nlm_with_attribution",
+    "character_count": 6146,
+    "word_count": 998,
+    "page_count": 1,
+    "extracted_at": "2026-12-14T17:55:37.667078+00:00",
+    "sha256": "09ea2a6f02bc47362e0225b40e91945c51a5272dfd98bfa352cd41fcd60c7214"
+  },
+  {
+    "document_id": "2525d97a5ea94213",
+    "source_name": "heart_failure_nlm_topic.txt",
+    "source_path": "knowledge_base\\raw_docs\\heart_failure_nlm_topic.txt",
+    "file_type": "txt",
+    "source_title": "Heart Failure (MedlinePlus Health Topic)",
+    "source_url": "https://medlineplus.gov/heartfailure.html",
+    "disease_tags": [
+      "Cardiomegaly",
+      "Edema",
+      "Effusion"
+    ],
+    "permission_status": "public_domain_us_gov_nlm_with_attribution",
+    "character_count": 7470,
+    "word_count": 1205,
+    "page_count": 1,
+    "extracted_at": "2026-12-14T17:55:37.667078+00:00",
+    "sha256": "eefb6aae3c60164a37f18d6dbac118d1ebffa39a5d41fec0ac842ff6eb97e697"
+  },
+  {
+    "document_id": "d88a24b24e735a34",
+    "source_name": "heart_health_tests_nlm_topic.txt",
+    "source_path": "knowledge_base\\raw_docs\\heart_health_tests_nlm_topic.txt",
+    "file_type": "txt",
+    "source_title": "Heart Health Tests (MedlinePlus Health Topic)",
+    "source_url": "https://medlineplus.gov/hearthealthtests.html",
+    "disease_tags": [
+      "Cardiomegaly"
+    ],
+    "permission_status": "public_domain_us_gov_nlm_with_attribution",
+    "character_count": 6942,
+    "word_count": 1129,
+    "page_count": 1,
+    "extracted_at": "2026-12-14T17:55:37.667078+00:00",
+    "sha256": "47017334acc95629d6911e15f4b725f5c0374ed6f87b8a10d7a91cac168dccd3"
+  },
+  {
+    "document_id": "8a1add2d210fad34",
+    "source_name": "hiatal_hernia_nlm_topic.txt",
+    "source_path": "knowledge_base\\raw_docs\\hiatal_hernia_nlm_topic.txt",
+    "file_type": "txt",
+    "source_title": "Hiatal Hernia (MedlinePlus Health Topic)",
+    "source_url": "https://medlineplus.gov/hiatalhernia.html",
+    "disease_tags": [
+      "Hernia"
+    ],
+    "permission_status": "public_domain_us_gov_nlm_with_attribution",
+    "character_count": 2036,
+    "word_count": 324,
+    "page_count": 1,
+    "extracted_at": "2026-12-14T17:55:37.667078+00:00",
+    "sha256": "bcf459d372e5b0d351dd9409367bc3cc7c61dc9c7dd4a9698d3158fb611ee097"
+  },
+  {
+    "document_id": "3483d0c4557fbf08",
+    "source_name": "interstitial_lung_diseases_nlm_topic.txt",
+    "source_path": "knowledge_base\\raw_docs\\interstitial_lung_diseases_nlm_topic.txt",
+    "file_type": "txt",
+    "source_title": "Interstitial Lung Diseases (MedlinePlus Health Topic)",
+    "source_url": "https://medlineplus.gov/interstitiallungdiseases.html",
+    "disease_tags": [
+      "Fibrosis",
+      "Infiltration"
+    ],
+    "permission_status": "public_domain_us_gov_nlm_with_attribution",
+    "character_count": 1516,
+    "word_count": 206,
+    "page_count": 1,
+    "extracted_at": "2026-12-14T17:55:37.667078+00:00",
+    "sha256": "d1f62eb87bf915051aa9829a635b26650798b3d17f755347967a45baf31405ab"
+  },
+  {
+    "document_id": "e28a721a21f6e508",
+    "source_name": "lung_cancer_nlm_topic.txt",
+    "source_path": "knowledge_base\\raw_docs\\lung_cancer_nlm_topic.txt",
+    "file_type": "txt",
+    "source_title": "Lung Cancer (MedlinePlus Health Topic)",
+    "source_url": "https://medlineplus.gov/lungcancer.html",
+    "disease_tags": [
+      "Mass",
+      "Nodule"
+    ],
+    "permission_status": "public_domain_us_gov_nlm_with_attribution",
+    "character_count": 5644,
+    "word_count": 962,
+    "page_count": 1,
+    "extracted_at": "2026-12-14T17:55:37.667078+00:00",
+    "sha256": "54f8d485f36599e946268f7547eacc228fd74b464abaae8a6bf81a0dff886e68"
+  },
+  {
+    "document_id": "52a7d58caee53241",
+    "source_name": "lung_diseases_nlm_topic.txt",
+    "source_path": "knowledge_base\\raw_docs\\lung_diseases_nlm_topic.txt",
+    "file_type": "txt",
+    "source_title": "Lung Diseases (MedlinePlus Health Topic)",
+    "source_url": "https://medlineplus.gov/lungdiseases.html",
+    "disease_tags": [
+      "Consolidation",
+      "Infiltration",
+      "Mass",
+      "Nodule"
+    ],
+    "permission_status": "public_domain_us_gov_nlm_with_attribution",
+    "character_count": 1236,
+    "word_count": 172,
+    "page_count": 1,
+    "extracted_at": "2026-12-14T17:55:37.667078+00:00",
+    "sha256": "b76750a1621ff82874e85831747dfd6b49855cc840a11012e35d57952717bf86"
+  },
+  {
+    "document_id": "d787a3f9489361b1",
+    "source_name": "no_finding_educational_note.txt",
+    "source_path": "knowledge_base\\raw_docs\\no_finding_educational_note.txt",
+    "file_type": "txt",
+    "source_title": "Interpreting 'No Finding' and Negative Screening Limits in Chest Radiography",
+    "source_url": "https://medlineplus.gov/xrays.html",
+    "disease_tags": [
+      "No Finding"
+    ],
+    "permission_status": "mit_project_note_public_domain_ref",
+    "character_count": 1749,
+    "word_count": 223,
+    "page_count": 1,
+    "extracted_at": "2026-12-14T17:55:37.667078+00:00",
+    "sha256": "9f76e73f2eb605964c1017ecb4096d9d80e912bdec91565d97410b04e57fed41"
+  },
+  {
+    "document_id": "d248a905192e1f59",
+    "source_name": "pleural_disorders_nlm_topic.txt",
+    "source_path": "knowledge_base\\raw_docs\\pleural_disorders_nlm_topic.txt",
+    "file_type": "txt",
+    "source_title": "Pleural Disorders (MedlinePlus Health Topic)",
+    "source_url": "https://medlineplus.gov/pleuraldisorders.html",
+    "disease_tags": [
+      "Effusion",
+      "Pleural_Thickening",
+      "Pneumothorax"
+    ],
+    "permission_status": "public_domain_us_gov_nlm_with_attribution",
+    "character_count": 1717,
+    "word_count": 248,
+    "page_count": 1,
+    "extracted_at": "2026-12-14T17:55:37.667078+00:00",
+    "sha256": "6f622987442c6aeed60f9f40e07cb00cc0b0057e7d103c53d26b63161e49e8e0"
+  },
+  {
+    "document_id": "c63d62198c9f6121",
     "source_name": "pleural_effusion_medlineplus.txt",
-    "source_path": "pleural_effusion_medlineplus.txt",
-    "file_type": ".txt",
+    "source_path": "knowledge_base\\raw_docs\\pleural_effusion_medlineplus.txt",
+    "file_type": "txt",
+    "source_title": "Pleural effusion: MedlinePlus Medical Encyclopedia",
+    "source_url": "https://medlineplus.gov/ency/article/000086.htm",
+    "disease_tags": [
+      "Effusion"
+    ],
+    "permission_status": "restricted_third_party_adam_do_not_redistribute",
     "character_count": 5289,
     "word_count": 851,
-    "page_count": null,
-    "extracted_at": "2026-10-19T09:42:37.233501+00:00"
+    "page_count": 1,
+    "extracted_at": "2026-10-19T09:41:32.333728+00:00",
+    "sha256": "0182c25a038c48ff26283b6ff7adafc4b004ba7d231d9e705137b5fcc34e8090"
+  },
+  {
+    "document_id": "a618b5df1966e378",
+    "source_name": "pneumonia_nlm_topic.txt",
+    "source_path": "knowledge_base\\raw_docs\\pneumonia_nlm_topic.txt",
+    "file_type": "txt",
+    "source_title": "Pneumonia (MedlinePlus Health Topic)",
+    "source_url": "https://medlineplus.gov/pneumonia.html",
+    "disease_tags": [
+      "Consolidation",
+      "Infiltration",
+      "Pneumonia"
+    ],
+    "permission_status": "public_domain_us_gov_nlm_with_attribution",
+    "character_count": 6290,
+    "word_count": 1026,
+    "page_count": 1,
+    "extracted_at": "2026-12-14T17:55:37.667078+00:00",
+    "sha256": "6f946a757946822c8b75d4c2ef5d78b39e7ba1029f4f8ad2af81a3747cc5316e"
+  },
+  {
+    "document_id": "939ff24dc13ec237",
+    "source_name": "pulmonary_fibrosis_nlm_topic.txt",
+    "source_path": "knowledge_base\\raw_docs\\pulmonary_fibrosis_nlm_topic.txt",
+    "file_type": "txt",
+    "source_title": "Pulmonary Fibrosis (MedlinePlus Health Topic)",
+    "source_url": "https://medlineplus.gov/pulmonaryfibrosis.html",
+    "disease_tags": [
+      "Fibrosis"
+    ],
+    "permission_status": "public_domain_us_gov_nlm_with_attribution",
+    "character_count": 1676,
+    "word_count": 240,
+    "page_count": 1,
+    "extracted_at": "2026-12-14T17:55:37.667078+00:00",
+    "sha256": "c1b21a3f5a048a5a34365390f82033fa054c345fb60e9c92721f52fcabafef1f"
+  },
+  {
+    "document_id": "bca03da8f817ba16",
+    "source_name": "xrays_and_imaging_nlm_topic.txt",
+    "source_path": "knowledge_base\\raw_docs\\xrays_and_imaging_nlm_topic.txt",
+    "file_type": "txt",
+    "source_title": "X-Rays (MedlinePlus Health Topic)",
+    "source_url": "https://medlineplus.gov/xrays.html",
+    "disease_tags": [
+      "Consolidation",
+      "Infiltration",
+      "No Finding"
+    ],
+    "permission_status": "public_domain_us_gov_nlm_with_attribution",
+    "character_count": 2354,
+    "word_count": 377,
+    "page_count": 1,
+    "extracted_at": "2026-12-14T17:55:37.667078+00:00",
+    "sha256": "fa520d2d0d892c8749fab92ca8a10bae6f72199b219bf54b1166feb9ad612189"
   }
 ]

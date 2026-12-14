@@ -1,5 +1,67 @@
-chunk_id,document_id,source_name,source_path,chunk_index,text,character_count,word_count
-ab3ce6904161306efe97,135cf10e31f185e1,atelectasis_medlineplus.txt,atelectasis_medlineplus.txt,0,"Source title: Atelectasis: MedlinePlus Medical Encyclopedia
+chunk_id,document_id,source_name,source_title,source_url,chunk_index,text
+ed9a0e067495efa287c8,7964644e42920662,asbestos_and_mesothelioma_nlm_topic.txt,Mesothelioma (MedlinePlus Health Topic),https://medlineplus.gov/mesothelioma.html,0,"Source title: Mesothelioma (MedlinePlus Health Topic)
+Source URL: https://medlineplus.gov/mesothelioma.html
+Publisher: National Library of Medicine
+License: U.S. Federal Government Public Domain (17 U.S.C. 105) — Attribution: MedlinePlus, National Library of Medicine
+Disease tags: Pleural_Thickening
+Retrieved via: https://wsearch.nlm.nih.gov/ws/query?db=healthTopics
+Accessed: 2026-12-14T17:55:37.667078+00:00
+
+Mesothelioma
+Alternative names / synonyms: Malignant mesothelioma
+MeSH terms: Mesothelioma
+
+The tissue that lines your lungs, stomach, heart, and other organs is called mesothelium. Mesothelioma, also known as malignant mesothelioma, is cancer of that tissue. It usually starts in the lungs, but can also start in the abdomen or other organs.
+Malignant mesothelioma is rare but serious. Most people who get it have worked or lived in places where they inhaled or swallowed asbestos particles. After being exposed to asbestos, it usually takes a long time for the disease to form.
+Symptoms include:
+
+- Trouble breathing
+
+- Cough
+
+- Pain under the rib cage
+
+- Pain, swelling, or lumps in the abdomen
+
+- Weight loss for no known reason
+
+- Blood clots
+
+- Constipation
+
+- Fatigue
+Sometimes it"
+17f11f8fcf2723922ebe,7964644e42920662,asbestos_and_mesothelioma_nlm_topic.txt,Mesothelioma (MedlinePlus Health Topic),https://medlineplus.gov/mesothelioma.html,1,"s include:
+
+- Trouble breathing
+
+- Cough
+
+- Pain under the rib cage
+
+- Pain, swelling, or lumps in the abdomen
+
+- Weight loss for no known reason
+
+- Blood clots
+
+- Constipation
+
+- Fatigue
+Sometimes it is hard to tell the difference between malignant mesothelioma and lung cancer. To find out if you have mesothelioma, your health care provider will likely use a physical exam, imaging tests, and a biopsy.
+Malignant mesothelioma is often found when it is advanced. This makes it harder to treat. Treatment options may include:
+
+- Surgery
+
+- Radiation therapy
+
+- Chemotherapy
+
+- Immunotherapy
+
+- Targeted therapy, which uses drugs or other substances that attack specific cancer cells with less harm to normal cells
+NIH: National Cancer Institute"
+63716e4f09aa3a9aa646,628e919b9fbd9fc2,atelectasis_medlineplus.txt,Atelectasis: MedlinePlus Medical Encyclopedia,https://medlineplus.gov/ency/article/000065.htm,0,"Source title: Atelectasis: MedlinePlus Medical Encyclopedia
 Source URL: https://medlineplus.gov/ency/article/000065.htm
 Accessed: 2026-10-19T09:41:31.333166+00:00
 
@@ -20,8 +82,9 @@ Use of a
 breathing tube
 Foreign object in the airway (most common in children)
 Lung disease
-Mucus that plugs the",1186,188
-ce28615aedde0251a4e5,135cf10e31f185e1,atelectasis_medlineplus.txt,atelectasis_medlineplus.txt,1,"re or were in the hospital.
+Mucus that plugs the airway
+Pressu"
+600b007d9c57062d51a4,628e919b9fbd9fc2,atelectasis_medlineplus.txt,Atelectasis: MedlinePlus Medical Encyclopedia,https://medlineplus.gov/ency/article/000065.htm,1,"the hospital.
 Risk factors for developing atelectasis include:
 Anesthesia
 Use of a
@@ -58,8 +121,8 @@ The goal of treatment is to treat the underlying cause and re-expand the collaps
 Treatments include one or more of the following:
 Clap (
 percussion
-) on",1199,202
-305c518e5d2cab4bf5b9,135cf10e31f185e1,atelectasis_medlineplus.txt,atelectasis_medlineplus.txt,2,"re-expand the collapsed lung tissue. If fluid is putting pressure on the lung, removing the fluid may allow the lung to expand.
+) on the chest to l"
+193ad9cfc19ca31ba62f,628e919b9fbd9fc2,atelectasis_medlineplus.txt,Atelectasis: MedlinePlus Medical Encyclopedia,https://medlineplus.gov/ency/article/000065.htm,2,"collapsed lung tissue. If fluid is putting pressure on the lung, removing the fluid may allow the lung to expand.
 Treatments include one or more of the following:
 Clap (
 percussion
@@ -79,9 +142,8 @@ Be physically active if possible
 Outlook (Prognosis)
 In an adult, atelectasis in a small area of the lung is usually not life threatening. The rest of the lung can make up for the collapsed area, bringing in enough oxygen for the body to function.
 Large areas of atelectasis may be life threatening, often in a baby or small child, or in someone who has another lung disease or illness.
-The collapsed lung usually reinflates slowly if",1198,207
-80114bc667fa795438b0,135cf10e31f185e1,atelectasis_medlineplus.txt,atelectasis_medlineplus.txt,3,"to function.
-Large areas of atelectasis may be life threatening, often in a baby or small child, or in someone who has another lung disease or illness.
+The collapsed lung usually reinflates slowly if the airway bloc"
+21228b5aded0de4d3ce8,628e919b9fbd9fc2,atelectasis_medlineplus.txt,Atelectasis: MedlinePlus Medical Encyclopedia,https://medlineplus.gov/ency/article/000065.htm,3,"rge areas of atelectasis may be life threatening, often in a baby or small child, or in someone who has another lung disease or illness.
 The collapsed lung usually reinflates slowly if the airway blockage has been removed. Scarring or damage may remain.
 The outlook depends on the underlying disease. For example, people with extensive cancer often don't do well, while those with simple atelectasis after surgery have a very good outcome.
 Possible Complications
@@ -103,8 +165,8 @@ Respiratory system
 References
 Frohlich M, Prentice B, JaffÃ© A. Air and fluid in the pleural space, and atelectasis. In: Bush A, Deterding R, Li AM, et al.
 Kendig and Wilmott's Disorders of the Respiratory Tract in Children
-. 10th ed.",1199,188
-d5f3a0be4953ac41736a,135cf10e31f185e1,atelectasis_medlineplus.txt,atelectasis_medlineplus.txt,4,"lich M, Prentice B, JaffÃ© A. Air and fluid in the pleural space, and atelectasis. In: Bush A, Deterding R, Li AM, et al.
+. 10th ed. Philadelphia, P"
+96a5d566467f8ce80fd3,628e919b9fbd9fc2,atelectasis_medlineplus.txt,Atelectasis: MedlinePlus Medical Encyclopedia,https://medlineplus.gov/ency/article/000065.htm,4,"B, JaffÃ© A. Air and fluid in the pleural space, and atelectasis. In: Bush A, Deterding R, Li AM, et al.
 Kendig and Wilmott's Disorders of the Respiratory Tract in Children
 . 10th ed. Philadelphia, PA: Elsevier; 2024:chap 81.
 O'Donnell AE. Bronchiectasis, atelectasis, and cavitary or cystic lung diseases. In: Goldman L, Cooney KA, eds.
@@ -117,8 +179,903 @@ Review Date 8/19/2024
 Updated by: Allen J. Blaivas, DO, Division of Pulmonary, Critical Care, and Sleep Medicine, VA New Jersey Health Care System, Clinical Assistant Professor, Rutgers New Jersey Medical School, East Orange, NJ. Review provided by VeriMed Healthcare Network. Also reviewed by David C. Dugdale, MD, Medical Director, Brenda Conaway, Editorial Director, and the A.D.A.M. Editorial team.
 Learn how to cite this page
 Related MedlinePlus Health Topics
-Collapsed Lung",1072,164
-d42c1627b976abc57d65,234d126227c0f778,pleural_effusion_medlineplus.txt,pleural_effusion_medlineplus.txt,0,"Source title: Pleural effusion: MedlinePlus Medical Encyclopedia
+Collapsed Lung"
+667c0e82b6b9483d7b98,6623fd1be954d263,cardiomyopathy_nlm_topic.txt,Cardiomyopathy (MedlinePlus Health Topic),https://medlineplus.gov/cardiomyopathy.html,0,"Source title: Cardiomyopathy (MedlinePlus Health Topic)
+Source URL: https://medlineplus.gov/cardiomyopathy.html
+Publisher: National Library of Medicine
+License: U.S. Federal Government Public Domain (17 U.S.C. 105) — Attribution: MedlinePlus, National Library of Medicine
+Disease tags: Cardiomegaly
+Retrieved via: https://wsearch.nlm.nih.gov/ws/query?db=healthTopics
+Accessed: 2026-12-14T17:55:37.667078+00:00
+
+Cardiomyopathy
+Alternative names / synonyms: Arrhythmogenic right ventricular cardiomyopathy, Dilated cardiomyopathy, Hypertrophic cardiomyopathy, Myocardiopathy, Restrictive cardiomyopathy
+MeSH terms: Cardiomyopathies
+
+Cardiomyopathy is the name for diseases of the heart muscle. These diseases enlarge your heart muscle or make it thicker and more rigid than normal. In rare cases, scar tissue replaces the muscle tissue.
+Some people live long, healthy lives with cardiomyopathy. Some people don't even realize they have it. In others, however, it can make the heart less able to pump blood through the body. This can cause serious complications, including:
+
+- Heart failure
+
+- Abnormal heart rhythms
+
+- Heart valve problems
+
+- Sudden cardiac arrest (SCA)
+Heart attacks, high blood press"
+04dab6fc43b59bb8ad20,6623fd1be954d263,cardiomyopathy_nlm_topic.txt,Cardiomyopathy (MedlinePlus Health Topic),https://medlineplus.gov/cardiomyopathy.html,1,"ood through the body. This can cause serious complications, including:
+
+- Heart failure
+
+- Abnormal heart rhythms
+
+- Heart valve problems
+
+- Sudden cardiac arrest (SCA)
+Heart attacks, high blood pressure, infections, and other diseases can all cause cardiomyopathy. Some types of cardiomyopathy run in families. In many people, however, the cause is unknown. Treatment might involve medicines, surgery, other medical procedures, and lifestyle changes.
+NIH: National Heart, Lung, and Blood Institute"
+e979690887d69b58cdeb,83eafb19e5e4232a,collapsed_lung_nlm_topic.txt,Collapsed Lung (MedlinePlus Health Topic),https://medlineplus.gov/collapsedlung.html,0,"Source title: Collapsed Lung (MedlinePlus Health Topic)
+Source URL: https://medlineplus.gov/collapsedlung.html
+Publisher: National Library of Medicine
+License: U.S. Federal Government Public Domain (17 U.S.C. 105) — Attribution: MedlinePlus, National Library of Medicine
+Disease tags: Atelectasis, Pneumothorax
+Retrieved via: https://wsearch.nlm.nih.gov/ws/query?db=healthTopics
+Accessed: 2026-12-14T17:55:37.667078+00:00
+
+Collapsed Lung
+Alternative names / synonyms: Atelectasis, Pneumothorax
+MeSH terms: Pulmonary Atelectasis, Pneumothorax
+
+A collapsed lung happens when air enters the pleural space, the area between the lung and the chest wall. If it is a total collapse, it is called pneumothorax. If only part of the lung is affected, it is called atelectasis.
+Causes of a collapsed lung include:
+
+- Lung diseases such as pneumonia or lung cancer
+
+- Being on a breathing machine
+
+- Surgery on the chest or abdomen
+
+- A blocked airway
+If only a small area of the lung is affected, you may not have symptoms. If a large area is affected, you may feel short of breath and have a rapid heart rate.
+A chest x-ray can tell if you have it. Treatment depends on the underlying cause.
+NIH: National Hear"
+1646848387b0f9b0ed24,83eafb19e5e4232a,collapsed_lung_nlm_topic.txt,Collapsed Lung (MedlinePlus Health Topic),https://medlineplus.gov/collapsedlung.html,1,"ve symptoms. If a large area is affected, you may feel short of breath and have a rapid heart rate.
+A chest x-ray can tell if you have it. Treatment depends on the underlying cause.
+NIH: National Heart, Lung, and Blood Institute"
+eed46461c3e90ebae5b3,a36be9e258e69c79,copd_nlm_topic.txt,COPD (MedlinePlus Health Topic),https://medlineplus.gov/copd.html,0,"Source title: COPD (MedlinePlus Health Topic)
+Source URL: https://medlineplus.gov/copd.html
+Publisher: National Library of Medicine
+License: U.S. Federal Government Public Domain (17 U.S.C. 105) — Attribution: MedlinePlus, National Library of Medicine
+Disease tags: Emphysema
+Retrieved via: https://wsearch.nlm.nih.gov/ws/query?db=healthTopics
+Accessed: 2026-12-14T17:55:37.667078+00:00
+
+COPD
+Alternative names / synonyms: Chronic Obstructive Pulmonary Disease
+MeSH terms: Pulmonary Disease, Chronic Obstructive
+
+What is COPD?COPD (chronic obstructive pulmonary disease) is a group of lung diseases that make it hard to breathe and get worse over time.
+Normally, the airways and air sacs in your lungs are elastic or stretchy. When you breathe in, the airways bring air to the air sacs. The air sacs fill up with air, like a small balloon. When you breathe out, the air sacs deflate, and the air goes out. If you have COPD, less air flows in and out of your airways because of one or more problems:
+
+- The airways and air sacs in your lungs become less elastic
+
+- The walls between many of the air sacs are destroyed
+
+- The walls of the airways become thick and inflamed
+
+- The airways make more mucu"
+00a01935cdfac6b3219a,a36be9e258e69c79,copd_nlm_topic.txt,COPD (MedlinePlus Health Topic),https://medlineplus.gov/copd.html,1,"- The airways and air sacs in your lungs become less elastic
+
+- The walls between many of the air sacs are destroyed
+
+- The walls of the airways become thick and inflamed
+
+- The airways make more mucus than usual and can become clogged
+What are the types of COPD?COPD includes two main types:
+
+- Emphysema affects the air sacs in your lungs, as well as the walls between them. They become damaged and are less elastic.
+
+- Chronic bronchitis, in which the lining of your airways is constantly irritated and inflamed. This causes the lining to swell and make mucus.
+Most people with COPD have both emphysema and chronic bronchitis, but how severe each type is can be different from person to person.
+What causes COPD?The cause of COPD is usually long-term exposure to irritants that damage your lungs and airways. In the United States, cigarette smoke is the main cause. Pipe, cigar, and other types of tobacco smoke can also cause COPD, especially if you inhale them.
+Exposure to other inhaled irritants can contribute to COPD. These include secondhand smoke, air pollution, and chemical fumes or dusts from the environment or workplace.
+Rarely, a genetic condition called alpha-1 antitrypsin deficien"
+147bb4ef4086d9c1f1c6,a36be9e258e69c79,copd_nlm_topic.txt,COPD (MedlinePlus Health Topic),https://medlineplus.gov/copd.html,2,"ts can contribute to COPD. These include secondhand smoke, air pollution, and chemical fumes or dusts from the environment or workplace.
+Rarely, a genetic condition called alpha-1 antitrypsin deficiency can play a role in causing COPD.
+Who is more likely to develop COPD?Certain factors make you more likely to develop COPD. These include:
+
+- Smoking. This is the main risk factor. Up to 75% of people who have COPD smoke or used to smoke.
+
+- Long-term exposure to other lung irritants, such as secondhand smoke, air pollution, and chemical fumes and dusts from the environment or workplace.
+
+- Age. Most people who have COPD are at least 40 years old when their symptoms begin.
+
+- Genetics. This includes alpha-1 antitrypsin deficiency, which is a genetic condition. Also, smokers who get COPD are more likely to get it if they have a family history of COPD.
+
+- Asthma. People who have asthma have more risk of developing COPD than people who don't have asthma. But most people with asthma will not get COPD.
+What are the symptoms of COPD?At first, you may have no symptoms or only mild symptoms. As the disease gets worse, your symptoms usually become more severe. They can include:
+
+- Frequent cou"
+852dabbd4553f042a943,a36be9e258e69c79,copd_nlm_topic.txt,COPD (MedlinePlus Health Topic),https://medlineplus.gov/copd.html,3,"get COPD.
+What are the symptoms of COPD?At first, you may have no symptoms or only mild symptoms. As the disease gets worse, your symptoms usually become more severe. They can include:
+
+- Frequent coughing or a cough that produces a lot of mucus
+
+- Wheezing or a whistling or squeaky sound when you breathe
+
+- Shortness of breath, especially with physical activity
+
+- Tightness in your chest
+
+- Fatigue
+Some people with COPD get frequent respiratory infections such as colds and the flu. In severe cases, COPD can cause weight loss, weakness in your lower muscles, and swelling in your ankles, feet, and legs.
+How is COPD diagnosed?To find out if you have COPD, your health care provider may:
+
+- Ask about your medical history, which includes asking about your symptoms
+
+- Ask about your family history
+
+- Ask if you have ever smoked or been exposed to secondhand smoke and other lung irritants
+
+- Order various tests, such as lung function tests, a chest x-ray, or a CT scan
+
+- Order blood tests, which may include an arterial blood gas test or an alpha-1 antitrypsin test
+What are the treatments for COPD?There is no cure for COPD. However, treatments can help with symptoms, slow the progress of t"
+1534fa538f88ca6668b1,a36be9e258e69c79,copd_nlm_topic.txt,COPD (MedlinePlus Health Topic),https://medlineplus.gov/copd.html,4,"ich may include an arterial blood gas test or an alpha-1 antitrypsin test
+What are the treatments for COPD?There is no cure for COPD. However, treatments can help with symptoms, slow the progress of the disease, and improve your ability to stay active. There are also treatments to prevent or treat complications of the disease. Treatments include:
+
+- Lifestyle changes, such as:
+- Quitting smoking if you are a smoker. This is the most important step you can take to treat COPD.
+
+- Avoiding secondhand smoke and places where you might breathe in other lung irritants.
+
+- Following an eating plan that meets your nutritional needs.
+
+- Increasing your physical activity as your condition allows. Ask your provider about how much physical activity you can do. Physical activity can strengthen the muscles that help you breathe and improve your overall wellness.
+
+- Medicines, such as:
+- Bronchodilators, which relax the muscles around your airways. This helps open your airways and makes breathing easier. Most bronchodilators are taken through an inhaler. In more severe cases, the inhaler may also contain steroids to reduce inflammation.
+
+- Vaccines for the flu and pneumococcal pneumonia, since peo"
+447eb2e995c739feb884,a36be9e258e69c79,copd_nlm_topic.txt,COPD (MedlinePlus Health Topic),https://medlineplus.gov/copd.html,5,"er. Most bronchodilators are taken through an inhaler. In more severe cases, the inhaler may also contain steroids to reduce inflammation.
+
+- Vaccines for the flu and pneumococcal pneumonia, since people with COPD are at higher risk for serious problems from these diseases.
+
+- Antibiotics if you get a bacterial lung infection.
+
+- Biologics, which are a type of medicine made from living sources, such as cells, tissues, and proteins. A biologic medicine may reduce inflammation in certain types of COPD.
+
+- Oxygen therapy, if you have severe COPD and low levels of oxygen in your blood. Oxygen therapy can help you breathe better. You may need extra oxygen all the time or only at certain times.
+
+- Pulmonary rehabilitation, which is a program that helps improve the well-being of people who have chronic breathing problems. It may include:
+- An exercise program
+
+- Disease management training
+
+- Nutritional counseling
+
+- Psychological counseling
+
+- Surgery, usually as a last resort for people who have severe symptoms that have not gotten better with medicines:
+
+- For COPD that is mainly related to emphysema, there are surgeries that:
+
+- Remove damaged lung tissue.
+
+- Remove large air spaces"
+2f7f71609a8ea2f2b499,a36be9e258e69c79,copd_nlm_topic.txt,COPD (MedlinePlus Health Topic),https://medlineplus.gov/copd.html,6,"o have severe symptoms that have not gotten better with medicines:
+
+- For COPD that is mainly related to emphysema, there are surgeries that:
+
+- Remove damaged lung tissue.
+
+- Remove large air spaces (bullae) that can form when air sacs are destroyed. The bullae can interfere with breathing.
+
+- For severe COPD, some people may need a lung transplant.
+
+If you have COPD, it's important to know when and where to get help for your symptoms. You should get emergency care if you have severe symptoms, such as trouble catching your breath or talking. Call your provider if your symptoms are getting worse or if you have signs of an infection, such as a fever.
+Can COPD be prevented?Since smoking causes most cases of COPD, the best way to prevent it is not to smoke. It's also important to try to avoid lung irritants such as secondhand smoke, air pollution, chemical fumes, and dusts.
+NIH: National Heart, Lung, and Blood Institute"
+f8e4aafe916cb86a9734,c41b0ed17da34ec9,edema_nlm_topic.txt,Edema (MedlinePlus Health Topic),https://medlineplus.gov/edema.html,0,"Source title: Edema (MedlinePlus Health Topic)
+Source URL: https://medlineplus.gov/edema.html
+Publisher: National Library of Medicine
+License: U.S. Federal Government Public Domain (17 U.S.C. 105) — Attribution: MedlinePlus, National Library of Medicine
+Disease tags: Edema
+Retrieved via: https://wsearch.nlm.nih.gov/ws/query?db=healthTopics
+Accessed: 2026-12-14T17:55:37.667078+00:00
+
+Edema
+Alternative names / synonyms: Dropsy, Swelling
+MeSH terms: Edema
+
+Edema means swelling caused by fluid in your body's tissues. It usually occurs in the feet, ankles and legs, but it can involve your entire body.
+Causes of edema include:
+
+- Eating too much salt
+
+- Sunburn
+
+- Heart failure
+
+- Kidney disease
+
+- Liver problems from cirrhosis
+
+- Pregnancy
+
+- Problems with lymph nodes, especially after mastectomy
+
+- Some medicines
+
+- Standing or walking a lot when the weather is warm
+To keep swelling down, your health care provider may recommend keeping your legs raised when sitting, wearing support stockings, limiting how much salt you eat, or taking a medicine called a diuretic - also called a water pill."
+d33675b7899b94585846,3dd8d6725e8b623d,emphysema_nlm_topic.txt,Emphysema (MedlinePlus Health Topic),https://medlineplus.gov/emphysema.html,0,"Source title: Emphysema (MedlinePlus Health Topic)
+Source URL: https://medlineplus.gov/emphysema.html
+Publisher: National Library of Medicine
+License: U.S. Federal Government Public Domain (17 U.S.C. 105) — Attribution: MedlinePlus, National Library of Medicine
+Disease tags: Emphysema
+Retrieved via: https://wsearch.nlm.nih.gov/ws/query?db=healthTopics
+Accessed: 2026-12-14T17:55:37.667078+00:00
+
+Emphysema
+Alternative names / synonyms: Pulmonary Emphysema
+MeSH terms: Pulmonary Emphysema, Emphysema
+
+What is emphysema?Emphysema is a type of COPD (chronic obstructive pulmonary disease). COPD is a group of lung diseases that make it hard to breathe and get worse over time. The other main type of COPD is chronic bronchitis. Most people with COPD have both emphysema and chronic bronchitis, but how severe each type is can be different from person to person.
+Emphysema affects the air sacs in your lungs. Normally, these sacs are elastic or stretchy. When you breathe in, each air sac fills up with air, like a small balloon. When you breathe out, the air sacs deflate, and the air goes out.
+In emphysema, the walls between many of the air sacs in the lungs are damaged. This causes the air sacs to"
+a2875fe87bc0b03ed048,3dd8d6725e8b623d,emphysema_nlm_topic.txt,Emphysema (MedlinePlus Health Topic),https://medlineplus.gov/emphysema.html,1,"air, like a small balloon. When you breathe out, the air sacs deflate, and the air goes out.
+In emphysema, the walls between many of the air sacs in the lungs are damaged. This causes the air sacs to lose their shape and become floppy. The damage also can destroy the walls of the air sacs, leading to fewer and larger air sacs instead of many tiny ones. This makes it harder for your lungs to move oxygen in and carbon dioxide out of your body.
+What causes emphysema?The cause of emphysema is usually long-term exposure to irritants that damage your lungs and the airways. In the United States, cigarette smoke is the main cause. Pipe, cigar, and other types of tobacco smoke can also cause emphysema, especially if you inhale them.
+Exposure to other inhaled irritants can contribute to emphysema. These include secondhand smoke, air pollution, and chemical fumes or dusts from the environment or workplace.
+Rarely, a genetic condition called alpha-1 antitrypsin deficiency can play a role in causing emphysema.
+Who is at risk for emphysema?The risk factors for emphysema include:
+
+- Smoking. This the main risk factor. Up to 75% of people who have emphysema smoke or used to smoke.
+
+- Long-term ex"
+c132876ea906b3817cd6,3dd8d6725e8b623d,emphysema_nlm_topic.txt,Emphysema (MedlinePlus Health Topic),https://medlineplus.gov/emphysema.html,2,"ng emphysema.
+Who is at risk for emphysema?The risk factors for emphysema include:
+
+- Smoking. This the main risk factor. Up to 75% of people who have emphysema smoke or used to smoke.
+
+- Long-term exposure to other lung irritants, such as secondhand smoke, air pollution, and chemical fumes and dusts from the environment or workplace.
+
+- Age. Most people who have emphysema are at least 40 years old when their symptoms begin.
+
+- Genetics. This includes alpha-1 antitrypsin deficiency, which is a genetic condition. Also, smokers who get emphysema are more likely to get it if they have a family history of COPD.
+What are the symptoms of emphysema?At first, you may have no symptoms or only mild symptoms. As the disease gets worse, your symptoms usually become more severe. They can include:
+
+- Frequent coughing or wheezing
+
+- A cough that produces a lot mucus
+
+- Shortness of breath, especially with physical activity
+
+- A whistling or squeaky sound when you breathe
+
+- Tightness in your chest
+Some people with emphysema get frequent respiratory infections such as colds and the flu. In severe cases, emphysema can cause weight loss, weakness in your lower muscles, and swelling in your ankles,"
+13488798719c1a63134f,3dd8d6725e8b623d,emphysema_nlm_topic.txt,Emphysema (MedlinePlus Health Topic),https://medlineplus.gov/emphysema.html,3,"ome people with emphysema get frequent respiratory infections such as colds and the flu. In severe cases, emphysema can cause weight loss, weakness in your lower muscles, and swelling in your ankles, feet, or legs.
+How is emphysema diagnosed?Your health care provider may use many tools to make a diagnosis:
+
+- A medical history, which includes asking about your symptoms
+
+- A family history
+
+- Other tests, such as lung function tests, a chest x-ray or CT scan, and blood tests
+What are the treatments for emphysema?There is no cure for emphysema. However, treatments can help with symptoms, slow the progress of the disease, and improve your ability to stay active. There are also treatments to prevent or treat complications of the disease. Treatments include:
+
+- Lifestyle changes, such as
+
+- Quitting smoking if you are a smoker. This is the most important step you can take to treat emphysema.
+
+- Avoiding secondhand smoke and places where you might breathe in other lung irritants
+
+- Ask your health care provider for an eating plan that will meet your nutritional needs. Also ask about how much physical activity you can do. Physical activity can strengthen the muscles that help you breathe"
+65f24c2ed767c1d64bcc,3dd8d6725e8b623d,emphysema_nlm_topic.txt,Emphysema (MedlinePlus Health Topic),https://medlineplus.gov/emphysema.html,4,"health care provider for an eating plan that will meet your nutritional needs. Also ask about how much physical activity you can do. Physical activity can strengthen the muscles that help you breathe and improve your overall wellness.
+
+- Medicines, such as
+
+- Bronchodilators, which relax the muscles around your airways. This helps open your airways and makes breathing easier. Most bronchodilators are taken through an inhaler. In more severe cases, the inhaler may also contain steroids to reduce inflammation.
+
+- Vaccines for the flu and pneumococcal pneumonia, since people with emphysema are at higher risk for serious problems from these diseases
+
+- Antibiotics if you get a bacterial or viral lung infection
+
+- Oxygen therapy, if you have severe emphysema and low levels of oxygen in your blood. Oxygen therapy can help you breathe better. You may need extra oxygen all the time or only at certain times.
+
+- Pulmonary rehabilitation, which is a program that helps improve the well-being of people who have chronic breathing problems. It may include
+
+- An exercise program
+
+- Disease management training
+
+- Nutritional counseling
+
+- Psychological counseling
+
+- Surgery, usually as a last resor"
+dac027d21bcfa0eaea9a,3dd8d6725e8b623d,emphysema_nlm_topic.txt,Emphysema (MedlinePlus Health Topic),https://medlineplus.gov/emphysema.html,5,"ople who have chronic breathing problems. It may include
+
+- An exercise program
+
+- Disease management training
+
+- Nutritional counseling
+
+- Psychological counseling
+
+- Surgery, usually as a last resort for people who have severe symptoms that have not gotten better with medicines. There are surgeries to
+
+- Remove damaged lung tissue
+
+- Remove large air spaces (bullae) that can form when air sacs are destroyed. The bullae can interfere with breathing.
+
+- Do a lung transplant. This is might be an option if you have very severe emphysema.
+
+If you have emphysema, it's important to know when and where to get help for your symptoms. You should get emergency care if you have severe symptoms, such as trouble catching your breath or talking. Call your health care provider if your symptoms are getting worse or if you have signs of an infection, such as a fever.
+Can emphysema be prevented?Since smoking causes most cases of emphysema, the best way to prevent it is to not smoke. It's also important to try to avoid lung irritants such as secondhand smoke, air pollution, chemical fumes, and dusts.
+NIH: National Heart, Lung, and Blood Institute"
+445fe172bc03d61438cc,2525d97a5ea94213,heart_failure_nlm_topic.txt,Heart Failure (MedlinePlus Health Topic),https://medlineplus.gov/heartfailure.html,0,"Source title: Heart Failure (MedlinePlus Health Topic)
+Source URL: https://medlineplus.gov/heartfailure.html
+Publisher: National Library of Medicine
+License: U.S. Federal Government Public Domain (17 U.S.C. 105) — Attribution: MedlinePlus, National Library of Medicine
+Disease tags: Cardiomegaly, Edema, Effusion
+Retrieved via: https://wsearch.nlm.nih.gov/ws/query?db=healthTopics
+Accessed: 2026-12-14T17:55:37.667078+00:00
+
+Heart Failure
+Alternative names / synonyms: CHF, Cardiac Failure, Congestive Heart Failure, Low Cardiac Output, Left-sided heart failure, Right-sided heart failure
+MeSH terms: Heart Failure
+
+What is heart failure?Heart failure means that your heart can't pump enough oxygen-rich blood to meet your body's needs. Heart failure doesn't mean that your heart has stopped or is about to stop beating. But without enough blood flow, your organs may not work well, which can cause serious problems.
+Heart failure can affect one or both sides of your heart:
+
+- With right-sided heart failure, your heart is too weak to pump enough blood to your lungs to get oxygen.
+
+- With left-sided heart failure, your heart can't pump enough oxygen-rich blood out to your body. This happens when"
+0fb102233d07e970ad93,2525d97a5ea94213,heart_failure_nlm_topic.txt,Heart Failure (MedlinePlus Health Topic),https://medlineplus.gov/heartfailure.html,1,"failure, your heart is too weak to pump enough blood to your lungs to get oxygen.
+
+- With left-sided heart failure, your heart can't pump enough oxygen-rich blood out to your body. This happens when the left side of your heart becomes either:
+
+- Too weak to pump enough blood.
+
+- Too thick or stiff to relax and fill with enough blood.
+
+Left-sided heart failure is more common than right-sided heart failure.
+What causes heart failure?Heart failure can start suddenly after a medical condition or injury damages your heart muscle. But in most cases, heart failure develops slowly from long-term medical conditions.
+Conditions that can cause heart failure include:
+
+- Arrhythmia (a problem with the rate or rhythm of your heartbeat)
+
+- Cardiomyopathy
+
+- Congenital heart defects or other types of heart diseases that you are born with
+
+- Coronary artery disease
+
+- Endocarditis
+
+- Heart attack
+
+- Heart valve diseases
+
+- High blood pressure
+
+- A blood clot in your lung
+
+- Diabetes
+
+- Certain severe lung diseases, such as COPD (chronic obstructive pulmonary disease)
+
+- Obesity
+Over time, left-sided heart failure can lead to right-sided heart failure.
+Who is more likely to develop heart failure?He"
+3c7389875f3edbb9ee32,2525d97a5ea94213,heart_failure_nlm_topic.txt,Heart Failure (MedlinePlus Health Topic),https://medlineplus.gov/heartfailure.html,2,"lung diseases, such as COPD (chronic obstructive pulmonary disease)
+
+- Obesity
+Over time, left-sided heart failure can lead to right-sided heart failure.
+Who is more likely to develop heart failure?Heart failure can happen at any age. It happens to both men and women, but men often develop it at a younger age than women. Your chance of developing heart failure increases if:
+
+- You're 65 years old or older. Aging can weaken and stiffen your heart muscle.
+
+- Your family health history includes relatives who have or have had heart failure.
+
+- You have changes in your genes that affect your heart tissue.
+
+- You have habits that can harm your heart, including:
+
+- Smoking
+
+- Eating foods high in fat, cholesterol, and sodium (salt)
+
+- Having an inactive lifestyle
+
+- Alcohol use disorder (AUD)
+
+- Illegal drug use
+
+- You have other medical conditions that can affect your heart, including:
+
+- Any heart or blood vessel conditions, including high blood pressure
+
+- Serious lung diseases
+
+- Infection, such as HIV or COVID-19
+
+- Obesity
+
+- Diabetes
+
+- Sleep apnea
+
+- Chronic kidney disease
+
+- Anemia
+
+- Thyroid disease
+
+- Iron overload disease
+
+- Cancer treatments that can harm your heart, such as"
+f151bfa6c6ba06a89014,2525d97a5ea94213,heart_failure_nlm_topic.txt,Heart Failure (MedlinePlus Health Topic),https://medlineplus.gov/heartfailure.html,3,"n, such as HIV or COVID-19
+
+- Obesity
+
+- Diabetes
+
+- Sleep apnea
+
+- Chronic kidney disease
+
+- Anemia
+
+- Thyroid disease
+
+- Iron overload disease
+
+- Cancer treatments that can harm your heart, such as radiation and chemotherapy
+
+- You are African American. African Americans are more likely to develop heart failure and have more serious cases at younger ages than people of other races. Factors such as stigma, discrimination, income, education, and geographic region can also affect their risk of heart failure.
+What are the symptoms of heart failure?The symptoms of heart failure depend on which side of your heart is affected and how serious your condition has become. Most symptoms are caused by reduced blood flow to your organs and fluid buildup in your body.
+Fluid buildup happens because the flow of blood through your heart is too slow. As a result, blood backs up in the vessels that return the blood to your heart. Fluid may leak from the blood vessels and collect in the tissues of your body, causing swelling (edema) and other problems.
+Symptoms of heart failure may include:
+
+- Feeling short of breath (like you can't get enough air) when you do things like climbing stairs. This may be"
+105e9fa1c38967974f3b,2525d97a5ea94213,heart_failure_nlm_topic.txt,Heart Failure (MedlinePlus Health Topic),https://medlineplus.gov/heartfailure.html,4,"ody, causing swelling (edema) and other problems.
+Symptoms of heart failure may include:
+
+- Feeling short of breath (like you can't get enough air) when you do things like climbing stairs. This may be one of the first symptoms you notice.
+
+- Fatigue or weakness even after rest.
+
+- Coughing.
+
+- Swelling and weight gain from fluid in your ankles, lower legs, or abdomen (belly).
+
+- Difficulty sleeping when lying flat.
+
+- Nausea and loss of appetite.
+
+- Swelling in the veins of your neck.
+
+- Needing to urinate (pee) often.
+At first you may have no symptoms or mild symptoms. As the disease gets worse, your symptoms will usually bother you more.
+What other problems does heart failure cause?Fluid buildup and reduced blood flow to your organs can lead to serious problems, including:
+
+- Breathing problems from fluid in and around your lungs (also called congestive heart failure)
+
+- Kidney or liver damage, including cirrhosis
+
+- Malnutrition if fluid buildup makes eating uncomfortable or if your stomach doesn't get enough blood flow to digest food properly
+
+- Other heart conditions, such as irregular heartbeat and sudden cardiac arrest
+
+- Pulmonary hypertension
+How is heart failure diagnosed"
+779c0e1a6d421c60a86d,2525d97a5ea94213,heart_failure_nlm_topic.txt,Heart Failure (MedlinePlus Health Topic),https://medlineplus.gov/heartfailure.html,5,"stomach doesn't get enough blood flow to digest food properly
+
+- Other heart conditions, such as irregular heartbeat and sudden cardiac arrest
+
+- Pulmonary hypertension
+How is heart failure diagnosed?To find out if you have heart failure, your health care provider will
+
+- Ask about your medical history, including your symptoms
+
+- Ask about your family health history, including relatives who have had heart failure
+
+- Do a physical exam
+
+- Likely run heart tests and blood tests, including a brain natriuretic peptide (BNP) test
+In some cases, your provider may refer you to a cardiologist (a doctor who specializes in heart diseases) for tests, diagnosis, and care.
+What are the treatments for heart failure?Your treatment will depend on the type of heart failure you have and how serious it is. There's no cure for heart failure. But treatment can help you live longer with fewer symptoms.
+Even with treatment, heart failure usually gets worse over time, so you'll likely need treatment for the rest of your life.
+Most treatment plans include:
+
+- Taking medicine
+
+- Eating less sodium and drinking less liquid to control fluid buildup
+
+- Making other changes, such as quitting smoking, managing"
+607422a6e8440092b487,2525d97a5ea94213,heart_failure_nlm_topic.txt,Heart Failure (MedlinePlus Health Topic),https://medlineplus.gov/heartfailure.html,6,"rest of your life.
+Most treatment plans include:
+
+- Taking medicine
+
+- Eating less sodium and drinking less liquid to control fluid buildup
+
+- Making other changes, such as quitting smoking, managing stress, and getting as much physical activity as your provider recommends
+
+- Treating any conditions that may make heart failure worse
+You may need heart surgery if:
+
+- You have a congenital heart defect or damage to your heart that can be fixed.
+
+- The left side of your heart is getting weaker and putting a device in your chest could help. Devices include:
+
+- An implantable cardioverter defibrillator.
+
+- A biventricular pacemaker (cardiac resynchronization therapy).
+
+- A mechanical heart pump (a ventricular assist device (VAD) or a total artificial heart).
+
+- Your heart doctor recommends a heart transplant because your heart failure is life-threatening and nothing else is helping.
+As part of your treatment, you'll need to pay close attention to your symptoms, because heart failure can worsen suddenly. Your provider may suggest a cardiac rehabilitation program to help you learn how to manage your condition.
+Can heart failure be prevented?You may be able to prevent or delay heart failur"
+5e5adb2792cc5a38d3d4,2525d97a5ea94213,heart_failure_nlm_topic.txt,Heart Failure (MedlinePlus Health Topic),https://medlineplus.gov/heartfailure.html,7,"sen suddenly. Your provider may suggest a cardiac rehabilitation program to help you learn how to manage your condition.
+Can heart failure be prevented?You may be able to prevent or delay heart failure if you:
+
+- Work with your provider to manage any health conditions that increase your risk of developing heart failure
+
+- Make healthy changes in your eating, exercise, and other daily habits to help prevent heart disease
+NIH: National Heart, Lung, and Blood Institute"
+58c87b6c8d7ecb3f338d,d88a24b24e735a34,heart_health_tests_nlm_topic.txt,Heart Health Tests (MedlinePlus Health Topic),https://medlineplus.gov/hearthealthtests.html,0,"Source title: Heart Health Tests (MedlinePlus Health Topic)
+Source URL: https://medlineplus.gov/hearthealthtests.html
+Publisher: National Library of Medicine
+License: U.S. Federal Government Public Domain (17 U.S.C. 105) — Attribution: MedlinePlus, National Library of Medicine
+Disease tags: Cardiomegaly
+Retrieved via: https://wsearch.nlm.nih.gov/ws/query?db=healthTopics
+Accessed: 2026-12-14T17:55:37.667078+00:00
+
+Heart Health Tests
+Alternative names / synonyms: Cardiac Test, Heart Test, Cardiac Diagnostic Tests
+MeSH terms: Diagnostic Techniques, Cardiovascular, Heart Function Tests
+
+Heart diseases are the number one killer in the United States. They are also a major cause of disability. If you do have heart disease, it is important to find it early, when it is easier to treat. Blood tests and heart health tests can help find heart diseases or identify problems that can lead to heart diseases. There are several different types of heart health tests. Your health care provider will decide which test or tests you need, based on your symptoms (if any), risk factors, and medical history.
+Cardiac CatheterizationCardiac catheterization is a medical procedure used to diagnose and treat some"
+f30a327fae60e19573d3,d88a24b24e735a34,heart_health_tests_nlm_topic.txt,Heart Health Tests (MedlinePlus Health Topic),https://medlineplus.gov/hearthealthtests.html,1,"which test or tests you need, based on your symptoms (if any), risk factors, and medical history.
+Cardiac CatheterizationCardiac catheterization is a medical procedure used to diagnose and treat some heart conditions. For the procedure, your provider puts a catheter (a long, thin, flexible tube) into a blood vessel in your arm, groin, or neck, and threads it to your heart. The provider can use the catheter to:
+
+- Do a coronary angiography. This involves putting a special type of dye in the catheter, so the dye can flow through your bloodstream to your heart. Then your provider takes x-rays of your heart. The dye allows your provider to see your coronary arteries on the x-ray, and to check for coronary artery disease (CAD). CAD is caused by plaque buildup in the arteries.
+
+- Take samples of your blood and heart muscle.
+
+- Examine your heart valves.
+
+- Do procedures such as angioplasty or minor heart surgeries to repair congenital heart defects or replace heart valves.
+Cardiac CT ScanA cardiac CT (computed tomography) scan is a painless imaging test that uses x-rays to take detailed pictures of your heart and its blood vessels. Computers can combine these pictures to create a three-"
+d3c485fb601004779eca,d88a24b24e735a34,heart_health_tests_nlm_topic.txt,Heart Health Tests (MedlinePlus Health Topic),https://medlineplus.gov/hearthealthtests.html,2,"cardiac CT (computed tomography) scan is a painless imaging test that uses x-rays to take detailed pictures of your heart and its blood vessels. Computers can combine these pictures to create a three-dimensional (3D) model of your whole heart. This test can help providers detect or evaluate various heart problems, including:
+
+- Coronary artery disease
+
+- Calcium buildup in the coronary arteries
+
+- Congenital heart defects
+
+- Problems with the aorta (the main artery that carries blood away from the heart)
+
+- Problems with heart function and valves
+
+- Pericardial diseases
+Before you have the test, you get an injection of contrast dye. The dye highlights your heart and blood vessels in the pictures. The CT scanner is a large, tunnel-like machine. You lie still on a table that slides you into the scanner, and the scanner takes the pictures.
+Cardiac MRICardiac MRI (magnetic resonance imaging) is a painless imaging test that uses radio waves, magnets, and a computer to create detailed pictures of your heart. It can help your provider figure out whether you have heart disease, and if so, how severe it is. A cardiac MRI can also help your provider decide the best way to treat heart problem"
+45cdf3530cb4681202bb,d88a24b24e735a34,heart_health_tests_nlm_topic.txt,Heart Health Tests (MedlinePlus Health Topic),https://medlineplus.gov/hearthealthtests.html,3,"es of your heart. It can help your provider figure out whether you have heart disease, and if so, how severe it is. A cardiac MRI can also help your provider decide the best way to treat heart problems such as:
+
+- Congenital heart defects
+
+- Coronary artery disease
+
+- Heart valve problems
+
+- Pericarditis
+
+- Cardiac tumors
+
+- Damage from a heart attack
+The MRI is a large, tunnel-like machine. You lie still on a table that slides you into the MRI machine. The machine makes loud noises as it takes pictures of your heart. Sometimes before the test, you might get an injection of contrast dye. The dye highlights your heart and blood vessels in the pictures.
+Chest X-RayA chest x-ray creates pictures of the organs and structures inside your chest, such as your heart, lungs, and blood vessels. It can reveal signs of heart failure, as well as lung disorders and other causes of symptoms not related to heart disease.
+Coronary AngiographyCoronary angiography (angiogram) is a procedure that uses contrast dye and x-ray pictures to look at the insides of your arteries. It can show whether plaque is blocking your arteries and how severe the blockage is. Providers use this procedure to diagnose hear"
+d3fd3006ca67b5c2f070,d88a24b24e735a34,heart_health_tests_nlm_topic.txt,Heart Health Tests (MedlinePlus Health Topic),https://medlineplus.gov/hearthealthtests.html,4,"trast dye and x-ray pictures to look at the insides of your arteries. It can show whether plaque is blocking your arteries and how severe the blockage is. Providers use this procedure to diagnose heart diseases after chest pain, sudden cardiac arrest (SCA), or abnormal results from other heart tests such as an EKG or a stress test.
+You usually have a cardiac catheterization to inject the dye into your coronary arteries. Then the provider will take special x-rays while the dye is flowing through your coronary arteries. The dye lets your provider study the flow of blood through your heart and blood vessels.
+EchocardiographyEchocardiography, or echo, is a painless test that uses sound waves to create moving pictures of your heart. The pictures show the size and shape of your heart. They also show how well your heart's chambers and valves are working. Providers use an echo to diagnose many different heart problems, and to check how severe they are.
+There are several different types of echocardiography. For transthoracic echocardiography (the most common type), a technician applies gel to your chest. The gel helps sound waves reach your heart. The technician moves a transducer (wand-lik"
+155eb4e1c1d82df4723d,d88a24b24e735a34,heart_health_tests_nlm_topic.txt,Heart Health Tests (MedlinePlus Health Topic),https://medlineplus.gov/hearthealthtests.html,5,"cardiography. For transthoracic echocardiography (the most common type), a technician applies gel to your chest. The gel helps sound waves reach your heart. The technician moves a transducer (wand-like device) across your chest. The transducer connects to a computer. It transmits ultrasound waves into your chest, and the waves bounce (echo) back. The computer converts the echoes into pictures of your heart.
+Electrocardiogram (EKG), (ECG)An electrocardiogram, also called an ECG or EKG, is a painless test that detects and records your heart's electrical activity. It shows how fast your heart is beating and whether its rhythm is steady or irregular.
+An EKG may be part of a routine exam to screen for heart disease. Or you may get it to detect and study heart problems such as heart attacks, arrhythmia, and heart failure.
+For the test, you lie still on a table and a nurse or technician attaches electrodes (patches that have sensors) to the skin on your chest, arms, and legs. Wires connect the electrodes to a machine that records your heart's electrical activity.
+Stress TestingStress testing looks at how your heart works during physical stress. It can help to diagnose coronary artery dise"
+18f5de6f34336faae4d4,d88a24b24e735a34,heart_health_tests_nlm_topic.txt,Heart Health Tests (MedlinePlus Health Topic),https://medlineplus.gov/hearthealthtests.html,6,"e electrodes to a machine that records your heart's electrical activity.
+Stress TestingStress testing looks at how your heart works during physical stress. It can help to diagnose coronary artery disease, and to check how severe it is. It can also check for other problems, including heart valve disease and heart failure.
+For the test, you exercise (or are given medicine if you are unable to exercise) to make your heart work hard and beat fast. While this is happening, you get an EKG and blood pressure monitoring. Before or after the test, you might also have an echocardiogram, or other imaging tests such as a nuclear scan. For the nuclear scan, you get an injection of a tracer (a radioactive substance), which travels to your heart. Special cameras detect the energy from the tracer to craeate pictures of your heart. You have pictures taken after you exercise, and then after you rest.
+NIH: National Heart, Lung, and Blood Institute"
+94bbc9672a2f7c91cfc8,8a1add2d210fad34,hiatal_hernia_nlm_topic.txt,Hiatal Hernia (MedlinePlus Health Topic),https://medlineplus.gov/hiatalhernia.html,0,"Source title: Hiatal Hernia (MedlinePlus Health Topic)
+Source URL: https://medlineplus.gov/hiatalhernia.html
+Publisher: National Library of Medicine
+License: U.S. Federal Government Public Domain (17 U.S.C. 105) — Attribution: MedlinePlus, National Library of Medicine
+Disease tags: Hernia
+Retrieved via: https://wsearch.nlm.nih.gov/ws/query?db=healthTopics
+Accessed: 2026-12-14T17:55:37.667078+00:00
+
+Hiatal Hernia
+MeSH terms: Hernia, Hiatal
+
+A hiatal hernia is a condition in which the upper part of your stomach bulges through an opening in your diaphragm. Your diaphragm is the thin muscle that separates your chest from your abdomen. Your diaphragm helps keep acid from coming up into your esophagus. When you have a hiatal hernia, it's easier for the acid to come up. This leaking of acid from your stomach into your esophagus is called GERD (gastroesophageal reflux disease). GERD may cause symptoms such as :
+
+- Heartburn
+
+- Problems swallowing
+
+- A dry cough
+
+- Bad breath
+
+- Nausea and/or vomiting
+
+- Breathing problems
+
+- The wearing away of your teeth
+Often, the cause of a hiatal hernia is unknown. It may have to do with weakness in the surrounding muscles. Sometimes the cause is an in"
+34f6ec75fa294fbac8a2,8a1add2d210fad34,hiatal_hernia_nlm_topic.txt,Hiatal Hernia (MedlinePlus Health Topic),https://medlineplus.gov/hiatalhernia.html,1,"omiting
+
+- Breathing problems
+
+- The wearing away of your teeth
+Often, the cause of a hiatal hernia is unknown. It may have to do with weakness in the surrounding muscles. Sometimes the cause is an injury or a birth defect. Your risk of getting a hiatal hernia goes up as you age; they are common in people over age 50. You are also at higher risk if you have obesity or smoke.
+People usually find out that they have a hiatal hernia when they are getting tests for GERD, heartburn, chest pain, or abdominal pain. The tests may be a chest x-ray, an x-ray with a barium swallow, or an upper endoscopy.
+You don't need treatment if your hiatal hernia does not cause any symptoms or problems. If you do have symptoms, some lifestyle changes may help. They include eating small meals, avoiding certain foods, not smoking or drinking alcohol, and losing weight. Your health care provider may recommend antacids or other medicines. If these don't help, you may need surgery.
+NIH: National Institute of Diabetes and Digestive and Kidney Diseases"
+e0b9244718a4850b0598,3483d0c4557fbf08,interstitial_lung_diseases_nlm_topic.txt,Interstitial Lung Diseases (MedlinePlus Health Topic),https://medlineplus.gov/interstitiallungdiseases.html,0,"Source title: Interstitial Lung Diseases (MedlinePlus Health Topic)
+Source URL: https://medlineplus.gov/interstitiallungdiseases.html
+Publisher: National Library of Medicine
+License: U.S. Federal Government Public Domain (17 U.S.C. 105) — Attribution: MedlinePlus, National Library of Medicine
+Disease tags: Fibrosis, Infiltration
+Retrieved via: https://wsearch.nlm.nih.gov/ws/query?db=healthTopics
+Accessed: 2026-12-14T17:55:37.667078+00:00
+
+Interstitial Lung Diseases
+Alternative names / synonyms: Coal Miner's Lung, Farmer's Lung, Interstitial Pneumonitis, Pneumoconiosis
+MeSH terms: Lung Diseases, Interstitial
+
+Interstitial lung disease is the name for a large group of diseases that inflame or scar the lungs. The inflammation and scarring make it hard to get enough oxygen. The scarring is called pulmonary fibrosis.
+Breathing in dust or other particles in the air is responsible for some types of interstitial lung diseases. Specific types include:
+
+- Black lung disease among coal miners, from inhaling coal dust
+
+- Farmer's lung, from inhaling farm dust
+
+- Asbestosis, from inhaling asbestos fibers
+
+- Siderosis, from inhaling iron from mines or welding fumes
+
+- Silicosis, from inhaling si"
+71def2ab812896eb2c1d,3483d0c4557fbf08,interstitial_lung_diseases_nlm_topic.txt,Interstitial Lung Diseases (MedlinePlus Health Topic),https://medlineplus.gov/interstitiallungdiseases.html,1,"om inhaling coal dust
+
+- Farmer's lung, from inhaling farm dust
+
+- Asbestosis, from inhaling asbestos fibers
+
+- Siderosis, from inhaling iron from mines or welding fumes
+
+- Silicosis, from inhaling silica dust
+Other causes include autoimmune diseases or occupational exposures to molds, gases, or fumes. Some types of interstitial lung disease have no known cause.
+Treatment depends on the type of exposure and the stage of the disease. It may involve medicines, oxygen therapy, or a lung transplant in severe cases."
+66bafdaf4a28f900ce69,e28a721a21f6e508,lung_cancer_nlm_topic.txt,Lung Cancer (MedlinePlus Health Topic),https://medlineplus.gov/lungcancer.html,0,"Source title: Lung Cancer (MedlinePlus Health Topic)
+Source URL: https://medlineplus.gov/lungcancer.html
+Publisher: National Library of Medicine
+License: U.S. Federal Government Public Domain (17 U.S.C. 105) — Attribution: MedlinePlus, National Library of Medicine
+Disease tags: Mass, Nodule
+Retrieved via: https://wsearch.nlm.nih.gov/ws/query?db=healthTopics
+Accessed: 2026-12-14T17:55:37.667078+00:00
+
+Lung Cancer
+Alternative names / synonyms: Bronchogenic Carcinoma, Non-Small Cell Lung Cancer, Small Cell Lung Cancer
+MeSH terms: Lung Neoplasms
+
+What is lung cancer?Lung cancer is cancer that forms in tissues of the lung, usually in the cells that line the air passages. It is the leading cause of cancer death in both men and women.
+There are two main types: small cell lung cancer and non-small cell lung cancer. These two types grow differently and are treated differently. Non-small cell lung cancer is the more common type.
+Who is more likely to develop lung cancer?Anyone can develop lung cancer, but certain factors raise your risk of getting it:
+
+- Smoking. This is the most important risk factor for lung cancer. Tobacco smoking causes about 9 out of 10 cases of lung cancer in men and a"
+68ec87f8c44d0919a0dc,e28a721a21f6e508,lung_cancer_nlm_topic.txt,Lung Cancer (MedlinePlus Health Topic),https://medlineplus.gov/lungcancer.html,1,"ancer, but certain factors raise your risk of getting it:
+
+- Smoking. This is the most important risk factor for lung cancer. Tobacco smoking causes about 9 out of 10 cases of lung cancer in men and about 8 out of 10 cases of lung cancer in women. The more years you smoke and the more cigarettes you smoke each day, the more your risk goes up. Your risk is also greater if you smoke a lot and drink alcohol every day or take beta carotene supplements. If you have quit smoking, your risk will be lower than if you had kept smoking. But you will still have a higher risk than people who never smoked.
+
+- Secondhand smoke, which is the combination of the smoke that comes from a cigarette and the smoke breathed out by a smoker. When you breathe in secondhand smoke, you are exposed to the same cancer-causing agents as smokers, although in smaller amounts.
+
+- A family history of lung cancer.
+
+- Being exposed to asbestos, arsenic, chromium, beryllium, nickel, soot, or tar in the workplace.
+
+- Being exposed to radiation, for example from:
+
+- Radiation therapy to the breast or chest
+
+- Radon in the home or workplace
+
+- Certain imaging tests such as CT scans
+
+- HIV infection. Your risk is higher i"
+664f64aa284a75b2960d,e28a721a21f6e508,lung_cancer_nlm_topic.txt,Lung Cancer (MedlinePlus Health Topic),https://medlineplus.gov/lungcancer.html,2,"exposed to radiation, for example from:
+
+- Radiation therapy to the breast or chest
+
+- Radon in the home or workplace
+
+- Certain imaging tests such as CT scans
+
+- HIV infection. Your risk is higher if you have HIV. However, smoking rates are higher in people who have HIV, so it's not clear whether the increased risk is from the HIV infection or from smoking.
+
+- Air pollution. Studies show that living in areas with higher levels of air pollution increases your risk of lung cancer.
+What are the symptoms of lung cancer?Lung cancer may not cause any signs or symptoms until the cancer is advanced. Sometimes the cancer is found during a chest x-ray done for another condition.
+The symptoms of lung cancer may include:
+
+- Chest pain or discomfort
+
+- A cough that doesn't go away or gets worse over time
+
+- Coughing up blood
+
+- Trouble breathing
+
+- Wheezing
+
+- Hoarseness
+
+- Loss of appetite
+
+- Weight loss for no known reason
+
+- Feeling very tired
+
+- Trouble swallowing
+
+- Swelling in the face and/or veins in the neck
+How is lung cancer diagnosed?To find out if you have lung cancer, your health care provider:
+
+- Will take your medical history, which includes asking about your symptoms
+
+- Will a"
+11666831ac3685e69fe5,e28a721a21f6e508,lung_cancer_nlm_topic.txt,Lung Cancer (MedlinePlus Health Topic),https://medlineplus.gov/lungcancer.html,3,"or veins in the neck
+How is lung cancer diagnosed?To find out if you have lung cancer, your health care provider:
+
+- Will take your medical history, which includes asking about your symptoms
+
+- Will ask about your family history
+
+- Will do a physical exam
+
+- May order certain imaging tests, such as a chest x-ray or chest CT scan
+
+- May order lab tests, including tests of your blood and sputum
+
+- May do a procedure to take a biopsy of the lung
+If you do have lung cancer, your provider will do other tests to find out if it has spread through the lungs, lymph nodes, and the rest of the body. This is called staging. Knowing the type and stage of lung cancer you have helps your provider decide what kind of treatment you need.
+If you have small-cell lung cancer, your provider may also do genetic testing to look for certain gene changes (variants) in your cancer cells. The results of the testing may help guide treatment.
+What are the treatments for lung cancer?For most patients with lung cancer, current treatments do not cure the cancer.
+Your treatment will depend on which type of lung cancer you have, how far it has spread, your overall health, and other factors. You may get more than on"
+28fa2c361bd4652a05b5,e28a721a21f6e508,lung_cancer_nlm_topic.txt,Lung Cancer (MedlinePlus Health Topic),https://medlineplus.gov/lungcancer.html,4,"er, current treatments do not cure the cancer.
+Your treatment will depend on which type of lung cancer you have, how far it has spread, your overall health, and other factors. You may get more than one type of treatment.
+The treatments for small cell lung cancer may include:
+
+- Surgery.
+
+- Chemotherapy.
+
+- Radiation therapy.
+
+- Immunotherapy.
+
+- Laser therapy, which uses a laser beam to kill cancer cells.
+
+- Endoscopic stent placement. An endoscope is a thin, tube-like instrument used to look at tissues inside the body. It may be used to put in a device called a stent. The stent helps to open an airway that has been blocked by abnormal tissue.
+The treatments for non-small cell lung cancer may include:
+
+- Surgery.
+
+- Radiation therapy.
+
+- Chemotherapy.
+
+- Targeted therapy, which uses drugs or other substances that attack specific cancer cells with less harm to normal cells.
+
+- Immunotherapy.
+
+- Laser therapy.
+
+- Photodynamic therapy (PDT), which uses a medicine and a certain type of laser light to kill cancer cells.
+
+- Cryosurgery, which uses an instrument to freeze and destroy abnormal tissue.
+
+- Electrocautery, a treatment that uses a probe or needle heated by an electric current"
+cf818d61256418928fba,e28a721a21f6e508,lung_cancer_nlm_topic.txt,Lung Cancer (MedlinePlus Health Topic),https://medlineplus.gov/lungcancer.html,5,"er light to kill cancer cells.
+
+- Cryosurgery, which uses an instrument to freeze and destroy abnormal tissue.
+
+- Electrocautery, a treatment that uses a probe or needle heated by an electric current to destroy abnormal tissue.
+Can lung cancer be prevented?Avoiding the risk factors may help prevent lung cancer. For example, you can:
+
+- Quit smoking. And if you don't smoke, don't start.
+
+- Lower your exposure to hazardous substances at work.
+
+- Lower your exposure to radon. Radon tests can show whether your home has high levels of radon. You can buy a test kit yourself or hire a professional to do the test.
+NIH: National Cancer Institute"
+c598a8523dbc412a9bac,52a7d58caee53241,lung_diseases_nlm_topic.txt,Lung Diseases (MedlinePlus Health Topic),https://medlineplus.gov/lungdiseases.html,0,"Source title: Lung Diseases (MedlinePlus Health Topic)
+Source URL: https://medlineplus.gov/lungdiseases.html
+Publisher: National Library of Medicine
+License: U.S. Federal Government Public Domain (17 U.S.C. 105) — Attribution: MedlinePlus, National Library of Medicine
+Disease tags: Consolidation, Infiltration, Mass, Nodule
+Retrieved via: https://wsearch.nlm.nih.gov/ws/query?db=healthTopics
+Accessed: 2026-12-14T17:55:37.667078+00:00
+
+Lung Diseases
+Alternative names / synonyms: Respiratory Diseases
+MeSH terms: Lung Diseases
+
+When you breathe, your lungs take in oxygen from the air and deliver it to the bloodstream. The cells in your body need oxygen to work and grow. During a normal day, you breathe nearly 25,000 times. People with lung disease have difficulty breathing. Millions of people in the U.S. have lung disease. If all types of lung disease are lumped together, it is the number three killer in the United States.
+The term lung disease refers to many disorders affecting the lungs, such as asthma, COPD, infections like influenza, pneumonia and tuberculosis, lung cancer, and many other breathing problems. Some lung diseases can lead to respiratory failure.
+Dept. of Health and Hum"
+09e2892a7265bb94b159,52a7d58caee53241,lung_diseases_nlm_topic.txt,Lung Diseases (MedlinePlus Health Topic),https://medlineplus.gov/lungdiseases.html,1,"such as asthma, COPD, infections like influenza, pneumonia and tuberculosis, lung cancer, and many other breathing problems. Some lung diseases can lead to respiratory failure.
+Dept. of Health and Human Services Office on Women's Health"
+ea149dc799e1f6c46486,d787a3f9489361b1,no_finding_educational_note.txt,Interpreting 'No Finding' and Negative Screening Limits in Chest Radiography,https://medlineplus.gov/xrays.html,0,"Source title: Interpreting 'No Finding' and Negative Screening Limits in Chest Radiography
+Source URL: https://medlineplus.gov/xrays.html
+Publisher: MedAgent Educational Documentation (referencing NLM MedlinePlus X-Rays & NIH ChestX-ray14 Dataset Documentation)
+Permission: MIT License (Project Educational Note); NLM X-Rays reference is U.S. Government Public Domain
+Accessed: 2026-12-14T17:55:37.667078+00:00
+
+What 'No Finding' Means in NIH ChestX-ray14:
+In the NIH ChestX-ray14 benchmark dataset, 'No Finding' is NOT a disease diagnosis. It indicates that none of the 14 target radiographic pathology labels (Atelectasis, Cardiomegaly, Consolidation, Edema, Effusion, Emphysema, Fibrosis, Hernia, Infiltration, Mass, Nodule, Pleural Thickening, Pneumonia, Pneumothorax) were extracted as positive findings from the retrospective clinical radiology report.
+
+Limitations of a Negative or 'No Finding' Classifier Prediction:
+- Automated deep learning models trained on NLP-extracted report labels can produce false negatives, especially for subtle opacities, early infections, small nodules, or suboptimal inspiratory/portable projections.
+- An absence of one of the 14 NIH ChestX-ray14 classes does"
+36ea384317618662da38,d787a3f9489361b1,no_finding_educational_note.txt,Interpreting 'No Finding' and Negative Screening Limits in Chest Radiography,https://medlineplus.gov/xrays.html,1,"produce false negatives, especially for subtle opacities, early infections, small nodules, or suboptimal inspiratory/portable projections.
+- An absence of one of the 14 NIH ChestX-ray14 classes does not exclude other cardiopulmonary, mediastinal, vascular, bony, or extra-thoracic abnormalities outside the 14 label definitions.
+- A standard chest radiograph (chest X-ray) may not detect every pulmonary, cardiac, or structural condition; follow-up clinical examination, additional views, or chest CT may be required by a qualified physician.
+- MedAgent outputs uncalibrated and calibrated research scores strictly for educational study; never use a high 'No Finding' score or below-threshold abnormality scores to rule out urgent clinical disease."
+82598161426b652179ee,d248a905192e1f59,pleural_disorders_nlm_topic.txt,Pleural Disorders (MedlinePlus Health Topic),https://medlineplus.gov/pleuraldisorders.html,0,"Source title: Pleural Disorders (MedlinePlus Health Topic)
+Source URL: https://medlineplus.gov/pleuraldisorders.html
+Publisher: National Library of Medicine
+License: U.S. Federal Government Public Domain (17 U.S.C. 105) — Attribution: MedlinePlus, National Library of Medicine
+Disease tags: Effusion, Pneumothorax, Pleural_Thickening
+Retrieved via: https://wsearch.nlm.nih.gov/ws/query?db=healthTopics
+Accessed: 2026-12-14T17:55:37.667078+00:00
+
+Pleural Disorders
+Alternative names / synonyms: Pleural Effusion, Pleurisy, Pneumothorax, Thoracentesis
+MeSH terms: Pleural Diseases
+
+Your pleura is a large, thin sheet of tissue that wraps around the outside of your lungs and lines the inside of your chest cavity. Between the layers of the pleura is a very thin space. Normally it's filled with a small amount of fluid. The fluid helps the two layers of the pleura glide smoothly past each other as your lungs breathe air in and out.
+Disorders of the pleura include:
+
+- Pleurisy - inflammation of the pleura that causes sharp pain with breathing
+
+- Pleural effusion - excess fluid in the pleural space
+
+- Pneumothorax - buildup of air or gas in the pleural space
+
+- Hemothorax - buildup of blood in the"
+f51e4d71781076acffbf,d248a905192e1f59,pleural_disorders_nlm_topic.txt,Pleural Disorders (MedlinePlus Health Topic),https://medlineplus.gov/pleuraldisorders.html,1,"leura that causes sharp pain with breathing
+
+- Pleural effusion - excess fluid in the pleural space
+
+- Pneumothorax - buildup of air or gas in the pleural space
+
+- Hemothorax - buildup of blood in the pleural space
+Many different conditions can cause pleural problems. Viral infection is the most common cause of pleurisy. The most common cause of pleural effusion is congestive heart failure. Lung diseases, like COPD, tuberculosis, and acute lung injury, cause pneumothorax. Injury to the chest is the most common cause of hemothorax. Treatment focuses on removing fluid, air, or blood from the pleural space, relieving symptoms, and treating the underlying condition.
+NIH: National Heart, Lung, and Blood Institute"
+7341a05099c96e9d1a58,c63d62198c9f6121,pleural_effusion_medlineplus.txt,Pleural effusion: MedlinePlus Medical Encyclopedia,https://medlineplus.gov/ency/article/000086.htm,0,"Source title: Pleural effusion: MedlinePlus Medical Encyclopedia
 Source URL: https://medlineplus.gov/ency/article/000086.htm
 Accessed: 2026-10-19T09:41:32.333728+00:00
 
@@ -137,8 +1094,8 @@ History of any contact with asbestos
 Symptoms
 Symptoms can include any of the following:
 Chest pain
-, usually a sharp pain",1196,180
-5871268d364ef101977c,234d126227c0f778,pleural_effusion_medlineplus.txt,pleural_effusion_medlineplus.txt,1,"e can cause heart, lung and liver disease, which can lead to pleural effusion
+, usually a sharp pain tha"
+d2999e39893d49e676e4,c63d62198c9f6121,pleural_effusion_medlineplus.txt,Pleural effusion: MedlinePlus Medical Encyclopedia,https://medlineplus.gov/ency/article/000086.htm,1,"n cause heart, lung and liver disease, which can lead to pleural effusion
 History of any contact with asbestos
 Symptoms
 Symptoms can include any of the following:
@@ -172,8 +1129,8 @@ Kidney and liver function blood tests
 If needed, these other tests may be done:
 Ultrasound of the heart (
 echocardiogram
-) to look",1197,211
-58e4737d4e80e136c00b,234d126227c0f778,pleural_effusion_medlineplus.txt,pleural_effusion_medlineplus.txt,2,"Complete blood count
+) to look for he"
+3bb0119853a538b540e9,c63d62198c9f6121,pleural_effusion_medlineplus.txt,Pleural effusion: MedlinePlus Medical Encyclopedia,https://medlineplus.gov/ency/article/000086.htm,2,"e blood count
 (CBC), to check for signs of infection or anemia
 Kidney and liver function blood tests
 If needed, these other tests may be done:
@@ -199,8 +1156,8 @@ If it is due to an infection, antibiotics will be given. Sometimes additional tr
 If it is from
 cancer
 , liver disease, or kidney disease, treatment should be directed at these conditions.
-In people with cancer or infection, the effusion is often",1193,206
-5bb98d59230f82f1ea6b,234d126227c0f778,pleural_effusion_medlineplus.txt,pleural_effusion_medlineplus.txt,3,"mes additional treatment is needed.
+In people with cancer or infection, the effusion is often treated by us"
+395b456267a5cba51ab7,c63d62198c9f6121,pleural_effusion_medlineplus.txt,Pleural effusion: MedlinePlus Medical Encyclopedia,https://medlineplus.gov/ency/article/000086.htm,3,"treatment is needed.
 If it is from
 cancer
 , liver disease, or kidney disease, treatment should be directed at these conditions.
@@ -227,9 +1184,12 @@ Contact your provider or go to the emergency room if you have:
 Symptoms of pleural effusion
 Shortness of breath or difficulty breathing right after thoracentesis
 Alternative Names
-Fluid in the chest; Fluid on the lung; Pleural",1170,190
-08b43e9254e07b980f5f,234d126227c0f778,pleural_effusion_medlineplus.txt,pleural_effusion_medlineplus.txt,4,"o to the emergency room if you have:
-Symptoms of pleural effusion
+Fluid in the chest; Fluid on the lung; Pleural fluid
+Images
+Lungs
+Respiratory system
+Pleur"
+8be77ed46f5f42f0ff5a,c63d62198c9f6121,pleural_effusion_medlineplus.txt,Pleural effusion: MedlinePlus Medical Encyclopedia,https://medlineplus.gov/ency/article/000086.htm,4,"s of pleural effusion
 Shortness of breath or difficulty breathing right after thoracentesis
 Alternative Names
 Fluid in the chest; Fluid on the lung; Pleural fluid
@@ -248,9 +1208,219 @@ McCool FD. Diseases of the diaphragm, chest wall, pleura and mediastinum. In: Go
 Goldman-Cecil Medicine
 . 27th ed. Philadelphia, PA: Elsevier; 2024:chap 86.
 Review Date 8/19/2024
-Updated by: Allen J. Blaivas, DO, Division of Pulmonary, Critical Care, and Sleep Medicine, VA New Jersey Health Care System, Clinical Assistant Professor, Rutgers New Jersey Medical School, East Orange, NJ. Review provided by VeriMed Healthcare Network. Also reviewed by David C. Dugdale, MD, Medical Director, Brenda Conaway, Editorial",1196,179
-bb7cc33aed61220280fe,234d126227c0f778,pleural_effusion_medlineplus.txt,pleural_effusion_medlineplus.txt,5,"sistant Professor, Rutgers New Jersey Medical School, East Orange, NJ. Review provided by VeriMed Healthcare Network. Also reviewed by David C. Dugdale, MD, Medical Director, Brenda Conaway, Editorial Director, and the A.D.A.M. Editorial team.
+Updated by: Allen J. Blaivas, DO, Division of Pulmonary, Critical Care, and Sleep Medicine, VA New Jersey Health Care System, Clinical Assistant Professor, Rutgers New Jersey Medical School, East Orange, NJ. Review provided by VeriMed Healthcare Network. Also reviewed by David C. Dugdale, MD, Medical Director, Brenda Conaway, Editorial Director, and the A.D.A.M. Editorial team.
+Lear"
+910221b62ccee3421d1a,c63d62198c9f6121,pleural_effusion_medlineplus.txt,Pleural effusion: MedlinePlus Medical Encyclopedia,https://medlineplus.gov/ency/article/000086.htm,5,"hool, East Orange, NJ. Review provided by VeriMed Healthcare Network. Also reviewed by David C. Dugdale, MD, Medical Director, Brenda Conaway, Editorial Director, and the A.D.A.M. Editorial team.
 Learn how to cite this page
 Related MedlinePlus Health Topics
 Heart Failure
-Pleural Disorders",337,48
+Pleural Disorders"
+94ba71b1c8c046bd3129,a618b5df1966e378,pneumonia_nlm_topic.txt,Pneumonia (MedlinePlus Health Topic),https://medlineplus.gov/pneumonia.html,0,"Source title: Pneumonia (MedlinePlus Health Topic)
+Source URL: https://medlineplus.gov/pneumonia.html
+Publisher: National Library of Medicine
+License: U.S. Federal Government Public Domain (17 U.S.C. 105) — Attribution: MedlinePlus, National Library of Medicine
+Disease tags: Pneumonia, Consolidation, Infiltration
+Retrieved via: https://wsearch.nlm.nih.gov/ws/query?db=healthTopics
+Accessed: 2026-12-14T17:55:37.667078+00:00
+
+Pneumonia
+Alternative names / synonyms: Bronchopneumonia, Walking Pneumonia
+MeSH terms: Pneumonia
+
+What is pneumonia?Pneumonia is an infection in one or both of the lungs. It causes the air sacs of the lungs to fill up with fluid or pus. It can range from mild to severe, depending on the type of germ causing the infection, your age, and your overall health.
+What causes pneumonia?Bacterial, viral, and fungal infections can cause pneumonia.
+Bacteria are the most common cause. Bacterial pneumonia can occur on its own. It can also develop after you've had certain viral infections such as a cold or the flu. Several different types of bacteria can cause pneumonia, including:
+
+- Streptococcus pneumoniae
+
+- Legionella pneumophila; this pneumonia is often called Legionnai"
+0f2251f791b6aea9e0b6,a618b5df1966e378,pneumonia_nlm_topic.txt,Pneumonia (MedlinePlus Health Topic),https://medlineplus.gov/pneumonia.html,1,"nfections such as a cold or the flu. Several different types of bacteria can cause pneumonia, including:
+
+- Streptococcus pneumoniae
+
+- Legionella pneumophila; this pneumonia is often called Legionnaires' disease
+
+- Mycoplasma pneumoniae
+
+- Chlamydia pneumoniae
+
+- Haemophilus influenzae
+Viruses that infect the respiratory tract may cause pneumonia. Viral pneumonia is often mild and goes away on its own within a few weeks. But sometimes it is serious enough that you need to get treatment in a hospital. If you have viral pneumonia, you are at risk of also getting bacterial pneumonia. The different viruses that can cause pneumonia include:
+
+- Respiratory syncytial virus (RSV)
+
+- Some common cold and flu viruses
+
+- SARS-CoV-2, the virus that causes COVID-19
+Fungal pneumonia is more common in people who have chronic health problems or weakened immune systems. Some of the types include:
+
+- Pneumocystis pneumonia (PCP)
+
+- Coccidioidomycosis, which causes valley fever
+
+- Histoplasmosis
+
+- Cryptococcus
+Who is at risk for pneumonia?Anyone can get pneumonia, but certain factors can increase your risk:
+
+- Age; the risk is higher for children who are age 2 and under and adults age 65 and older"
+fbab8b15d73af2355333,a618b5df1966e378,pneumonia_nlm_topic.txt,Pneumonia (MedlinePlus Health Topic),https://medlineplus.gov/pneumonia.html,2,"tococcus
+Who is at risk for pneumonia?Anyone can get pneumonia, but certain factors can increase your risk:
+
+- Age; the risk is higher for children who are age 2 and under and adults age 65 and older
+
+- Exposure to certain chemicals, pollutants, or toxic fumes
+
+- Lifestyle habits, such as smoking, heavy alcohol use, and malnourishment
+
+- Being in a hospital, especially if you are in the ICU. Being sedated and/or on a ventilator raises the risk even more.
+
+- Having a lung disease
+
+- Having a weakened immune system
+
+- Have trouble coughing or swallowing, from a stroke or other condition
+
+- Recently being sick with a cold or the flu
+What are the symptoms of pneumonia?The symptoms of pneumonia can range from mild to severe and include:
+
+- Fever
+
+- Chills
+
+- Cough, usually with phlegm (a slimy substance from deep in your lungs)
+
+- Shortness of breath
+
+- Chest pain when you breathe or cough
+
+- Nausea and/or vomiting
+
+- Diarrhea
+The symptoms can vary for different groups. Newborns and infants may not show any signs of the infection. Others may vomit and have a fever and cough. They might seem sick, with no energy, or be restless.
+Older adults and people who have serious illnesses or weak"
+47e0bd90f18832068f24,a618b5df1966e378,pneumonia_nlm_topic.txt,Pneumonia (MedlinePlus Health Topic),https://medlineplus.gov/pneumonia.html,3,"may not show any signs of the infection. Others may vomit and have a fever and cough. They might seem sick, with no energy, or be restless.
+Older adults and people who have serious illnesses or weak immune systems may have fewer and milder symptoms. They may even have a lower than normal temperature. Older adults who have pneumonia sometimes have sudden changes in mental awareness.
+What other problems can pneumonia cause?Sometimes pneumonia can cause serious complications such as:
+
+- Bacteremia, which happens when the bacteria move into the bloodstream. It is serious and can lead to septic shock.
+
+- Lung abscesses, which are collections of pus in cavities of the lungs
+
+- Pleural disorders, which are conditions that affect the pleura. The pleura is the tissue that covers the outside of the lungs and lines the inside of your chest cavity.
+
+- Kidney failure
+
+- Respiratory failure
+How is pneumonia diagnosed?Sometimes pneumonia can be hard to diagnose. This is because it can cause some of the same symptoms as a cold or the flu. It may take time for you to realize that you have a more serious condition.
+Your health care provider may use many tools to make a diagnosis:
+
+- A medical histo"
+a462ecba3d6ce7bd0ad0,a618b5df1966e378,pneumonia_nlm_topic.txt,Pneumonia (MedlinePlus Health Topic),https://medlineplus.gov/pneumonia.html,4,"the same symptoms as a cold or the flu. It may take time for you to realize that you have a more serious condition.
+Your health care provider may use many tools to make a diagnosis:
+
+- A medical history, which includes asking about your symptoms
+
+- A physical exam, including listening to your lungs with a stethoscope
+
+- Various tests, such as
+
+- A chest x-ray
+
+- Blood tests such as a complete blood count (CBC) to see if your immune system is actively fighting an infection
+
+- A Blood culture to find out whether you have a bacterial infection that has spread to your bloodstream
+
+If you are in the hospital, have serious symptoms, are older, or have other health problems, you may also have more tests, such as:
+
+- Sputum test, which checks for bacteria in a sample of your sputum (spit) or phlegm (slimy substance from deep in your lungs).
+
+- Chest CT scan to see how much of your lungs is affected. It may also show if you have complications such as lung abscesses or pleural effusions.
+
+- Pleural fluid culture, which checks for bacteria in a fluid sample that was taken from the pleural space
+
+- Pulse oximetry or blood oxygen level test, to check how much oxygen is in your blood
+
+- Bronchos"
+a00d67db0b39c49f035b,a618b5df1966e378,pneumonia_nlm_topic.txt,Pneumonia (MedlinePlus Health Topic),https://medlineplus.gov/pneumonia.html,5,"ral fluid culture, which checks for bacteria in a fluid sample that was taken from the pleural space
+
+- Pulse oximetry or blood oxygen level test, to check how much oxygen is in your blood
+
+- Bronchoscopy, a procedure used to look inside your lungs' airways
+What are the treatments for pneumonia?Treatment for pneumonia depends on the type of pneumonia, which germ is causing it, and how severe it is:
+
+- Antibiotics treat bacterial pneumonia and some types of fungal pneumonia. They do not work for viral pneumonia.
+
+- In some cases, your provider may prescribe antiviral medicines for viral pneumonia
+
+- Antifungal medicines treat other types of fungal pneumonia
+You may need to be treated in a hospital if your symptoms are severe or if you are at risk for complications. While there, you may get additional treatments. For example, if your blood oxygen level is low, you may receive oxygen therapy.
+It may take time to recover from pneumonia. Some people feel better within a week. For other people, it can take a month or more.
+Can pneumonia be prevented?Vaccines can help prevent pneumonia caused by pneumococcal bacteria or the flu virus. Having good hygiene, not smoking, and having a healthy"
+4e690db65d9bf4b20db2,a618b5df1966e378,pneumonia_nlm_topic.txt,Pneumonia (MedlinePlus Health Topic),https://medlineplus.gov/pneumonia.html,6,"le, it can take a month or more.
+Can pneumonia be prevented?Vaccines can help prevent pneumonia caused by pneumococcal bacteria or the flu virus. Having good hygiene, not smoking, and having a healthy lifestyle may also help prevent pneumonia.
+NIH: National Heart, Lung, and Blood Institute"
+b87741f255ae69aa686a,939ff24dc13ec237,pulmonary_fibrosis_nlm_topic.txt,Pulmonary Fibrosis (MedlinePlus Health Topic),https://medlineplus.gov/pulmonaryfibrosis.html,0,"Source title: Pulmonary Fibrosis (MedlinePlus Health Topic)
+Source URL: https://medlineplus.gov/pulmonaryfibrosis.html
+Publisher: National Library of Medicine
+License: U.S. Federal Government Public Domain (17 U.S.C. 105) — Attribution: MedlinePlus, National Library of Medicine
+Disease tags: Fibrosis
+Retrieved via: https://wsearch.nlm.nih.gov/ws/query?db=healthTopics
+Accessed: 2026-12-14T17:55:37.667078+00:00
+
+Pulmonary Fibrosis
+Alternative names / synonyms: IPF, Idiopathic pulmonary fibrosis
+MeSH terms: Pulmonary Fibrosis
+
+Pulmonary fibrosis is a condition in which the tissue deep in your lungs becomes scarred over time. This tissue gets thick and stiff. That makes it hard for you to catch your breath, and your blood may not get enough oxygen.
+Causes of pulmonary fibrosis include environmental pollutants, some medicines, some connective tissue diseases, and interstitial lung disease. Interstitial lung disease is the name for a large group of diseases that inflame or scar the lungs. In most cases, the cause cannot be found. This is called idiopathic pulmonary fibrosis.
+Symptoms include:
+
+- Shortness of breath
+
+- A dry, hacking cough that doesn't get better
+
+- Fatigue
+
+- Weight loss"
+12accf948a62f5632a68,939ff24dc13ec237,pulmonary_fibrosis_nlm_topic.txt,Pulmonary Fibrosis (MedlinePlus Health Topic),https://medlineplus.gov/pulmonaryfibrosis.html,1,"most cases, the cause cannot be found. This is called idiopathic pulmonary fibrosis.
+Symptoms include:
+
+- Shortness of breath
+
+- A dry, hacking cough that doesn't get better
+
+- Fatigue
+
+- Weight loss for no known reason
+
+- Aching muscles and joints
+
+- Clubbing, which is the widening and rounding of the tips of the fingers or toes
+Your doctor may use your medical history, imaging tests, a biopsy, and lung function tests to diagnose pulmonary fibrosis. There is no cure. Treatments can help with symptoms and improve your quality of life. They include medicines, oxygen therapy, pulmonary rehabilitation, or a lung transplant.
+NIH: National Heart, Lung, and Blood Institute"
+4e2b781572af4eebe331,bca03da8f817ba16,xrays_and_imaging_nlm_topic.txt,X-Rays (MedlinePlus Health Topic),https://medlineplus.gov/xrays.html,0,"Source title: X-Rays (MedlinePlus Health Topic)
+Source URL: https://medlineplus.gov/xrays.html
+Publisher: National Library of Medicine
+License: U.S. Federal Government Public Domain (17 U.S.C. 105) — Attribution: MedlinePlus, National Library of Medicine
+Disease tags: No Finding, Consolidation, Infiltration
+Retrieved via: https://wsearch.nlm.nih.gov/ws/query?db=healthTopics
+Accessed: 2026-12-14T17:55:37.667078+00:00
+
+X-Rays
+Alternative names / synonyms: Radiography, Roentgen Rays
+MeSH terms: X-Rays
+
+What is an x-ray?X-rays are a painless medical imaging test. They send a small amount of radiation through your body to create pictures of bones and organs.
+X-rays are a type of electromagnetic radiation. They create images in shades of black, white, and gray because different tissues absorb radiation differently. Bones absorb the most radiation and appear white. Fat and other soft tissues absorb less and appear gray. Air absorbs the least radiation, so areas like the lungs appear black.
+The image is recorded on film or sent to a computer. Health care providers use x-rays to find health problems and to check how well certain treatments are working.
+Who needs an x-ray?X-rays are commonly"
+7c98eedcaa18506629b4,bca03da8f817ba16,xrays_and_imaging_nlm_topic.txt,X-Rays (MedlinePlus Health Topic),https://medlineplus.gov/xrays.html,1,"e image is recorded on film or sent to a computer. Health care providers use x-rays to find health problems and to check how well certain treatments are working.
+Who needs an x-ray?X-rays are commonly used to check for fractures (broken bones). They are also used for other purposes. For example, chest x-rays can detect pneumonia. Mammograms use x-rays to look for breast cancer. X-rays are also used as part of other imaging tests, such as CT scans.
+How do you prepare for an x-ray?In most cases, little or no preparation is needed. You may be asked to wear a lead apron to protect certain parts of your body. You may also be asked to remove jewelry or other items that could affect the image.
+The amount of radiation from an x-ray is small. For example, the radiation from a chest x-ray is about the same as the natural radiation you are exposed to from the environment over about 10 days.
+Always tell your provider if you are pregnant or think you may be pregnant.
+How is an x-ray done?Depending on the part of your body being examined, you may be asked to stand, sit, or lie down. You will need to stay still for a short time while the image is taken.
+What should you expect after an x-ray?After"
+977ce3603994e8de7090,bca03da8f817ba16,xrays_and_imaging_nlm_topic.txt,X-Rays (MedlinePlus Health Topic),https://medlineplus.gov/xrays.html,2,"on the part of your body being examined, you may be asked to stand, sit, or lie down. You will need to stay still for a short time while the image is taken.
+What should you expect after an x-ray?After an x-ray, you can return to normal activities right away. A specialist called a radiologist reviews the images and shares the results with your provider."

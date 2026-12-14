@@ -140,7 +140,7 @@ def test_pipeline_separates_outputs_handles_offline_and_surfaces_retriever_error
     assert len(report["retrieved_evidence"]) > 0
     assert report["generated_answer"]["status"] == "ok"
     assert report["generated_answer"]["citation_validation"]["valid_ids"] == ["S1"]
-    assert any("2 MedlinePlus documents" in lim for lim in report["limitations"])
+    assert any("knowledge base" in lim.lower() for lim in report["limitations"])
 
     # 2. Ollama offline behavior inside full pipeline
     def fake_down_post(*_args, **_kwargs):

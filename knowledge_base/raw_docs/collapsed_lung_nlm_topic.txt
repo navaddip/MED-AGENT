@@ -1,0 +1,25 @@
+Source title: Collapsed Lung (MedlinePlus Health Topic)
+Source URL: https://medlineplus.gov/collapsedlung.html
+Publisher: National Library of Medicine
+License: U.S. Federal Government Public Domain (17 U.S.C. 105) — Attribution: MedlinePlus, National Library of Medicine
+Disease tags: Atelectasis, Pneumothorax
+Retrieved via: https://wsearch.nlm.nih.gov/ws/query?db=healthTopics
+Accessed: 2026-12-14T17:55:37.667078+00:00
+
+Collapsed Lung
+Alternative names / synonyms: Atelectasis, Pneumothorax
+MeSH terms: Pulmonary Atelectasis, Pneumothorax
+
+A collapsed lung happens when air enters the pleural space, the area between the lung and the chest wall. If it is a total collapse, it is called pneumothorax. If only part of the lung is affected, it is called atelectasis.
+Causes of a collapsed lung include:
+
+- Lung diseases such as pneumonia or lung cancer
+
+- Being on a breathing machine
+
+- Surgery on the chest or abdomen
+
+- A blocked airway
+If only a small area of the lung is affected, you may not have symptoms. If a large area is affected, you may feel short of breath and have a rapid heart rate.
+A chest x-ray can tell if you have it. Treatment depends on the underlying cause.
+NIH: National Heart, Lung, and Blood Institute
