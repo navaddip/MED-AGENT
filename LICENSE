@@ -1,0 +1,48 @@
+MIT License
+
+Copyright (c) 2026 Navaddip Chowdary and MedAgent Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================================
+SCOPE & THIRD-PARTY ASSETS EXCLUSION NOTICE
+================================================================================
+This MIT License applies strictly to the original MedAgent source code,
+scripts, tests, and original authored documentation in this repository. It does
+NOT grant ownership, clinical clearance, or third-party redistribution rights
+over:
+  1. NIH ChestX-ray14 dataset images or labels (governed by NIH Clinical Center
+     research/educational terms and citation requirements).
+  2. Trained DenseNet121 model checkpoints (.pth) excluded from Git.
+  3. Meta Llama 3.2 weights (Meta Llama 3.2 Community License Agreement).
+  4. BAAI/bge-small-en-v1.5 weights (MIT License, BAAI).
+  5. Pre-existing MedlinePlus Medical Encyclopedia excerpts
+     (`knowledge_base/raw_docs/atelectasis_medlineplus.txt`,
+     `pleural_effusion_medlineplus.txt`) copyrighted by A.D.A.M., Inc. / Ebix,
+     which must NOT be redistributed or commercially reused without permission.
+  6. U.S. National Library of Medicine (NLM) MedlinePlus Health Topics (U.S.
+     Federal Government Public Domain, 17 U.S.C. 105; attribution required).
+
+See THIRD_PARTY_NOTICES.md, docs/DATA_GOVERNANCE.md, and
+docs/MODEL_AND_CONTENT_LICENSES.md for complete notices and compliance steps.
+
+MEDICAL RESEARCH DISCLAIMER:
+MedAgent is an educational and research software prototype ONLY. It is NOT a
+medical device, is NOT FDA/CE cleared or clinically validated, and must NOT be
+used for diagnosis, triage, or clinical decision-making.
