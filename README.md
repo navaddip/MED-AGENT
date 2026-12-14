@@ -12,7 +12,8 @@
 
 | Document | Purpose |
 | :--- | :--- |
-| [`docs/MEDAGENT_KNOWLEDGE_TRANSFER.md`](docs/MEDAGENT_KNOWLEDGE_TRANSFER.md) | **Master Single-File Knowledge Transfer (KT)** — full onboarding guide covering notebooks, backend, ChatGPT UI, runbook, tests &amp; limits |
+| [`navaddipKT.md`](navaddipKT.md) | **`navaddipKT` Consolidated Knowledge Transfer** — single-file end-to-end onboarding reference (notebooks, backend, ChatGPT UI, runbook &amp; limits) |
+| [`docs/MEDAGENT_KNOWLEDGE_TRANSFER.md`](docs/MEDAGENT_KNOWLEDGE_TRANSFER.md) | Mirror copy of the full Knowledge Transfer guide under `docs/` |
 | [`docs/architecture.md`](docs/architecture.md) | End-to-end Mermaid system diagram, module contracts (`app/` &amp; `frontend/`), security &amp; fallback boundaries |
 | [`docs/API_USAGE.md`](docs/API_USAGE.md) | FastAPI configuration variables, security controls, structured errors &amp; `curl` examples for all 8 routes |
 | [`docs/results_and_limitations.md`](docs/results_and_limitations.md) | Consolidated quantitative NB 09–11 metrics, calibration ECE, brightness stress tests &amp; known gaps |
@@ -115,6 +116,7 @@ MED-AGENT/
 ├── .gitignore               # [TRACKED] Excludes datasets, weights, venvs, node_modules, builds, secrets &amp; outputs
 ├── config.py                # [TRACKED] Legacy root placeholder (0 B; runtime config lives in app/config.py)
 ├── LICENSE                  # [TRACKED] Currently empty (0 B) pending explicit upstream license consolidation
+├── navaddipKT.md            # [TRACKED] Master single-file Knowledge Transfer (KT) document
 ├── README.md                # [TRACKED] Complete end-to-end project documentation, metrics &amp; screenshots
 ├── requirements.txt         # [TRACKED] Frozen Python 3.13.1 + CUDA package pins from tested .venv-1
 └── Legacy empty placeholders (untracked/empty dirs on local workspace): src/, evaluation/, CHANGELOG.md/, CONTRIBUTING.md/

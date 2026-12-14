@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
     Start the MedAgent React + Vite frontend on localhost:5173.
 #>
