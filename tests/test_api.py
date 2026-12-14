@@ -391,3 +391,57 @@ def test_8_chat_route_and_gradcam_plusplus(api_context, sample_xray_bytes) -> No
     assert body_gpp["hooks_cleaned"] is True
     assert base64.b64decode(body_gpp["overlay_base64"]).startswith(b"\x89PNG")
     _assert_no_temp_uploads(temp_dir)
+
+
+def test_9_missing_index_mode_and_calibration_separation(
+    api_context,
+    sample_xray_bytes,
+    tmp_path: Path,
+    monkeypatch,
+) -> None:
+    """Verify raw vs calibrated separation in /predict and graceful startup when vector index is missing."""
+    client, _, temp_dir, settings, _ = api_context
+    img_name, img_bytes = sample_xray_bytes
+
+    # 1. Raw vs calibrated score separation when calibration_parameters.json is present
+    resp_pred = client.post("/predict", files={"file": (img_name, img_bytes, "image/png")})
+    assert resp_pred.status_code == 200
+    pred_body = resp_pred.json()
+    first = pred_body["predictions"][0]
+    assert first["score_type"] == "raw_uncalibrated_sigmoid"
+    assert 0.0 <= first["probability"] <= 1.0
+    if settings.calibration_parameters_path.is_file():
+        assert isinstance(first["calibrated_probability"], float)
+        assert isinstance(first["calibrated_threshold"], float)
+        assert isinstance(first["calibrated_positive"], bool)
+        assert pred_body["model_metadata"]["calibration"]["available"] is True
+
+    # 2. Missing vector index mode: FastAPI still starts, /health reports degraded, /predict works, /analyze degrades cleanly
+    missing_emb = tmp_path / "missing_index" / "medical_embeddings.npy"
+    monkeypatch.setenv("MEDAGENT_EMBEDDINGS_PATH", str(missing_emb))
+    monkeypatch.setenv("MEDAGENT_TEMP_DIR", str(tmp_path / "degraded_uploads"))
+    degraded_settings = get_settings()
+    degraded_app = create_app(settings=degraded_settings)
+    with TestClient(degraded_app) as dclient:
+        h_resp = dclient.get("/health")
+        assert h_resp.status_code == 200
+        h_body = h_resp.json()
+        assert h_body["status"] == "degraded"
+        assert h_body["model_loaded"] is True
+        assert h_body["retriever_loaded"] is False
+
+        r_resp = dclient.post("/retrieve", json={"query": "atelectasis", "top_k": 3})
+        assert r_resp.status_code == 503
+        assert r_resp.json()["error_type"] == "IndexNotFoundError"
+
+        a_resp = dclient.post(
+            "/analyze",
+            files={"file": (img_name, img_bytes, "image/png")},
+            data={"question": "What is atelectasis?", "include_gradcam": "false", "top_k": "3"},
+        )
+        assert a_resp.status_code == 200
+        a_body = a_resp.json()
+        assert len(a_body["model_predictions"]["predictions"]) == 15
+        assert a_body["retrieved_evidence"] == []
+        assert any("Retriever unavailable" in w for w in a_body["warnings"])
+    _assert_no_temp_uploads(temp_dir)

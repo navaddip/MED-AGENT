@@ -33,7 +33,15 @@ class MedAgentPipeline:
         self.settings = settings or get_settings()
         self.classifier = classifier or ChestXrayClassifier(settings=self.settings)
         self.explainer = explainer or GradCAMExplainer(self.classifier)
-        self.retriever = retriever or MedicalKnowledgeRetriever(settings=self.settings)
+        self.retriever_startup_error: str | None = None
+        if retriever is not None:
+            self.retriever = retriever
+        else:
+            try:
+                self.retriever = MedicalKnowledgeRetriever(settings=self.settings)
+            except IndexNotFoundError as exc:
+                self.retriever_startup_error = str(exc)
+                self.retriever = MedicalKnowledgeRetriever(settings=self.settings, load_on_init=False)
         self.answer_generator = answer_generator or GroundedAnswerGenerator(settings=self.settings)
 
     def _build_retrieval_query(

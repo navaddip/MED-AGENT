@@ -26,6 +26,10 @@ class DiseasePrediction(BaseModel):
     probability: float
     threshold: float
     predicted_positive: bool
+    score_type: str = "raw_uncalibrated_sigmoid"
+    calibrated_probability: float | None = None
+    calibrated_threshold: float | None = None
+    calibrated_positive: bool | None = None
 
 
 class PredictResponse(BaseModel):

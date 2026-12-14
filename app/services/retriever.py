@@ -101,18 +101,21 @@ class MedicalKnowledgeRetriever:
         raw_docs_dir: Path,
     ) -> dict[str, str]:
         urls: dict[str, str] = {}
-        if not raw_docs_dir.is_dir():
-            return urls
         for item in chunk_meta:
             src_name = item.get("source_name")
             if not src_name or src_name in urls:
                 continue
-            doc_path = raw_docs_dir / src_name
-            if doc_path.is_file():
-                head = doc_path.read_text(encoding="utf-8", errors="replace")[:4000]
-                match = re.search(r"Source URL:\s*(https?://\S+)", head, flags=re.IGNORECASE)
-                if match:
-                    urls[src_name] = match.group(1).rstrip(".,)")
+            direct_url = str(item.get("source_url") or "").strip()
+            if direct_url.startswith("http"):
+                urls[src_name] = direct_url.rstrip(".,)")
+                continue
+            if raw_docs_dir.is_dir():
+                doc_path = raw_docs_dir / src_name
+                if doc_path.is_file():
+                    head = doc_path.read_text(encoding="utf-8", errors="replace")[:4000]
+                    match = re.search(r"Source URL:\s*(https?://\S+)", head, flags=re.IGNORECASE)
+                    if match:
+                        urls[src_name] = match.group(1).rstrip(".,)")
         return urls
 
     def retrieve(self, query: str, top_k: int | None = None) -> list[dict[str, Any]]:

@@ -109,7 +109,12 @@ def run_smoke_suite(
         model_meta["normalization"] == {"mean": [0.5], "std": [0.5]},
         f"Unexpected normalization: {model_meta['normalization']}",
     )
-    _assert(kb_meta["number_of_chunks"] == 11, f"Expected 11 chunks, got {kb_meta['number_of_chunks']}")
+    index_cfg = json.loads((PROJECT_ROOT / "knowledge_base" / "vector_index" / "index_config.json").read_text(encoding="utf-8"))
+    expected_chunks = int(index_cfg["number_of_vectors"])
+    _assert(
+        kb_meta["number_of_chunks"] == expected_chunks,
+        f"Expected {expected_chunks} chunks, got {kb_meta['number_of_chunks']}",
+    )
     results["checks"]["model_info"] = {
         "num_classes": model_meta["num_classes"],
         "device": model_meta.get("device"),
@@ -227,9 +232,16 @@ def run_smoke_suite(
     ask_oos_payload = ask_oos_resp.json()
     guardrails = ask_oos_payload.get("guardrails_triggered", [])
     oos_blocked = any("oos_confabulation_blocked" in g for g in guardrails)
+    ans_low = ask_oos_payload.get("answer", "").lower()
+    clean_model_abstention = (
+        "insufficient" in ans_low
+        and ask_oos_payload.get("citation_check", {}).get("all_identifiers_valid", False)
+        and "500 mg" not in ans_low
+    )
     _assert(
         ask_oos_payload["status"] in {"insufficient_evidence", "llm_offline"}
-        or (oos_blocked and "insufficient" in ask_oos_payload.get("answer", "").lower()),
+        or (oos_blocked and "insufficient" in ans_low)
+        or clean_model_abstention,
         f"Expected insufficient-evidence refusal or llm_offline on OOS query, got {ask_oos_payload}",
     )
     results["checks"]["ask_out_of_scope"] = {

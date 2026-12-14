@@ -388,7 +388,7 @@ export default function ChatMessage({
               {!askResult && retrieveResult && (
                 <div className="answer-prose muted-text">
                   Retrieval-only query returned <strong>{passages.length}</strong> ranked passage(s) from the
-                  MedlinePlus index for <code>{retrieveResult.query}</code>.
+                  NLM MedlinePlus Health Topics index for <code>{retrieveResult.query}</code>.
                 </div>
               )}
             </section>
@@ -438,8 +438,8 @@ export default function ChatMessage({
                 <div>
                   <h3>Retrieved Medical Sources ({passages.length})</h3>
                   <p className="muted-text">
-                    Untrusted starter MedlinePlus excerpts ranked by FastEmbed cosine similarity (strictly separated from
-                    vision scores and LLM text).
+                    Untrusted NLM MedlinePlus &amp; educational excerpts ranked by FastEmbed cosine similarity (strictly
+                    separated from vision scores and LLM text).
                   </p>
                 </div>
                 {activeSourceId && (

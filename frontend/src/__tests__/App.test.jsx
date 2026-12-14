@@ -313,7 +313,11 @@ describe("MedAgent ChatGPT-Style Interface", () => {
   });
 
   it("supports ChatGPT starter phantom card, citation highlight, cutoff simulator, Grad-CAM modes, scope modal & chat sessions", async () => {
-    const preds = makeSamplePredictions();
+    const preds = makeSamplePredictions().map((item, idx) =>
+      idx === 0
+        ? { ...item, score_type: "raw_uncalibrated_sigmoid", calibrated_probability: 0.24, calibrated_threshold: 0.16, calibrated_positive: true }
+        : { ...item, score_type: "raw_uncalibrated_sigmoid", calibrated_probability: 0.05, calibrated_threshold: 0.14, calibrated_positive: false },
+    );
     setupDefaultHealthMocks((url) => {
       if (url.endsWith("/analyze")) {
         return jsonResponse({
@@ -402,7 +406,9 @@ describe("MedAgent ChatGPT-Style Interface", () => {
     fireEvent.click(citeButtons[0]);
     expect(screen.getAllByRole("button", { name: /Clear Highlight \(\[S1\]\)/i }).length).toBeGreaterThanOrEqual(1);
 
-    // 4. Embedded 15-Class Predictions cutoff simulator + search filter
+    // 4. Embedded 15-Class Predictions cutoff simulator + search filter + raw/calibrated column separation
+    expect(screen.getByText("Raw Score (Uncalibrated)")).toBeInTheDocument();
+    expect(screen.getByText("Calibrated (Val Platt)")).toBeInTheDocument();
     fireEvent.click(screen.getByLabelText(/Cutoff Sensitivity Simulator/i));
     expect(screen.getByLabelText(/Simulated cutoff:/i)).toBeInTheDocument();
     fireEvent.change(screen.getByPlaceholderText("Filter 15 labels..."), { target: { value: "Hernia" } });

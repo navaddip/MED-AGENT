@@ -66,6 +66,7 @@ class Settings:
     checkpoint_path: Path = field(init=False)
     classes_path: Path = field(init=False)
     thresholds_path: Path = field(init=False)
+    calibration_parameters_path: Path = field(init=False)
     dataset_config_path: Path = field(init=False)
     training_config_path: Path = field(init=False)
     embeddings_path: Path = field(init=False)
@@ -136,6 +137,14 @@ class Settings:
             self,
             "thresholds_path",
             _resolve_path("MEDAGENT_THRESHOLDS_PATH", root / "outputs" / "evaluation" / "optimal_thresholds.json"),
+        )
+        object.__setattr__(
+            self,
+            "calibration_parameters_path",
+            _resolve_path(
+                "MEDAGENT_CALIBRATION_PATH",
+                root / "outputs" / "calibration" / "calibration_parameters.json",
+            ),
         )
         object.__setattr__(
             self,

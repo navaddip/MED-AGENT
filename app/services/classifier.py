@@ -16,6 +16,7 @@ from PIL import Image, UnidentifiedImageError
 from torchvision.models import densenet121
 
 from app.config import Settings, get_settings
+from app.services.calibration import apply_calibration, load_calibration_parameters
 
 
 class ModelLoadError(RuntimeError):
@@ -100,6 +101,10 @@ class ChestXrayClassifier:
         )
         self.disease_classes: list[str] = []
         self.thresholds: dict[str, float] = {}
+        self.calibration_payload: dict[str, Any] | None = None
+        self.calibration_method: str | None = None
+        self.calibration_spec: dict[str, Any] | None = None
+        self.calibrated_thresholds: dict[str, float] = {}
         self.model: nn.Module | None = None
         self.checkpoint_epoch: int | None = None
         self.checkpoint_validation_loss: float | None = None
@@ -169,7 +174,32 @@ class ChestXrayClassifier:
         model = model.to(self.device)
         model.eval()
         self.model = model
+        self._load_optional_calibration()
         return model
+
+    def _load_optional_calibration(self) -> None:
+        """Load optional validation-fitted calibration parameters if present (never fatal)."""
+        self.calibration_payload = None
+        self.calibration_method = None
+        self.calibration_spec = None
+        self.calibrated_thresholds = {}
+        cal_path = getattr(self.settings, "calibration_parameters_path", None)
+        if cal_path is None or not Path(cal_path).is_file():
+            return
+        try:
+            payload = load_calibration_parameters(Path(cal_path))
+            selected = str(payload["selected_method"])
+            spec = payload["methods"][selected]
+            thresh_map = (payload.get("thresholds_by_method") or {}).get(selected) or {}
+            self.calibration_payload = payload
+            self.calibration_method = selected
+            self.calibration_spec = spec
+            self.calibrated_thresholds = {k: float(v) for k, v in thresh_map.items()}
+        except Exception:
+            self.calibration_payload = None
+            self.calibration_method = None
+            self.calibration_spec = None
+            self.calibrated_thresholds = {}
 
     def _open_grayscale_pil(self, source: str | Path | bytes) -> Image.Image:
         if isinstance(source, (str, Path)):
@@ -230,20 +260,36 @@ class ChestXrayClassifier:
         self.model.eval()
         with torch.inference_mode():
             logits = self.model(image_tensor.to(self.device))
+            logits_np = logits.detach().cpu().numpy().astype(np.float32)
             probs = torch.sigmoid(logits)[0].detach().cpu().numpy().astype(np.float32)
 
         if probs.shape != (len(self.disease_classes),) or not np.isfinite(probs).all():
             raise RuntimeError("Model produced invalid shape or non-finite probabilities.")
 
+        cal_probs: np.ndarray | None = None
+        if self.calibration_spec is not None:
+            try:
+                cal_probs = apply_calibration(logits_np, self.calibration_spec, self.disease_classes)[0]
+                if not np.isfinite(cal_probs).all():
+                    cal_probs = None
+            except Exception:
+                cal_probs = None
+
         records = []
         for idx, cls_name in enumerate(self.disease_classes):
             prob = float(probs[idx])
             thr = float(self.thresholds[cls_name])
+            cal_p = float(cal_probs[idx]) if cal_probs is not None else None
+            cal_t = self.calibrated_thresholds.get(cls_name) if cal_p is not None else None
             records.append({
                 "disease": cls_name,
                 "probability": prob,
                 "threshold": thr,
                 "predicted_positive": bool(prob >= thr),
+                "score_type": "raw_uncalibrated_sigmoid",
+                "calibrated_probability": cal_p,
+                "calibrated_threshold": float(cal_t) if cal_t is not None else None,
+                "calibrated_positive": bool(cal_p >= cal_t) if (cal_p is not None and cal_t is not None) else None,
             })
 
         records_sorted = sorted(records, key=lambda r: r["probability"], reverse=True)
@@ -287,5 +333,12 @@ class ChestXrayClassifier:
             "num_classes": len(self.disease_classes),
             "disease_classes": list(self.disease_classes),
             "thresholds": dict(self.thresholds),
+            "probability_scale": "raw_uncalibrated_sigmoid",
+            "calibration": {
+                "available": self.calibration_spec is not None,
+                "selected_method": self.calibration_method,
+                "calibrated_thresholds": dict(self.calibrated_thresholds) if self.calibrated_thresholds else None,
+                "note": "Primary `probability` scores are raw uncalibrated sigmoids; validation-fitted calibrated probabilities are reported separately when present.",
+            },
             "device": str(self.device),
         }

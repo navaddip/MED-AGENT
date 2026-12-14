@@ -83,9 +83,9 @@ export default function PredictionsPanel({
           <div>
             <h2 id="predictions-heading">15-Class Classifier Scores ({predictionData.image_filename})</h2>
             <p className="muted-text">
-              Raw sigmoid outputs from DenseNet121 are <strong>uncalibrated probabilities</strong>. Locked thresholds
-              reflect validation F1 cutoffs (<code>optimal_thresholds.json</code>) and do not constitute clinical
-              confirmation.
+              Primary DenseNet121 sigmoid scores are <strong>raw uncalibrated probabilities</strong> compared against
+              validation F1 cutoffs (<code>optimal_thresholds.json</code>). When validation-fitted Platt calibration
+              is loaded, calibrated scores and separate calibrated thresholds are shown alongside in a distinct column.
             </p>
           </div>
           <div className="sort-toggle" role="group" aria-label="Sort disease predictions">
@@ -204,8 +204,11 @@ export default function PredictionsPanel({
               <tr>
                 <th scope="col">Label</th>
                 <th scope="col">Raw Score (Uncalibrated)</th>
+                {predictionData.predictions.some((r) => typeof r.calibrated_probability === "number") && (
+                  <th scope="col">Calibrated (Val Platt)</th>
+                )}
                 <th scope="col">Score Bar vs Threshold</th>
-                <th scope="col">Val Threshold</th>
+                <th scope="col">Val Threshold (Raw)</th>
                 <th scope="col">Threshold Status</th>
                 <th scope="col">Actions</th>
               </tr>
@@ -215,6 +218,8 @@ export default function PredictionsPanel({
                 const pct = Math.max(0, Math.min(100, row.probability * 100));
                 const thrPct = Math.max(0, Math.min(100, row.threshold * 100));
                 const simPct = Math.max(0, Math.min(100, customCutoff * 100));
+                const showCal = predictionData.predictions.some((r) => typeof r.calibrated_probability === "number");
+                const hasCalRow = typeof row.calibrated_probability === "number";
                 const isSelected = selectedRow === row.disease;
                 return (
                   <tr
@@ -228,6 +233,23 @@ export default function PredictionsPanel({
                     <td className="mono">
                       {row.probability.toFixed(4)} ({pct.toFixed(1)}%)
                     </td>
+                    {showCal && (
+                      <td className="mono">
+                        {hasCalRow ? (
+                          <span>
+                            {(row.calibrated_probability * 100).toFixed(1)}%{" "}
+                            <span
+                              className={`status-badge ${row.calibrated_positive ? "badge-info-pill" : "badge-neutral"}`}
+                              title={`Val-fitted Platt threshold: ${row.calibrated_threshold != null ? row.calibrated_threshold.toFixed(2) : "n/a"}`}
+                            >
+                              {row.calibrated_positive ? "Cal+" : "Cal-"}
+                            </span>
+                          </span>
+                        ) : (
+                          <span className="muted-text">n/a</span>
+                        )}
+                      </td>
+                    )}
                     <td>
                       <div
                         className="bar-track"

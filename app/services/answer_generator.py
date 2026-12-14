@@ -146,8 +146,8 @@ def apply_rag_guardrails(
             triggers.append(f"oos_confabulation_blocked:missing={','.join(missing_terms)}")
             answer = (
                 f"The available retrieved evidence is insufficient to answer this question directly "
-                f"(the requested topic elements {missing_terms} are not covered by the two starter MedlinePlus "
-                f"documents on Atelectasis and Pleural Effusion). MedAgent cannot answer outside the supplied passages. "
+                f"(requested topic terms {missing_terms} are not covered by the retrieved NLM "
+                f"MedlinePlus and educational passages). MedAgent cannot answer outside the supplied passages. "
                 + SAFE_CLINICAL_FOOTER
             )
 

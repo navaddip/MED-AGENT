@@ -140,8 +140,9 @@ def create_app(
         version="0.1.0",
         description=(
             "Educational medical imaging & evidence-grounded RAG API combining 15-class "
-            "DenseNet121 inference, Grad-CAM attribution, FastEmbed retrieval over 2 starter "
-            "MedlinePlus documents, and local Ollama synthesis. NOT FOR CLINICAL DIAGNOSIS."
+            "DenseNet121 inference, Grad-CAM attribution, FastEmbed retrieval over NLM "
+            "MedlinePlus Health Topics & educational notes, and local Ollama synthesis. "
+            "NOT FOR CLINICAL DIAGNOSIS."
         ),
         lifespan=lifespan,
     )
