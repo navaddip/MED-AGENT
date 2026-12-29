@@ -69,10 +69,10 @@ function setupDefaultHealthMocks(extraHandler = null) {
           normalization: { mean: [0.5], std: [0.5] },
         },
         knowledge_base: {
-          number_of_chunks: 11,
-          documents: ["atelectasis_medlineplus.txt", "pleural_effusion_medlineplus.txt"],
+          number_of_chunks: 216,
+          documents: ["collapsed_lung_nlm_topic.txt", "pleural_disorders_nlm_topic.txt"],
         },
-        limitations: ["NOT a clinical diagnosis", "2 MedlinePlus docs only"],
+        limitations: ["NOT a clinical diagnosis", "Educational research prototype only"],
       });
     }
     if (extraHandler) {
@@ -165,8 +165,8 @@ describe("MedAgent ChatGPT-Style Interface", () => {
       if (url.endsWith("/model-info")) {
         return jsonResponse({
           model: { num_classes: 15, disease_classes: CLASSES_15, checkpoint: "best_model.pth", checkpoint_epoch: 1 },
-          knowledge_base: { number_of_chunks: 11, documents: ["atelectasis_medlineplus.txt"] },
-          limitations: ["NOT a clinical diagnosis", "2 MedlinePlus docs only"],
+          knowledge_base: { number_of_chunks: 216, documents: ["collapsed_lung_nlm_topic.txt"] },
+          limitations: ["NOT a clinical diagnosis", "Educational research prototype only"],
         });
       }
       if (url.endsWith("/analyze")) {
@@ -202,10 +202,10 @@ describe("MedAgent ChatGPT-Style Interface", () => {
             model: "llama3.2:3b",
           },
           warnings: ["Ollama offline fallback activated."],
-          limitations: ["NOT a clinical diagnosis", "2 MedlinePlus docs only"],
+          limitations: ["NOT a clinical diagnosis", "Educational research prototype only"],
           metadata: {
             model: { checkpoint: "best_model.pth", checkpoint_epoch: 1 },
-            knowledge_base: { number_of_chunks: 11, documents: ["atelectasis_medlineplus.txt"] },
+            knowledge_base: { number_of_chunks: 216, documents: ["collapsed_lung_nlm_topic.txt"] },
           },
         });
       }
@@ -268,7 +268,7 @@ describe("MedAgent ChatGPT-Style Interface", () => {
           guardrails_triggered: ["oos_confabulation_blocked"],
           model: "llama3.2:3b",
           warnings: [],
-          limitations: ["2 MedlinePlus docs only"],
+          limitations: ["Educational research prototype only"],
         });
       }
       return jsonResponse({}, 404);
@@ -353,8 +353,8 @@ describe("MedAgent ChatGPT-Style Interface", () => {
               rank: 1,
               similarity: 0.85,
               chunk_id: "c1",
-              source_name: "pleural_effusion_medlineplus.txt",
-              source_url: "https://medlineplus.gov/ency/article/000086.htm",
+              source_name: "pleural_disorders_nlm_topic.txt",
+              source_url: "https://medlineplus.gov/pleuraldisorders.html",
               chunk_index: 0,
               text: "Pleural effusion is fluid buildup around the lungs.",
             },
@@ -367,10 +367,10 @@ describe("MedAgent ChatGPT-Style Interface", () => {
             model: "llama3.2:3b",
           },
           warnings: [],
-          limitations: ["NOT a clinical diagnosis", "2 MedlinePlus docs only"],
+          limitations: ["NOT a clinical diagnosis", "Educational research prototype only"],
           metadata: {
             model: { checkpoint: "best_model.pth", checkpoint_epoch: 1 },
-            knowledge_base: { number_of_chunks: 11, documents: ["atelectasis_medlineplus.txt", "pleural_effusion_medlineplus.txt"] },
+            knowledge_base: { number_of_chunks: 216, documents: ["collapsed_lung_nlm_topic.txt", "pleural_disorders_nlm_topic.txt"] },
           },
         });
       }

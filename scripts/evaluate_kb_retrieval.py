@@ -25,11 +25,11 @@ from app.config import get_settings
 
 REGRESSION_QUERIES: list[dict[str, Any]] = [
     # Direct disease-specific queries (all 15 NIH ChestX-ray14 classes)
-    {"id": "KB-Q01", "category": "disease_specific", "target_class": "Atelectasis", "query": "What causes atelectasis and how does lung collapse occur?", "expected_files": ["collapsed_lung_nlm_topic.txt", "atelectasis_medlineplus.txt"]},
+    {"id": "KB-Q01", "category": "disease_specific", "target_class": "Atelectasis", "query": "What causes atelectasis and how does lung collapse occur?", "expected_files": ["collapsed_lung_nlm_topic.txt"]},
     {"id": "KB-Q02", "category": "disease_specific", "target_class": "Cardiomegaly", "query": "How is cardiomegaly measured on chest X-ray and how do heart failure and cardiomyopathy relate to an enlarged heart?", "expected_files": ["cardiomegaly_ctr_radiography_pmc5579422.txt", "heart_failure_nlm_topic.txt", "cardiomyopathy_nlm_topic.txt", "heart_health_tests_nlm_topic.txt"]},
     {"id": "KB-Q03", "category": "disease_specific", "target_class": "Consolidation", "query": "What causes pulmonary consolidation and air sacs filling with fluid on chest X-ray?", "expected_files": ["consolidation_copd_pmc6024675.txt", "pneumonia_diagnosis_nhlbi_public_domain.txt", "pneumonia_nlm_topic.txt", "ards_nhlbi_public_domain.txt", "lung_diseases_nlm_topic.txt"]},
     {"id": "KB-Q04", "category": "disease_specific", "target_class": "Edema", "query": "What causes pulmonary edema and alveolar fluid buildup on chest imaging?", "expected_files": ["pulmonary_edema_imaging_pmc13051549.txt", "ards_nhlbi_public_domain.txt", "edema_nlm_topic.txt", "heart_failure_nlm_topic.txt", "respiratory_failure_nlm_topic.txt"]},
-    {"id": "KB-Q05", "category": "disease_specific", "target_class": "Effusion", "query": "What causes pleural effusion around the lungs?", "expected_files": ["pleural_disorders_nlm_topic.txt", "pleural_effusion_medlineplus.txt"]},
+    {"id": "KB-Q05", "category": "disease_specific", "target_class": "Effusion", "query": "What causes pleural effusion around the lungs?", "expected_files": ["pleural_disorders_nlm_topic.txt"]},
     {"id": "KB-Q06", "category": "disease_specific", "target_class": "Emphysema", "query": "How does emphysema damage the alveoli and affect breathing?", "expected_files": ["emphysema_nlm_topic.txt", "copd_nlm_topic.txt"]},
     {"id": "KB-Q07", "category": "disease_specific", "target_class": "Fibrosis", "query": "What is pulmonary fibrosis and interstitial lung scarring?", "expected_files": ["pulmonary_fibrosis_nlm_topic.txt", "interstitial_lung_diseases_nlm_topic.txt"]},
     {"id": "KB-Q08", "category": "disease_specific", "target_class": "Hernia", "query": "What is a hiatal hernia and how is it evaluated with imaging?", "expected_files": ["hiatal_hernia_nlm_topic.txt"]},
@@ -327,7 +327,9 @@ def main() -> int:
     args = parser.parse_args()
 
     embedder = TextEmbedding(model_name="BAAI/bge-small-en-v1.5")
-    base_summary, _ = run_index_benchmark(args.baseline_index_dir, embedder)
+    base_summary = None
+    if args.baseline_index_dir.is_dir() and (args.baseline_index_dir / "medical_embeddings.npy").is_file():
+        base_summary, _ = run_index_benchmark(args.baseline_index_dir, embedder)
     v2_summary = None
     if args.v2_index_dir.is_dir() and (args.v2_index_dir / "medical_embeddings.npy").is_file():
         v2_summary, _ = run_index_benchmark(args.v2_index_dir, embedder)

@@ -53,23 +53,6 @@
     "sha256": "96ab9b1ec69ea6400448f09d79355624f5db14461883828687c9bc1732d84e62"
   },
   {
-    "document_id": "628e919b9fbd9fc2",
-    "source_name": "atelectasis_medlineplus.txt",
-    "source_path": "knowledge_base\\raw_docs\\atelectasis_medlineplus.txt",
-    "file_type": "txt",
-    "source_title": "Atelectasis: MedlinePlus Medical Encyclopedia",
-    "source_url": "https://medlineplus.gov/ency/article/000065.htm",
-    "disease_tags": [
-      "Atelectasis"
-    ],
-    "permission_status": "restricted_third_party_adam_do_not_redistribute",
-    "character_count": 5056,
-    "word_count": 810,
-    "page_count": 1,
-    "extracted_at": "2026-10-19T09:41:31.333166+00:00",
-    "sha256": "68e532ec0bb791fa137bd1af001a5850f50f00ad1e03b6c8020e6b3bbf8d2191"
-  },
-  {
     "document_id": "69349a00716a3316",
     "source_name": "cardiomegaly_ctr_radiography_pmc5579422.txt",
     "source_path": "knowledge_base\\raw_docs\\cardiomegaly_ctr_radiography_pmc5579422.txt",
@@ -388,23 +371,6 @@
     "page_count": 1,
     "extracted_at": "2026-12-14T17:55:37.667078+00:00",
     "sha256": "6f622987442c6aeed60f9f40e07cb00cc0b0057e7d103c53d26b63161e49e8e0"
-  },
-  {
-    "document_id": "c63d62198c9f6121",
-    "source_name": "pleural_effusion_medlineplus.txt",
-    "source_path": "knowledge_base\\raw_docs\\pleural_effusion_medlineplus.txt",
-    "file_type": "txt",
-    "source_title": "Pleural effusion: MedlinePlus Medical Encyclopedia",
-    "source_url": "https://medlineplus.gov/ency/article/000086.htm",
-    "disease_tags": [
-      "Effusion"
-    ],
-    "permission_status": "restricted_third_party_adam_do_not_redistribute",
-    "character_count": 5289,
-    "word_count": 851,
-    "page_count": 1,
-    "extracted_at": "2026-10-19T09:41:32.333728+00:00",
-    "sha256": "0182c25a038c48ff26283b6ff7adafc4b004ba7d231d9e705137b5fcc34e8090"
   },
   {
     "document_id": "c2d54313f872ca4a",

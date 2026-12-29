@@ -24,28 +24,29 @@ SOFTWARE.
 SCOPE & THIRD-PARTY ASSETS EXCLUSION NOTICE
 ================================================================================
 This MIT License applies strictly to the original MedAgent source code,
-scripts, tests, and original authored documentation in this repository. It does
-NOT grant ownership, clinical clearance, or third-party redistribution rights
-over:
+scripts, training utilities, tests, and original authored documentation. It
+does NOT grant ownership, clinical clearance, or third-party license waivers
+for external dependencies or assets:
   1. NIH ChestX-ray14 dataset images or labels (governed by NIH Clinical Center
-     research/educational terms and citation requirements).
-  2. Trained DenseNet121 model checkpoints (.pth) excluded from Git.
+     research/educational terms and citation requirements; excluded from Git).
+  2. Trained DenseNet121 model checkpoints (.pth) (excluded from Git; see
+     docs/MODEL_WEIGHTS_DISTRIBUTION.md).
   3. Meta Llama 3.2 weights (Meta Llama 3.2 Community License Agreement).
   4. BAAI/bge-small-en-v1.5 weights (MIT License, BAAI).
-  5. Pre-existing MedlinePlus Medical Encyclopedia excerpts
-     (`knowledge_base/raw_docs/atelectasis_medlineplus.txt`,
-     `pleural_effusion_medlineplus.txt`, and derived text inside
-     `vector_index_baseline/` / unexcluded caches) copyrighted by A.D.A.M., Inc.
-     / Ebix, which must NOT be redistributed without written permission.
-  6. U.S. National Institutes of Health (NLM MedlinePlus Health Topics, NHLBI,
-     and NCI PDQ) texts (U.S. Federal Government Public Domain, 17 U.S.C. 105;
-     attribution required; no implied government endorsement).
-  7. Peer-reviewed PubMed Central Open Access article excerpts (`PMC-CCBY-01`
+  5. U.S. National Institutes of Health (NLM MedlinePlus Health Topics XML,
+     NHLBI Health Topics, and NCI PDQ) texts (U.S. Federal Government Public
+     Domain, 17 U.S.C. § 105 / NCI text reuse policy; credit required; no
+     implied government endorsement).
+  6. Peer-reviewed PubMed Central Open Access article excerpts (`PMC-CCBY-01`
      through `PMC-CCBY-07`, Creative Commons Attribution 2.0 / 4.0 International;
-     attribution and adaptation notices required per THIRD_PARTY_NOTICES.md).
+     author attribution and adaptation notices required per THIRD_PARTY_NOTICES.md).
+  7. Legacy copyrighted A.D.A.M., Inc. / Ebix MedlinePlus Encyclopedia (`/ency/`)
+     files were removed from the current working tree and active KB index
+     (Phase 6 governance remediation); see docs/CONTENT_GOVERNANCE_AUDIT.md for
+     historical Git commit status.
 
-See THIRD_PARTY_NOTICES.md, docs/DATA_GOVERNANCE.md, and
-docs/MODEL_AND_CONTENT_LICENSES.md for complete notices and compliance steps.
+See THIRD_PARTY_NOTICES.md, docs/DATA_GOVERNANCE.md,
+docs/CONTENT_GOVERNANCE_AUDIT.md, and docs/MODEL_AND_CONTENT_LICENSES.md.
 
 MEDICAL RESEARCH DISCLAIMER:
 MedAgent is an educational and research software prototype ONLY. It is NOT a

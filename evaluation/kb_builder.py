@@ -19,7 +19,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_RAW_DOCS_DIR = PROJECT_ROOT / "knowledge_base" / "raw_docs"
 DEFAULT_PROCESSED_DIR = PROJECT_ROOT / "knowledge_base" / "processed"
 DEFAULT_INDEX_DIR = PROJECT_ROOT / "knowledge_base" / "vector_index"
-DEFAULT_BACKUP_DIR = PROJECT_ROOT / "knowledge_base" / "backups" / "vector_index_baseline"
+DEFAULT_BACKUP_DIR = PROJECT_ROOT / "knowledge_base" / "backups" / "vector_index_previous"
 DEFAULT_REGISTRY_CSV = PROJECT_ROOT / "knowledge_base" / "source_registry.csv"
 
 DEFAULT_EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"

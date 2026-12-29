@@ -159,39 +159,9 @@ TOPIC_SPECS: list[dict[str, Any]] = [
     },
 ]
 
-LEGACY_SPECS: list[dict[str, str]] = [
-    {
-        "source_id": "LEGACY-ENCY-01",
-        "disease_class": "Atelectasis",
-        "local_filename": "atelectasis_medlineplus.txt",
-        "source_title": "Atelectasis: MedlinePlus Medical Encyclopedia",
-        "publisher": "A.D.A.M., Inc. (hosted on MedlinePlus)",
-        "source_url": "https://medlineplus.gov/ency/article/000065.htm",
-        "publication_date": "2024-08-19",
-        "access_date": "2026-10-19",
-        "content_type": "third_party_medical_encyclopedia",
-        "permission_status": "restricted_third_party_adam_do_not_redistribute",
-        "attribution_requirements": "Copyrighted by A.D.A.M., Inc. / Ebix; no redistribution or commercial reuse without written consent.",
-        "verified_by": "automated_license_audit",
-        "verification_notes": "Pre-existing starter file retained locally for reproducibility only; replaced for open redistribution by NLM Health Topics.",
-    },
-    {
-        "source_id": "LEGACY-ENCY-02",
-        "disease_class": "Effusion",
-        "local_filename": "pleural_effusion_medlineplus.txt",
-        "source_title": "Pleural effusion: MedlinePlus Medical Encyclopedia",
-        "publisher": "A.D.A.M., Inc. (hosted on MedlinePlus)",
-        "source_title_alt": "",
-        "source_url": "https://medlineplus.gov/ency/article/000086.htm",
-        "publication_date": "2024-08-19",
-        "access_date": "2026-10-19",
-        "content_type": "third_party_medical_encyclopedia",
-        "permission_status": "restricted_third_party_adam_do_not_redistribute",
-        "attribution_requirements": "Copyrighted by A.D.A.M., Inc. / Ebix; no redistribution or commercial reuse without written consent.",
-        "verified_by": "automated_license_audit",
-        "verification_notes": "Pre-existing starter file retained locally for reproducibility only; replaced for open redistribution by NLM Health Topics.",
-    },
-]
+# Legacy restricted A.D.A.M. /ency/ entries were removed in Phase 6 governance cleanup;
+# registry generation emits only verified public-domain U.S. Gov / open-access entries.
+LEGACY_SPECS: list[dict[str, str]] = []
 
 REGISTRY_COLUMNS = (
     "source_id",
