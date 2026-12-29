@@ -24,6 +24,7 @@ def _dummy_embed_fn(texts: list[str]) -> np.ndarray:
     return (raw / norms).astype(np.float32)
 
 
+@pytest.mark.unit
 def test_rebuild_creates_backup_and_validates_parity(tmp_path: Path) -> None:
     raw_dir = tmp_path / "raw_docs"
     proc_dir = tmp_path / "processed"
@@ -69,6 +70,7 @@ def test_rebuild_creates_backup_and_validates_parity(tmp_path: Path) -> None:
     assert all(m["source_url"] == "https://medlineplus.gov/pneumonia.html" for m in meta)
 
 
+@pytest.mark.unit
 def test_missing_source_url_raises_during_rebuild_and_validation(tmp_path: Path) -> None:
     raw_dir = tmp_path / "raw_docs"
     raw_dir.mkdir()
@@ -97,6 +99,7 @@ def test_missing_source_url_raises_during_rebuild_and_validation(tmp_path: Path)
         validate_index_integrity(emb, bad_meta, cfg)
 
 
+@pytest.mark.unit
 def test_metadata_embedding_parity_and_norm_failures() -> None:
     emb = _dummy_embed_fn(["a", "b", "c"])
     meta = [
@@ -112,6 +115,7 @@ def test_metadata_embedding_parity_and_norm_failures() -> None:
         validate_index_integrity(bad_emb, meta3, {"embedding_dimension": 16})
 
 
+@pytest.mark.unit
 def test_project_source_registry_and_active_index_integrity() -> None:
     if DEFAULT_REGISTRY_CSV.exists():
         reg_rows = load_source_registry(DEFAULT_REGISTRY_CSV)
@@ -138,14 +142,25 @@ def test_project_source_registry_and_active_index_integrity() -> None:
     assert emb.shape[0] >= 200
     assert emb.shape[1] == 384
 
+
+@pytest.mark.integration
+@pytest.mark.artifacts
+def test_local_versioned_kb_backup_snapshots_integrity() -> None:
     backups_root = DEFAULT_INDEX_DIR.parent / "backups"
-    for snap in ("vector_index_baseline", "vector_index_v2_74chunks", "vector_index_v3_expanded"):
+    snaps = ("vector_index_v2_74chunks", "vector_index_v3_expanded")
+    missing = [s for s in snaps if not (backups_root / s / "medical_embeddings.npy").is_file()]
+    if missing:
+        pytest.skip(f"Missing gitignored local KB backup snapshots: {', '.join(missing)}")
+
+    for snap in snaps:
         snap_dir = backups_root / snap
-        assert (snap_dir / "medical_embeddings.npy").is_file()
-        assert (snap_dir / "medical_chunk_metadata.json").is_file()
-        assert (snap_dir / "index_config.json").is_file()
+        emb = np.load(snap_dir / "medical_embeddings.npy")
+        meta = json.loads((snap_dir / "medical_chunk_metadata.json").read_text(encoding="utf-8"))
+        cfg = json.loads((snap_dir / "index_config.json").read_text(encoding="utf-8"))
+        assert validate_index_integrity(emb, meta, cfg)["valid"] is True
 
 
+@pytest.mark.unit
 def test_license_guard_and_coverage_helper_functions(tmp_path: Path) -> None:
     from scripts.fetch_kb_expansion_sources import verify_pure_cc_by
     from scripts.evaluate_kb_retrieval import _is_approved_open_source

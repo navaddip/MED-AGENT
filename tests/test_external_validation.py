@@ -14,6 +14,8 @@ from evaluation.external_validation import (
     validate_external_dataset_readiness,
 )
 
+pytestmark = [pytest.mark.unit]
+
 
 def test_chexpert_label_mapping_handles_exact_unmapped_and_uncertain() -> None:
     row = {

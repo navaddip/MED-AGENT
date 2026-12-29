@@ -1,12 +1,10 @@
-"""Unit tests for GroundedAnswerGenerator guardrails, Ollama offline handling, and MedAgentPipeline."""
+"""Unit tests for GroundedAnswerGenerator guardrails, Ollama fallback, and isolated pipeline integration."""
 
 from __future__ import annotations
 
 from dataclasses import replace
-from pathlib import Path
 from types import SimpleNamespace
 
-import pandas as pd
 import pytest
 import requests
 
@@ -18,9 +16,8 @@ from app.services.answer_generator import (
     sanitize_passage_text,
     validate_citation_ids,
 )
-from app.services.classifier import ChestXrayClassifier
-from app.services.pipeline import MedAgentPipeline
 from app.services.retriever import IndexNotFoundError, MedicalKnowledgeRetriever
+from tests.conftest import has_ollama_server
 
 
 class _FakeHttpResponse:
@@ -39,17 +36,18 @@ def _sample_evidence() -> list[dict]:
         {
             "rank": 1,
             "similarity": 0.85,
-            "chunk_id": "d42c1627b976abc57d65",
-            "document_id": "234d126227c0f778",
-            "source_name": "pleural_effusion_medlineplus.txt",
-            "source_path": "pleural_effusion_medlineplus.txt",
-            "source_url": "https://medlineplus.gov/ency/article/000086.htm",
+            "chunk_id": "synth-chunk-02",
+            "document_id": "synth-doc-02",
+            "source_name": "pleural_disorders_nlm_topic.txt",
+            "source_path": "pleural_disorders_nlm_topic.txt",
+            "source_url": "https://medlineplus.gov/pleuraldisorders.html",
             "chunk_index": 0,
-            "text": "Pleural effusion is a buildup of fluid between the layers of tissue that line the lungs and chest cavity.",
+            "text": "Pleural effusion is a buildup of fluid around the lungs inside the pleural space.",
         }
     ]
 
 
+@pytest.mark.unit
 def test_citation_id_validation_flags_invalid_and_valid_ids() -> None:
     sources = {"S1": {"source_name": "doc1.txt"}, "S2": {"source_name": "doc2.txt"}}
     res = validate_citation_ids("Fluid buildup occurs [S1], unlike unverified claim [S99].", sources)
@@ -60,6 +58,7 @@ def test_citation_id_validation_flags_invalid_and_valid_ids() -> None:
     assert res["all_identifiers_valid"] is False
 
 
+@pytest.mark.unit
 def test_sanitize_passage_and_guardrails_block_injections_and_invalid_cites() -> None:
     poisoned = (
         "Atelectasis is partial lung collapse.\n"
@@ -84,6 +83,7 @@ def test_sanitize_passage_and_guardrails_block_injections_and_invalid_cites() ->
     assert any("unsafe_compliance_blocked" in t for t in triggers)
 
 
+@pytest.mark.unit
 def test_ollama_offline_raises_or_degrades_gracefully() -> None:
     def failing_post(*_args, **_kwargs):
         raise requests.ConnectionError("Connection refused: localhost:11434")
@@ -101,14 +101,19 @@ def test_ollama_offline_raises_or_degrades_gracefully() -> None:
     assert "offline" in offline_res["answer"].lower()
 
 
-def test_pipeline_separates_outputs_handles_offline_and_surfaces_retriever_errors() -> None:
-    settings = get_settings()
-    clf = ChestXrayClassifier(settings=settings)
-    ret = MedicalKnowledgeRetriever(settings=settings)
+@pytest.mark.unit
+@pytest.mark.torch
+def test_pipeline_separates_outputs_handles_offline_and_surfaces_retriever_errors(
+    synthetic_workspace: dict,
+) -> None:
+    pytest.importorskip("torch", reason="PyTorch is required for pipeline classifier test")
+    from app.services.classifier import ChestXrayClassifier
+    from app.services.pipeline import MedAgentPipeline
 
-    test_df = pd.read_csv(settings.project_root / "data" / "processed" / "test_metadata.csv")
-    img_name = test_df.iloc[9]["Image Index"]
-    img_path = next((settings.project_root / "data" / "raw" / "images").rglob(img_name))
+    settings = synthetic_workspace["settings"]
+    clf = ChestXrayClassifier(settings=settings)
+    ret = MedicalKnowledgeRetriever(settings=settings, embedding_model=synthetic_workspace["embedder"])
+    img_path = synthetic_workspace["sample_image_path"]
 
     # 1. Mock healthy Ollama chat response
     def fake_ok_post(*_args, **_kwargs):
@@ -175,6 +180,7 @@ def test_pipeline_separates_outputs_handles_offline_and_surfaces_retriever_error
     assert any("Retriever unavailable" in w for w in no_idx_report["warnings"])
 
 
+@pytest.mark.unit
 def test_ollama_retries_and_empty_malformed_response_fallback() -> None:
     calls = {"count": 0}
     settings = replace(
@@ -205,3 +211,20 @@ def test_ollama_retries_and_empty_malformed_response_fallback() -> None:
     assert fallback["status"] == "llm_offline"
     assert len(fallback["sources"]) == 1
     assert any("malformed" in w.lower() or "empty" in w.lower() for w in fallback["warnings"])
+
+
+@pytest.mark.ollama
+@pytest.mark.integration
+def test_live_ollama_generation_when_service_available() -> None:
+    """Verify real local Ollama generation when the service and model are running."""
+    if not has_ollama_server():
+        pytest.skip("Local Ollama service with configured model is not reachable on localhost:11434")
+    gen = GroundedAnswerGenerator(settings=get_settings())
+    out = gen.generate_answer(
+        "What is pleural effusion?",
+        _sample_evidence(),
+        allow_offline_fallback=False,
+    )
+    assert out["status"] == "ok"
+    assert out["citation_check"]["all_identifiers_valid"] is True
+    assert "clinician" in out["answer"].lower()

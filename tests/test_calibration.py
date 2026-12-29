@@ -20,6 +20,7 @@ from app.services.calibration import (
 )
 
 
+@pytest.mark.unit
 def test_calibration_rejects_validation_test_patient_overlap() -> None:
     logits = np.zeros((10, 2), dtype=np.float32)
     targets = np.zeros((10, 2), dtype=np.float32)
@@ -38,6 +39,7 @@ def test_calibration_rejects_validation_test_patient_overlap() -> None:
         optimize_validation_thresholds(logits, targets, ["A", "B"], val_patient_ids=shared, test_patient_ids=other)
 
 
+@pytest.mark.unit
 def test_calibration_improves_overconfident_synthetic_logits_without_touching_test() -> None:
     rng = np.random.default_rng(7)
     n_val, n_test = 400, 300
@@ -82,6 +84,7 @@ def test_calibration_improves_overconfident_synthetic_logits_without_touching_te
     assert pc_metrics["aggregate"]["mean_ece_10bins"] >= 0.0
 
 
+@pytest.mark.unit
 def test_sparse_class_falls_back_to_safe_prior() -> None:
     logits = np.zeros((30, 2), dtype=np.float32)
     targets = np.zeros((30, 2), dtype=np.float32)
@@ -95,6 +98,7 @@ def test_sparse_class_falls_back_to_safe_prior() -> None:
     assert spec["details"]["Rare"]["status"] == "fallback_to_global_insufficient_support"
 
 
+@pytest.mark.unit
 def test_load_calibration_parameters_roundtrip(tmp_path: Path) -> None:
     p = tmp_path / "cal.json"
     p.write_text(json.dumps({"selected_method": "global_temperature_scaling", "methods": {}}), encoding="utf-8")
@@ -107,23 +111,17 @@ def test_load_calibration_parameters_roundtrip(tmp_path: Path) -> None:
         load_calibration_parameters(bad)
 
 
-def test_frozen_project_calibration_artifacts_and_schema_separation() -> None:
-    root = Path(__file__).resolve().parents[1]
-    classes = json.loads((root / "data" / "processed" / "disease_classes.json").read_text(encoding="utf-8"))
-    raw_thresholds = json.loads((root / "outputs" / "evaluation" / "optimal_thresholds.json").read_text(encoding="utf-8"))
-    cal_thresholds = json.loads((root / "outputs" / "calibration" / "calibrated_thresholds.json").read_text(encoding="utf-8"))
-    cal_params = load_calibration_parameters(root / "outputs" / "calibration" / "calibration_parameters.json")
+@pytest.mark.unit
+def test_calibration_schema_and_synthetic_parameter_separation(synthetic_workspace: dict) -> None:
+    classes = json.loads(synthetic_workspace["classes_path"].read_text(encoding="utf-8"))
+    raw_thresholds = json.loads(synthetic_workspace["thresholds_path"].read_text(encoding="utf-8"))
+    cal_params = load_calibration_parameters(synthetic_workspace["cal_path"])
 
     assert cal_params["selected_method"] == "per_class_platt_scaling"
+    cal_thresholds = cal_params["thresholds_by_method"]["per_class_platt_scaling"]
     assert list(cal_thresholds.keys()) == classes
     assert list(raw_thresholds.keys()) == classes
-    # Calibrated thresholds remain stored independently and differ from raw pos_weight-shifted thresholds
     assert any(abs(raw_thresholds[c] - cal_thresholds[c]) > 0.1 for c in classes)
-
-    platt_map = cal_params["methods"]["per_class_platt_scaling"]["parameters"]
-    for cls in classes:
-        assert float(platt_map[cls]["scale"]) > 0.0
-        assert int(platt_map[cls]["support_positive"]) >= 25
 
     from app.schemas import DiseasePrediction, ExplainResponse
 
@@ -146,3 +144,33 @@ def test_frozen_project_calibration_artifacts_and_schema_separation() -> None:
         attribution_note="coarse",
     )
     assert er.score_type == "raw_uncalibrated_sigmoid"
+
+
+@pytest.mark.integration
+@pytest.mark.artifacts
+def test_frozen_project_calibration_artifacts_and_schema_separation() -> None:
+    root = Path(__file__).resolve().parents[1]
+    required = [
+        root / "data" / "processed" / "disease_classes.json",
+        root / "outputs" / "evaluation" / "optimal_thresholds.json",
+        root / "outputs" / "calibration" / "calibrated_thresholds.json",
+        root / "outputs" / "calibration" / "calibration_parameters.json",
+    ]
+    missing = [str(p.relative_to(root)) for p in required if not p.is_file()]
+    if missing:
+        pytest.skip(f"Missing gitignored calibration artifacts: {', '.join(missing)}")
+
+    classes = json.loads((root / "data" / "processed" / "disease_classes.json").read_text(encoding="utf-8"))
+    raw_thresholds = json.loads((root / "outputs" / "evaluation" / "optimal_thresholds.json").read_text(encoding="utf-8"))
+    cal_thresholds = json.loads((root / "outputs" / "calibration" / "calibrated_thresholds.json").read_text(encoding="utf-8"))
+    cal_params = load_calibration_parameters(root / "outputs" / "calibration" / "calibration_parameters.json")
+
+    assert cal_params["selected_method"] == "per_class_platt_scaling"
+    assert list(cal_thresholds.keys()) == classes
+    assert list(raw_thresholds.keys()) == classes
+    assert any(abs(raw_thresholds[c] - cal_thresholds[c]) > 0.1 for c in classes)
+
+    platt_map = cal_params["methods"]["per_class_platt_scaling"]["parameters"]
+    for cls in classes:
+        assert float(platt_map[cls]["scale"]) > 0.0
+        assert int(platt_map[cls]["support_positive"]) >= 25

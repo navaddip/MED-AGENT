@@ -17,7 +17,7 @@ GRADCAM_DISCLAIMER = (
 )
 
 KB_LIMITATION_TEXT = (
-    "The expanded knowledge base (33 sources, 227 chunks) uses curated public-domain "
+    "The expanded open-licensed knowledge base (31 sources, 216 chunks) uses curated public-domain "
     "NLM/NHLBI/NCI resources, pure CC BY open-access medical excerpts, and educational "
     "notes; coverage remains partial or indirect for non-standalone radiographic patterns "
     "(such as Infiltration and non-COPD Consolidation), relies on zero human-confirmed RAG "

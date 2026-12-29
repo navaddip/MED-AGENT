@@ -1,4 +1,4 @@
-"""API integration tests for FastAPI endpoints in app.main."""
+"""API unit and integration tests for FastAPI endpoints in app.main (fresh-clone runnable)."""
 
 from __future__ import annotations
 
@@ -6,9 +6,10 @@ import base64
 from dataclasses import replace
 from pathlib import Path
 
-import pandas as pd
 import pytest
 import requests
+
+pytest.importorskip("torch", reason="PyTorch is required for FastAPI classifier and Grad-CAM tests")
 from fastapi.testclient import TestClient
 
 from app.config import get_settings
@@ -18,6 +19,8 @@ from app.services.classifier import ChestXrayClassifier
 from app.services.explainability import GradCAMExplainer
 from app.services.pipeline import MedAgentPipeline
 from app.services.retriever import MedicalKnowledgeRetriever
+
+pytestmark = [pytest.mark.unit, pytest.mark.integration, pytest.mark.torch]
 
 
 class _FakeHttpResponse:
@@ -73,17 +76,13 @@ class _StubOllamaTransport:
 
 
 @pytest.fixture(scope="module")
-def sample_xray_bytes() -> tuple[str, bytes]:
-    settings = get_settings()
-    test_df = pd.read_csv(settings.project_root / "data" / "processed" / "test_metadata.csv")
-    img_name = str(test_df.iloc[9]["Image Index"])
-    img_path = next((settings.project_root / "data" / "raw" / "images").rglob(img_name))
-    return img_name, img_path.read_bytes()
+def sample_xray_bytes(synthetic_workspace: dict) -> tuple[str, bytes]:
+    return synthetic_workspace["sample_image_name"], synthetic_workspace["sample_image_bytes"]
 
 
 @pytest.fixture(scope="module")
-def api_context(tmp_path_factory: pytest.TempPathFactory):
-    base_settings = get_settings()
+def api_context(synthetic_workspace: dict, tmp_path_factory: pytest.TempPathFactory):
+    base_settings = synthetic_workspace["settings"]
     temp_upload_dir = tmp_path_factory.mktemp("api_uploads")
     settings = replace(
         base_settings,
@@ -95,7 +94,7 @@ def api_context(tmp_path_factory: pytest.TempPathFactory):
     stub = _StubOllamaTransport()
     clf = ChestXrayClassifier(settings=settings)
     exp = GradCAMExplainer(clf)
-    ret = MedicalKnowledgeRetriever(settings=settings)
+    ret = MedicalKnowledgeRetriever(settings=settings, embedding_model=synthetic_workspace["embedder"])
     gen = GroundedAnswerGenerator(settings=settings, http_post=stub.post, http_get=stub.get)
     pipeline = MedAgentPipeline(
         settings=settings,
@@ -396,6 +395,7 @@ def test_8_chat_route_and_gradcam_plusplus(api_context, sample_xray_bytes) -> No
 def test_9_missing_index_mode_and_calibration_separation(
     api_context,
     sample_xray_bytes,
+    synthetic_workspace: dict,
     tmp_path: Path,
     monkeypatch,
 ) -> None:
@@ -418,6 +418,8 @@ def test_9_missing_index_mode_and_calibration_separation(
 
     # 2. Missing vector index mode: FastAPI still starts, /health reports degraded, /predict works, /analyze degrades cleanly
     missing_emb = tmp_path / "missing_index" / "medical_embeddings.npy"
+    monkeypatch.setenv("MEDAGENT_PROJECT_ROOT", str(synthetic_workspace["root"]))
+    monkeypatch.setenv("MEDAGENT_DEVICE", "cpu")
     monkeypatch.setenv("MEDAGENT_EMBEDDINGS_PATH", str(missing_emb))
     monkeypatch.setenv("MEDAGENT_TEMP_DIR", str(tmp_path / "degraded_uploads"))
     degraded_settings = get_settings()

@@ -1,0 +1,17 @@
+# MedAgent development, testing, and notebook dependencies
+# Install alongside core packages:
+#   pip install -r requirements.txt -r requirements-dev.txt
+
+-r requirements.txt
+
+pytest>=8.3.0,<10.0.0   # tested: 9.2.0
+httpx>=0.27.2           # tested: 0.28.1
+anyio>=4.0.0            # tested: 4.14.2
+jupyter>=1.1.0          # tested: 1.1.1
+nbconvert>=7.16.0       # tested: 7.17.1
+nbformat>=5.10.0        # tested: 5.10.4
+ipykernel>=6.29.0       # tested: 7.3.0
+opencv-python>=4.10.0   # tested: 5.0.0.93
+seaborn>=0.13.2         # tested: 0.13.2
+tqdm>=4.66.0            # tested: 4.69.0
+torchinfo>=1.8.0        # tested: 1.8.0
