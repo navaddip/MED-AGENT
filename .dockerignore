@@ -1,0 +1,51 @@
+# Version control & local environments
+.git/
+.github/
+.venv/
+.venv-1/
+.venv*/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.ipynb_checkpoints/
+.vscode/
+
+# Secrets & local runtime scratch
+.env
+.env.local
+.env.*.local
+tmp/
+temp/
+logs/
+uploads/
+app/uploads/
+
+# Large datasets, private/derived local weights, outputs & notebooks (mount at runtime via -v)
+data/raw/
+data/processed/
+data/chroma_db/
+models/
+outputs/
+*.pth
+*.pt
+*.ckpt
+*.h5
+*.onnx
+notebooks/
+knowledge_base/backups/
+
+# Frontend workspace assets (build/serve separately)
+frontend/
+
+# Documentation & historical archives unnecessary inside backend container
+docs/
+tests/
+evaluation/human_review/
+LICENSE
+THIRD_PARTY_NOTICES.md
+README.md
+requirements-dev.txt

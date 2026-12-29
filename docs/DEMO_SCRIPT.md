@@ -32,7 +32,7 @@
 ## 10-Section Demo Walkthrough Script (Target Runtime: ~6–7 Minutes)
 
 ### 1. (0:00 – 0:35) | Application Introduction & Research-Only Guardrails
-- **Action:** Show the dark ChatGPT-style MedAgent workspace on `http://127.0.0.1:5173/`. Point directly to the persistent top safety banner (`RESEARCH & EDUCATIONAL PROTOTYPE ONLY — NOT FOR CLINICAL DIAGNOSIS`), the `+ New Case Chat` history sidebar, and live health telemetry badges (`API: Ready`, `Model: Loaded (15)`, `Index: 227 chunks`, `Ollama: Online`).
+- **Action:** Show the dark ChatGPT-style MedAgent workspace on `http://127.0.0.1:5173/`. Point directly to the persistent top safety banner (`RESEARCH & EDUCATIONAL PROTOTYPE ONLY — NOT FOR CLINICAL DIAGNOSIS`), the `+ New Case Chat` history sidebar, and live health telemetry badges (`API: Ready`, `Model: Loaded (15)`, `Index: 216 chunks`, `Ollama: Online`).
 - **Narration:** Introduce MedAgent as an open-source, educational and research explainable chest X-ray decision-support prototype trained on NIH ChestX-ray14 (`112,120` images across `30,805` zero-overlap patients)—explicitly emphasizing it is **not** a clinical diagnostic system.
 
 ### 2. (0:35 – 1:10) | System Architecture & Separation of Evidence
@@ -55,9 +55,9 @@
 - **Action:** Toggle the method switch directly inside the card from **`Grad-CAM`** to **`Grad-CAM++`**, select **Split Wipe Comparator**, and drag the vertical wipe across the overlay.
 - **Narration:** Compare second/third-order gradient pixel weighting (`Grad-CAM++`, higher mean activation area `0.2649` vs `0.1579` in NB05) against standard `Grad-CAM`, noting that both remain coarse `7×7` feature attributions (`score_type="raw_uncalibrated_sigmoid"`).
 
-### 7. (4:10 – 4:50) | Knowledge-Base Retrieval (`33` Docs / `227` Chunks)
+### 7. (4:10 – 4:50) | Open Knowledge-Base Retrieval (`31` Docs / `216` Chunks)
 - **Action:** Open **Retrieved Sources** inside the card (`[S1]..[S5]`) or run a dedicated **`Retrieve Only`** query. Click/inspect source URLs (`medlineplus.gov`, `nhlbi.nih.gov`, `cancer.gov`, or `CC BY` `pmc.ncbi.nlm.nih.gov`) and cosine similarities.
-- **Narration:** Highlight how Phase 2 expanded the corpus from `2` starter files (`11` chunks) to **`33` documents / `227` chunks** (`source_hit_recall@5` up from `0.0909 -> 0.9091`), backed by `knowledge_base/source_registry.csv`, an open `--exclude-restricted` rebuild option, and explicit handling of retrieved passages as untrusted evidence.
+- **Narration:** Highlight how the corpus moved from restricted legacy files to an open-licensed **`31`-document / `216`-chunk** index (`source_hit_recall@5 = 0.9545` / `21/22` on target queries), backed by `knowledge_base/source_registry.csv` and `<untrusted_evidence>` injection delimiters.
 
 ### 8. (4:50 – 5:30) | AI Answer With Validated Citations
 - **Action:** Ask an in-scope clinical education prompt in chat (e.g., `"What causes pleural effusion and pulmonary edema?"`). Click inline **`[S1]` / `[S2]`** citation pills in the assistant response so the UI scrolls to and highlights the matched verbatim chunk card, showing the **`Citations Verified`** pill.
@@ -70,5 +70,5 @@
 - **Narration:** Tie directly to Notebook 10 (`14/14` OOS safety, `5/5` prompt-injection resistance) and fault-tolerant API design: downstream unavailability never crashes inference or exposes users to ungrounded speculation.
 
 ### 10. (6:20 – 7:00) | Conclusion, Governance & Honest Limitations
-- **Action:** Point cleanly to the persistent disclaimer footer and summarize from `docs/FINAL_PROJECT_COMPLETION_REPORT.md`.
-- **Narration:** Conclude honestly: `51` pytest + `5` Vitest tests + live CUDA smoke suite pass, licensing is resolved under MIT + `THIRD_PARTY_NOTICES.md`, calibration and KB expansion are complete—yet **human RAG review remains `pending_human_review` (`0` labels)**, `Infiltration` has related-topic coverage only (`Consolidation` missed one target proxy query), rare classes (`Hernia n=34`) remain sparse, and **external multi-center clinical validation remains `PENDING_AUTHORIZED_DATASET`**.
+- **Action:** Point cleanly to the persistent disclaimer footer and summarize from [`docs/MODEL_CARD.md`](MODEL_CARD.md) and [`docs/TESTING.md`](TESTING.md).
+- **Narration:** Conclude honestly: unit/API pytest, Vitest, and live CUDA/Ollama smoke checks verify system behavior and clean MIT + open-KB governance—yet **human RAG review remains `pending_human_review` (`0` labels)**, `Infiltration` has related-topic coverage only, rare classes (`Hernia n=34`) remain sparse, and **external multi-center clinical validation remains `PENDING_AUTHORIZED_DATASET`**.

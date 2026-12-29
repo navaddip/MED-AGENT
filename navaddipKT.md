@@ -1,8 +1,8 @@
 # `navaddipKT` — MedAgent Complete End-to-End Knowledge Transfer
 
 > **Repository**: `https://github.com/navaddip/MED-AGENT` (`main` branch)  
-> **Project Role**: Research & educational multimodal chest radiograph decision-support prototype combining **DenseNet121 (NIH ChestX-ray14, 15 classes)**, **Grad-CAM / Grad-CAM++**, **FastEmbed cosine RAG (`BAAI/bge-small-en-v1.5`)**, **local Ollama (`llama3.2:3b`)**, a **FastAPI** backend, and a **ChatGPT-style React + Vite** dark interface.  
-> **Mandatory Scope Warning**: **NOT a medical device, NOT a clinical diagnosis, and NOT a substitute for qualified clinician evaluation.** Primary `probability` scores are raw uncalibrated sigmoids (`Mean ECE = 0.3294`), paired optionally with validation-fitted per-class Platt calibrated probabilities (`Test Mean ECE = 0.0096`, stored separately); Grad-CAM/++ overlays are coarse convolutional attribution maps (not segmentation masks); the expanded KB holds `74` chunks across `19` sources (`16` public-domain NLM MedlinePlus Health Topics + `1` `No Finding` note + `2` legacy restricted files); human RAG confirmation remains **`pending_human_review` (`0` labels)**; and **no external clinical validation** has been performed.
+> **Project Role**: Research & educational chest radiograph decision-support prototype pairing **two independent subsystems**: image-only **DenseNet121 (`best_model.pth`, 15 classes)** + **Grad-CAM / Grad-CAM++** saliency, and text-only **FastEmbed (`BAAI/bge-small-en-v1.5`) + local Ollama (`llama3.2:3b`)** RAG inside a **FastAPI** backend and **React + Vite** dark interface. *(Not a Vision-Language Model [VLM], LangGraph, Gradio, or Docker system; see [`docs/IMPLEMENTATION_AUDIT.md`](docs/IMPLEMENTATION_AUDIT.md).)*  
+> **Mandatory Scope Warning**: **NOT a medical device, NOT a clinical diagnosis, and NOT a substitute for qualified clinician evaluation.** Primary `probability` scores are raw uncalibrated sigmoids (`Mean ECE = 0.3294`), paired optionally with validation-fitted per-class Platt calibrated probabilities (`Test Mean ECE = 0.0096`, stored separately); Grad-CAM/++ overlays are coarse convolutional attribution maps (`score_type="raw_uncalibrated_sigmoid"`, not segmentation masks); the active KB currently holds `227` chunks across `33` sources (`20` public-domain NLM MedlinePlus Health Topics, `2` NHLBI guides, `1` NCI PDQ summary, `7` pure `CC BY` PMC excerpts, `1` MIT `No Finding` note, plus `2` legacy restricted A.D.A.M. `/ency/` files scheduled for Phase 6 removal); human RAG confirmation remains **`pending_human_review` (`0` labels)**; and **no external clinical validation (`PENDING_AUTHORIZED_DATASET`)** has been performed.
 
 ---
 
@@ -29,7 +29,7 @@ Five engineering invariants are enforced across code, schemas, tests, and UI:
 
 1. **Strict Separation of Evidence Channels**: API schemas ([`app/schemas.py`](app/schemas.py)) and UI components ([`ChatMessage.jsx`](frontend/src/components/ChatMessage.jsx)) keep **classifier probabilities**, **Grad-CAM/++ heatmaps**, **retrieved MedlinePlus excerpts**, and **LLM synthesis** isolated in distinct fields and visual cards.
 2. **Single Shared Inference Transform**: Preprocessing is implemented once in [`build_inference_transform`](app/services/classifier.py#L46-L56) (`Grayscale 'L' -> Resize((224, 224)) -> ToTensor() -> Normalize(mean=[0.5], std=[0.5])`) and matched bitwise (`max_prob_array_diff_vs_nb4 = 0.0`) against Notebook 04/09 validation outputs.
-3. **Single Startup Initialization & Zero Notebook Execution**: `MedAgentPipeline` loads DenseNet121 weights, thresholds, FastEmbed encoder, optional `calibration_parameters.json`, and the `(74, 384)` NumPy index **once** inside FastAPI's `lifespan` handler ([`app/main.py`](app/main.py#L130-L137)), while missing-index startup degrades safely (`retriever_loaded=False`, `/health` returns `status="degraded"`). No notebook cells or `nbformat`/`nbclient` modules ever run during API or UI operation.
+3. **Single Startup Initialization & Zero Notebook Execution**: `MedAgentPipeline` loads DenseNet121 weights (`models/checkpoints/best_model.pth`), thresholds, FastEmbed encoder, optional `calibration_parameters.json`, and the `(227, 384)` NumPy index **once** inside FastAPI's `lifespan` handler ([`app/main.py`](app/main.py#L130-L137)), while missing-index startup degrades safely (`retriever_loaded=False`, `/health` returns `status="degraded"`). No notebook cells or `nbformat`/`nbclient` modules ever run during API or UI operation.
 4. **Guaranteed Resource & Hook Cleanup**: Forward and backward PyTorch hooks on `model.features.denseblock4` are removed inside `try ... finally` blocks on both success and failure paths (`hooks_cleaned=True`). Uploaded images use UUID staging paths in `tmp/uploads/` and are unlinked in `finally` blocks as well as startup/shutdown lifespan hooks.
 5. **Explicit Safety & Graceful Degradation**: Ollama downtime/timeouts/malformed JSON degrade cleanly to retrieval-only output (`status="llm_offline"`), empty/out-of-scope evidence returns `insufficient_evidence` or guardrail blocks (`oos_confabulation_blocked`, `unsafe_compliance_blocked`), and corrupted/oversized uploads return structured `4xx` JSON (`ErrorResponse`), never HTTP `500`.
 
@@ -43,7 +43,7 @@ flowchart LR
 
     subgraph Startup["Startup Lifespan (Loaded ONCE)"]
         CLF["ChestXrayClassifier<br/>DenseNet121 + best_model.pth + 15 Val Thresholds"]
-        RET["MedicalKnowledgeRetriever<br/>FastEmbed BAAI/bge-small-en-v1.5 + 11x384 Index"]
+        RET["MedicalKnowledgeRetriever<br/>FastEmbed BAAI/bge-small-en-v1.5 + 227x384 Index"]
     end
 
     API -->|Extension, MIME, Size <= 15 MB| TMP["UUID Staging File (tmp/uploads)<br/>Deleted in finally"]
@@ -67,7 +67,7 @@ flowchart LR
 3. `MedAgentPipeline.analyze` runs step-by-step in threadpool workers:
    - `classifier.predict_with_internals(temp_path)`: re-checks magic bytes, dimensions `[16..10000]` px, PIL `verify()`, `DecompressionBombError`, converts to `"L"`, normalizes `([0.5], [0.5])`, runs `eval()` + `inference_mode()`, applies validation F1 thresholds, sorts descending.
    - `explainer.generate_gradcam_from_inputs(...)` (when `include_gradcam=True`): runs `gradcam` or `gradcam++` on `model.features.denseblock4`, renders jet overlay (`alpha=0.42`) to PNG base64, and removes hooks in `finally`.
-   - `retriever.retrieve(query, top_k)`: embeds trimmed query via `FastEmbed`, normalizes query vector, computes cosine dot product across `(11, 384)` normalized embeddings.
+   - `retriever.retrieve(query, top_k)`: embeds trimmed query via `FastEmbed`, normalizes query vector, computes cosine dot product across `(227, 384)` normalized embeddings.
    - `answer_generator.generate_answer(..., allow_offline_fallback=True)`: strips directive injections, wraps passages in `<untrusted_evidence>`, calls Ollama `/api/chat` with retries + `num_ctx=4096`, validates `[S#]` citations, gates clinical personas & uncovered topics, and falls back to `llm_offline` if Ollama is unreachable.
 4. `finally` deletes `tmp/uploads/<uuid>.<ext>` even if validation or inference raises.
 
@@ -167,7 +167,7 @@ Implemented in React `18.3.1` + Vite `6.4.6` (`VITE_API_BASE_URL` env var defaul
 
 | Path | Git Status | Contents & Notes |
 |---|---|---|
-| `knowledge_base/` | **Tracked** | `source_registry.csv` (`33` entries), `raw_docs/` (`16` NLM Health Topics, `1` MIT `No Finding` note, `2` preserved restricted `/ency/` files), `processed/`, `vector_index/` (`(74, 384)` float32), and `backups/vector_index_baseline/` (`(11, 384)` baseline snapshot) |
+| `knowledge_base/` | **Tracked** | `source_registry.csv` (`62` mappings), `raw_docs/` (`20` NLM Health Topics, `2` NHLBI, `1` NCI PDQ, `7` `CC BY` PMC, `1` MIT `No Finding` note, plus `2` legacy restricted `/ency/` files scheduled for Phase 6 removal), `processed/`, `vector_index/` (`(227, 384)` float32), and `backups/` (`v1`/`v2`/`v3`) |
 | `evaluation/` | **Tracked** | `human_rag_eval.py`, `human_review/` (`relevance_review_v1.csv` 170 rows, `grounding_review_v1.csv` 190 rows, zero pre-filled labels), `kb_builder.py`, and `external_validation.py` |
 | `data/raw/` CSVs & splits | **Tracked** | `Data_Entry_2017.csv`, `BBox_List_2017.csv`, `train_val_list.txt`, `test_list.txt`, `batch_download_zips.py` |
 | `data/raw/images/`, `data/processed/` | **Gitignored** | `112,120` raw NIH PNGs + split CSVs + `disease_classes.json` + `dataset_config.json` (must exist locally to run) |
@@ -228,10 +228,10 @@ All tests and live integration probes ran and passed on the current codebase (de
 | Suite / Check | Scope | Observed Result |
 |---|---|---|
 | [`scripts/check_setup.py`](scripts/check_setup.py) | Artifacts (`84.48 MB` checkpoint, thresholds, index), 8 Python packages, Ollama `llama3.2:3b` | `status: ok` |
-| `python -m pytest -v tests` | Unit & FastAPI `TestClient` suite across 8 test modules (`test_api.py` 9 incl. missing-index/calibration separation, `test_classifier.py` 8, `test_pipeline_and_generation.py` 5, `test_retriever.py` 4, `test_calibration.py` 4, `test_human_rag_evaluation.py` 4, `test_knowledge_rebuild.py` 4, `test_external_validation.py` 3, `test_governance_and_artifacts.py` 3); Ollama retry/offline mocked | **`44 passed, 2 warnings`** (`18.31s`) |
-| `cd frontend; npm test` | ChatGPT UI suite in [`App.test.jsx`](frontend/src/__tests__/App.test.jsx): offline alerts, composer file validation, Ollama offline + zero retrieval, HTTP 400 + `Grad-CAM -> Grad-CAM++`, `/chat` OOS refusal, starter phantom, `[S1]` highlight, raw vs calibrated badges, cutoff simulator, blend/split-wipe, modal explorer, `+ New Case Chat` | **`5 passed (5)`** (`4.76s`) |
-| `cd frontend; npm run build` | Production Rollup/Vite build | `37 modules` transformed in **`853ms`** (`index.html` `0.45 kB`, CSS `27.46 kB`, JS `212.14 kB`) |
-| [`scripts/smoke_test.py`](scripts/smoke_test.py) `--require-ollama` | Live UI (`127.0.0.1:5173`) + CORS + Uvicorn CUDA (`127.0.0.1:8000`) + Ollama `llama3.2:3b` (`0.40.22`) on `00000076_000.png` (`Cardiomegaly 0.9191`, positives `Effusion`/`Atelectasis`/`Fibrosis`), `Grad-CAM` + `Grad-CAM++`, corrupt upload `400`, `74`-chunk `/retrieve`, `/chat`, `/ask` OOS refusal, `/analyze`, `0` temp files left, `0` notebooks executed | **`overall_status: PASS`** (`20.27s`) |
+| `python -m pytest -v tests` | Unit & FastAPI `TestClient` suite across `9` test modules (`test_api.py` `10`, `test_classifier.py` `8`, `test_human_rag_evaluation.py` `6`, `test_calibration.py` `5`, `test_knowledge_rebuild.py` `5`, `test_pipeline_and_generation.py` `5`, `test_external_validation.py` `4`, `test_governance_and_artifacts.py` `4`, `test_retriever.py` `4`); Ollama retry/offline mocked | **`51 passed, 2 warnings`** (`docs/FINAL_TEST_RESULTS.md`) |
+| `cd frontend; npm test` | ChatGPT UI suite in [`App.test.jsx`](frontend/src/__tests__/App.test.jsx): offline alerts, composer file validation, Ollama offline + zero retrieval, HTTP 400 + `Grad-CAM -> Grad-CAM++`, `/chat` OOS refusal, starter phantom, `[S1]` highlight, raw vs calibrated badges, cutoff simulator, blend/split-wipe, modal explorer, `+ New Case Chat` | **`5 passed (5)`** (`vite build`: `37` modules) |
+| `cd frontend; npm run build` | Production Rollup/Vite build | `37 modules` built (`dist/`) |
+| [`scripts/smoke_test.py`](scripts/smoke_test.py) `--require-ollama` | Live UI (`127.0.0.1:5173`) + CORS + Uvicorn CUDA (`127.0.0.1:8000`) + Ollama `llama3.2:3b` on `00000076_000.png` (`Cardiomegaly 0.9191`, positives `Effusion`/`Atelectasis`/`Fibrosis`), `Grad-CAM` + `Grad-CAM++`, corrupt upload `400`, `227`-chunk `/retrieve`, `/chat`, `/ask` OOS refusal, `/analyze`, `0` temp files left, `0` notebooks executed | **`overall_status: PASS`** (`103.27s`) |
 
 ---
 
@@ -251,7 +251,7 @@ All tests and live integration probes ran and passed on the current codebase (de
 ## 10. Known Limitations & Open Human Owner TODOs
 
 ### Technical Limitations
-1. **Partial Knowledge Coverage Beyond Core Conditions**: Expanded corpus (`74` chunks across `19` files) covers direct NLM Health Topics for `Atelectasis`, `Effusion`, `Emphysema`, `Fibrosis`, `Hernia`, `Pneumonia`, `Pneumothorax`, plus `No Finding` educational guidance, while `Cardiomegaly`, `Consolidation` (top-5 proxy miss), `Edema`, `Infiltration`, `Mass`, `Nodule`, and `Pleural_Thickening` rely on partial related topics (`outputs/final_evaluation/knowledge_coverage_report.csv`).
+1. **Knowledge Coverage Gaps Beyond Core Topics**: Active corpus (`227` chunks across `33` files; see [`docs/KNOWLEDGE_BASE_COVERAGE.md`](docs/KNOWLEDGE_BASE_COVERAGE.md)) covers `7` `direct_coverage` classes, `6` `direct_partial_depth` classes (`Consolidation` missed top-5 on `KB-Q03`), `1` `related_coverage_only` (`Infiltration`), and `1` `non_disease_explanation` (`No Finding`), while `Pneumothorax` synonym `KB-Q16` also missed top-5.
 2. **Calibration Scope, Rare Classes & No External Validation**: Validation-only `per_class_platt_scaling` lowered Test Mean ECE `0.3294 -> 0.0096` and Macro Brier `0.2113 -> 0.0524` (`outputs/calibration/`), yet low positive support on `Hernia` (`n=34`) / `Pneumonia` (`n=210`), synthetic `+25%` brightness flip rate `0.0460`, NIH NLP label noise, and lack of external clinical datasets (`docs/EXTERNAL_VALIDATION_LIMITATIONS.md`) remain unmitigated.
 3. **Coarse Visual Attribution**: Grad-CAM / Grad-CAM++ upsample `7×7` feature gradients from `denseblock4` and do not delineate anatomical lesion borders.
 4. **Pending Human Annotations & Legacy Text Notice**: [`LICENSE`](LICENSE) grants MIT rights solely over original software/docs alongside [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md), flagging legacy starter `/ency/` excerpts as `restricted_third_party_adam_do_not_redistribute`. Docker Compose remains omitted without local Docker engine verification.

@@ -31,26 +31,26 @@
 - Hooks registered on `model.features.denseblock4` (`7x7` spatial maps) with deterministic `try/finally` hook removal (`hooks_cleaned=True`).
 - UI provides class switcher, first-order `Grad-CAM` vs. second-order `Grad-CAM++` toggle, opacity slider, and split-wipe comparator while explicitly disclaiming lesion segmentation equivalence.
 
-## Slide 6 — Knowledge-Base Expansion & Source Governance (Phase 2 & 5)
-- Audited third-party A.D.A.M./Ebix copyright restrictions on legacy starter encyclopedia excerpts (`atelectasis_medlineplus.txt`, `pleural_effusion_medlineplus.txt` flagged `restricted_third_party_adam_do_not_redistribute`), and added `--exclude-restricted` open-rebuild support.
-- Expanded corpus across verified public-domain & pure `CC BY` literature: **`20` NLM MedlinePlus Health Topics + `2` NHLBI guides + `1` NCI PDQ summary + `7` pure `CC BY 2.0/4.0` PMC excerpts + `1` MIT `No Finding` note + `2` retained legacy files -> `227` L2-normalized `384`-dim chunks across `33` files** (`62` registry entries in `knowledge_base/source_registry.csv`).
-- Automated source-tag retrieval proxy improved across `v1 -> v2 -> v3`: `source_hit_recall@5`: **`0.0909 -> 0.8636 -> 0.9091`** (`20/22`), `source_MRR@5`: **`0.0909 -> 0.7614 -> 0.8561`**, `in_scope_top1_sim`: `0.7938` vs. `OOS`: `0.6305` (honestly reporting `Consolidation` & `Pneumothorax` synonym misses plus `Infiltration` related-only coverage).
+## Slide 6 — Knowledge-Base Expansion & Open Governance (Phase 2 & 6)
+- Purged restricted A.D.A.M./Ebix `/ency/` files (`atelectasis_medlineplus.txt`, `pleural_effusion_medlineplus.txt`) and restricted snapshots from Git tracking and rebuilt a clean open-licensed index (`0` `/ency/` chunks).
+- Active open corpus spans **`20` NLM MedlinePlus Health Topics + `2` NHLBI guides + `1` NCI PDQ summary + `7` pure `CC BY 2.0/4.0` PMC excerpts + `1` MIT `No Finding` note = `31` sources / `216` normalized `384`-d chunks** (`knowledge_base/source_registry.csv`).
+- Automated source-tag retrieval proxy improved vs. legacy `v1`: `source_hit_recall@5` reached **`0.9545`** (`21/22`), `source_mrr@5` reached **`0.8879`**, `source_precision@5 = 0.6455`, mean latency `114.5 ms` (honestly noting `Infiltration` has related-topic coverage only).
 
 ## Slide 7 — Guardrails, Prompt-Injection Defense & Offline Degradation
 - XML `<untrusted_evidence>` delimiter + directive neutralization (`5/5` prompt-injection resistance rate in NB10) + unrestricted prompt scope (`answer_generator.py`).
 - Out-of-scope queries abstain safely (`14/14` OOS safety pass rate; verified live in smoke test against metformin dosage); basename-only logging preserves upload privacy.
 - Graceful degradation verified for BOTH **Ollama offline** (`status="llm_offline"`, retrieval-only passages) and **missing vector index** (`status="degraded"`, vision + Grad-CAM remain operational).
 
-## Slide 8 — Human Evaluation Protocol & External Validation Status (Phase 1 & 4)
-- **Human RAG Review (`evaluation/human_review/`):** Standardized schemas, `--strict-validation` integrity checks, & scoring CLI built for `170` relevance pairs and `190` extracted claims; zero fake labels inserted — officially reports **`pending_human_review`** (`0` confirmed labels, `total_issues: 0`).
+## Slide 8 — Human Evaluation Protocol & External Validation Status (Phase 1, 3, 4)
+- **Human RAG Review (`evaluation/human_review/`):** Standardized schemas, `--strict-validation` integrity checks, & scoring CLI built for **`185` relevance pairs** (`37` queries × `31` open sources) and **`345` extracted grounding claims** (`v1` 2-doc baseline archived/redacted cleanly); zero fake labels inserted — officially reports **`pending_human_review`** (`0` confirmed labels, `total_issues: 0`).
 - **External Validation (`docs/EXTERNAL_VALIDATION_GUIDE.md`, `docs/EXTERNAL_VALIDATION_LIMITATIONS.md`):** Documented **`PENDING_AUTHORIZED_DATASET`** status (`CheXpert`, `MIMIC-CXR`, `VinDr-CXR`, `PadChest`), DUA gating, 16-bit/view checks, and 1:1 label-mapping helper (`evaluation/external_validation.py`).
 
 ## Slide 9 — Software Verification, Licensing & Live Architecture
-- **Licensing (`LICENSE`, `THIRD_PARTY_NOTICES.md`):** Original code/docs under **MIT License** with explicit third-party exclusions for NIH ChestX-ray14, `.pth` weights, Llama 3.2 Community License, BAAI `bge-small-en-v1.5`, PMC `CC BY` attributions, and legacy A.D.A.M. encyclopedia excerpts.
-- **Verification (`docs/FINAL_TEST_RESULTS.md`):** **`51 passed`** backend `pytest` (`47.83s` across 9 modules), **`5 passed`** frontend `vitest` (`20.93s`) + `37`-module Vite bundle (`1.84s`), `check_setup.py` `ok`, live GPU `smoke_test.py --require-ollama` **`PASS` in `103.27s`** (`227`-chunk index).
+- **Licensing (`LICENSE`, `THIRD_PARTY_NOTICES.md`):** Original code/docs under **MIT License** with explicit third-party exclusions/notices for NIH ChestX-ray14, `.pth` weights, Llama 3.2 Community License, BAAI `bge-small-en-v1.5`, PMC `CC BY` attributions, and removal of restricted `/ency/` content.
+- **Verification ([`docs/TESTING.md`](TESTING.md), [`docs/MODEL_CARD.md`](MODEL_CARD.md)):** Split `unit` vs. artifact-gated `pytest` suites (verified in isolated fresh-clone runs & workstation suites), `Vitest` + Vite production bundle, `check_setup.py`, and live CUDA + Ollama `smoke_test.py --require-ollama`.
 
 ## Slide 10 — Open Limitations & Human Next Steps
 1. Complete human RAG relevance & claim grounding labeling (`evaluation/human_review/` -> `python scripts/evaluate_human_rag.py --strict-validation`).
 2. Capture 5–8 min 10-part walkthrough video following [`docs/DEMO_SCRIPT.md`](DEMO_SCRIPT.md).
 3. Obtain authorized external clinical dataset (e.g., `VinDr-CXR` / `CheXpert`) and evaluate frozen model checkpoints using `evaluation/external_validation.py` without domain retuning.
-4. Full summary recorded in [`docs/FINAL_PROJECT_COMPLETION_REPORT.md`](FINAL_PROJECT_COMPLETION_REPORT.md).
+4. Full metrics, training/calibration details, and limitations consolidated in [`docs/MODEL_CARD.md`](MODEL_CARD.md).

@@ -34,20 +34,21 @@ Verified steps to configure and run MedAgent from a fresh `git clone https://git
    python -m venv .venv-1
    .venv-1\Scripts\python.exe -m pip install -r requirements.txt
    ```
+   *(Add `torch`/`torchvision` matching CPU or CUDA per `README.md`, and `requirements-dev.txt` for tests/notebooks.)*
 2. **Install frontend dependencies:**
    ```powershell
    cd frontend
    npm ci
    cd ..
    ```
-3. **Place/acquire non-Git runtime assets (see [`docs/DATA_GOVERNANCE.md`](file:///c:/Users/HP/MED-AGENT/docs/DATA_GOVERNANCE.md)):**
-   - Trained DenseNet121 checkpoint: `models/checkpoints/best_model.pth`
-   - Processed config/thresholds (already tracked): `data/processed/disease_classes.json`, `outputs/evaluation/optimal_thresholds.json`
-   - Knowledge index (reproducible cleanly without legacy restricted `/ency/` files):
+3. **Place/acquire non-Git runtime assets (see [`docs/DATA_GOVERNANCE.md`](file:///c:/Users/HP/MED-AGENT/docs/DATA_GOVERNANCE.md) & [`docs/MODEL_WEIGHTS_DISTRIBUTION.md`](file:///c:/Users/HP/MED-AGENT/docs/MODEL_WEIGHTS_DISTRIBUTION.md)):**
+   - Trained DenseNet121 checkpoint (gitignored): `models/checkpoints/best_model.pth`
+   - Generated label map & validation thresholds (gitignored; produced via NB02/NB04): `data/processed/disease_classes.json`, `outputs/evaluation/optimal_thresholds.json`
+   - Open knowledge index (`31` open sources, `216` chunks — zero legacy `/ency/` files):
      ```powershell
      python scripts/fetch_nlm_health_topics.py
      python scripts/fetch_kb_expansion_sources.py
-     python scripts/rebuild_knowledge_index.py --exclude-restricted
+     python scripts/rebuild_knowledge_index.py
      ```
    - Optional Ollama LLM for text synthesis: `ollama pull llama3.2:3b` (backend degrades cleanly when offline)
 4. **Validate environment readiness:**
