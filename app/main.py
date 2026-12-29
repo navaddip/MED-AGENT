@@ -140,8 +140,8 @@ def create_app(
         version="0.1.0",
         description=(
             "Educational medical imaging & evidence-grounded RAG API combining 15-class "
-            "DenseNet121 inference, Grad-CAM attribution, FastEmbed retrieval over NLM "
-            "MedlinePlus Health Topics & educational notes, and local Ollama synthesis. "
+            "DenseNet121 inference, Grad-CAM attribution, FastEmbed retrieval over curated "
+            "public-domain NLM/NIH & CC-BY educational passages, and local Ollama synthesis. "
             "NOT FOR CLINICAL DIAGNOSIS."
         ),
         lifespan=lifespan,
@@ -263,7 +263,7 @@ def create_app(
                 DISCLAIMER_TEXT,
                 GRADCAM_DISCLAIMER,
                 KB_LIMITATION_TEXT,
-                "Thresholds come from validation-set F1 selection (optimal_thresholds.json); raw probabilities are uncalibrated.",
+                "Thresholds come from validation-set F1 selection (optimal_thresholds.json); raw sigmoid probabilities are uncalibrated (validation-fitted Platt scores are returned separately when available).",
             ],
         )
 
@@ -285,7 +285,7 @@ def create_app(
                 model_metadata=result["model_metadata"],
                 limitations=[
                     DISCLAIMER_TEXT,
-                    "Thresholds come from validation-set F1 selection (optimal_thresholds.json); raw probabilities are uncalibrated.",
+                    "Thresholds come from validation-set F1 selection (optimal_thresholds.json); raw sigmoid probabilities are uncalibrated (validation-fitted Platt scores are returned separately when available).",
                 ],
             )
         finally:

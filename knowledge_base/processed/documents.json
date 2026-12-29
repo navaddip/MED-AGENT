@@ -1,5 +1,24 @@
 [
   {
+    "document_id": "61a2920de463c61f",
+    "source_name": "ards_nhlbi_public_domain.txt",
+    "source_path": "knowledge_base\\raw_docs\\ards_nhlbi_public_domain.txt",
+    "file_type": "txt",
+    "source_title": "Acute Respiratory Distress Syndrome (ARDS) Overview, Causes, and Diagnosis",
+    "source_url": "https://www.nhlbi.nih.gov/health/ards",
+    "disease_tags": [
+      "Consolidation",
+      "Edema",
+      "Infiltration"
+    ],
+    "permission_status": "public_domain_us_gov_nih_nhlbi",
+    "character_count": 11005,
+    "word_count": 1796,
+    "page_count": 1,
+    "extracted_at": "2026-12-29T13:05:55.731932+00:00",
+    "sha256": "52397ffd2aba4da17840f440e41f54f0439b074fea75db89051f14f45a8e7a9f"
+  },
+  {
     "document_id": "7964644e42920662",
     "source_name": "asbestos_and_mesothelioma_nlm_topic.txt",
     "source_path": "knowledge_base\\raw_docs\\asbestos_and_mesothelioma_nlm_topic.txt",
@@ -17,6 +36,23 @@
     "sha256": "8c21d5ac5e3943c6a57b24c5ff1eda95df472c157defe8de511c145360c27ff8"
   },
   {
+    "document_id": "fdd4a3f1f1dcc8c2",
+    "source_name": "asbestos_nlm_topic.txt",
+    "source_path": "knowledge_base\\raw_docs\\asbestos_nlm_topic.txt",
+    "file_type": "txt",
+    "source_title": "Asbestos (MedlinePlus Health Topic)",
+    "source_url": "https://medlineplus.gov/asbestos.html",
+    "disease_tags": [
+      "Pleural_Thickening"
+    ],
+    "permission_status": "public_domain_us_gov_nlm_with_attribution",
+    "character_count": 1445,
+    "word_count": 216,
+    "page_count": 1,
+    "extracted_at": "2026-12-29T13:05:55.731932+00:00",
+    "sha256": "96ab9b1ec69ea6400448f09d79355624f5db14461883828687c9bc1732d84e62"
+  },
+  {
     "document_id": "628e919b9fbd9fc2",
     "source_name": "atelectasis_medlineplus.txt",
     "source_path": "knowledge_base\\raw_docs\\atelectasis_medlineplus.txt",
@@ -32,6 +68,23 @@
     "page_count": 1,
     "extracted_at": "2026-10-19T09:41:31.333166+00:00",
     "sha256": "68e532ec0bb791fa137bd1af001a5850f50f00ad1e03b6c8020e6b3bbf8d2191"
+  },
+  {
+    "document_id": "69349a00716a3316",
+    "source_name": "cardiomegaly_ctr_radiography_pmc5579422.txt",
+    "source_path": "knowledge_base\\raw_docs\\cardiomegaly_ctr_radiography_pmc5579422.txt",
+    "file_type": "txt",
+    "source_title": "Radiographic determination of cardiomegaly using cardiothoracic ratio and transverse cardiac diameter: can one size fit all? Part one",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5579422/",
+    "disease_tags": [
+      "Cardiomegaly"
+    ],
+    "permission_status": "cc_by_2_0_open_access_with_attribution",
+    "character_count": 8818,
+    "word_count": 1405,
+    "page_count": 1,
+    "extracted_at": "2026-12-29T13:05:55.731932+00:00",
+    "sha256": "2ed775721aedb5c0ae1de2ee3cf1a0e2dc4c8fb3284f814b033e6b3f0ff91c05"
   },
   {
     "document_id": "6623fd1be954d263",
@@ -69,6 +122,25 @@
     "sha256": "a102ad31e7ecee1339b4593ac9208065c3e41596b6cb3b301cb03b0bc5baf91a"
   },
   {
+    "document_id": "1a637085ede71a15",
+    "source_name": "consolidation_copd_pmc6024675.txt",
+    "source_path": "knowledge_base\\raw_docs\\consolidation_copd_pmc6024675.txt",
+    "file_type": "txt",
+    "source_title": "Consolidation and Exacerbation of COPD",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6024675/",
+    "disease_tags": [
+      "Consolidation",
+      "Emphysema",
+      "Pneumonia"
+    ],
+    "permission_status": "cc_by_4_0_open_access_with_attribution",
+    "character_count": 8897,
+    "word_count": 1278,
+    "page_count": 1,
+    "extracted_at": "2026-12-29T13:05:55.731932+00:00",
+    "sha256": "6b35ec0ad7d07b08041dc5dc177d654b741b02f430688a9ae2b6bbdf0a8c930f"
+  },
+  {
     "document_id": "a36be9e258e69c79",
     "source_name": "copd_nlm_topic.txt",
     "source_path": "knowledge_base\\raw_docs\\copd_nlm_topic.txt",
@@ -84,6 +156,41 @@
     "page_count": 1,
     "extracted_at": "2026-12-14T17:55:37.667078+00:00",
     "sha256": "2eeedb47338f29d0008b3275349e9953edb20767aaee88c95c1a691d4d6dae76"
+  },
+  {
+    "document_id": "7b2c40d0e635a71d",
+    "source_name": "cxr_lung_cancer_nodule_mass_pmc13045688.txt",
+    "source_path": "knowledge_base\\raw_docs\\cxr_lung_cancer_nodule_mass_pmc13045688.txt",
+    "file_type": "txt",
+    "source_title": "Educational insights of artificial intelligence assisted chest radiograph interpretation in lung cancer detection\u2014pictorial review",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13045688/",
+    "disease_tags": [
+      "Mass",
+      "Nodule"
+    ],
+    "permission_status": "cc_by_4_0_open_access_with_attribution",
+    "character_count": 13061,
+    "word_count": 1881,
+    "page_count": 1,
+    "extracted_at": "2026-12-29T13:05:55.731932+00:00",
+    "sha256": "949c531e5c389f343fcafa56916bb04fc5c036b1b51b885c2729cc32aab18dc0"
+  },
+  {
+    "document_id": "67ab5a1f46bbdad5",
+    "source_name": "diffuse_pleural_thickening_pmc2553409.txt",
+    "source_path": "knowledge_base\\raw_docs\\diffuse_pleural_thickening_pmc2553409.txt",
+    "file_type": "txt",
+    "source_title": "Clinical consequences of asbestos-related diffuse pleural thickening: A review",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2553409/",
+    "disease_tags": [
+      "Pleural_Thickening"
+    ],
+    "permission_status": "cc_by_2_0_open_access_with_attribution",
+    "character_count": 30878,
+    "word_count": 4563,
+    "page_count": 1,
+    "extracted_at": "2026-12-29T13:05:55.731932+00:00",
+    "sha256": "2a93da71ecb0ea666d28a76dac1032ba544f653a1c139ab80a3282713b5b1f5f"
   },
   {
     "document_id": "c41b0ed17da34ec9",
@@ -209,6 +316,24 @@
     "sha256": "54f8d485f36599e946268f7547eacc228fd74b464abaae8a6bf81a0dff886e68"
   },
   {
+    "document_id": "24c9d3f126810260",
+    "source_name": "lung_cancer_screening_pdq_nci.txt",
+    "source_path": "knowledge_base\\raw_docs\\lung_cancer_screening_pdq_nci.txt",
+    "file_type": "txt",
+    "source_title": "Lung Cancer Screening (PDQ) - Patient Version",
+    "source_url": "https://www.cancer.gov/types/lung/patient/lung-screening-pdq",
+    "disease_tags": [
+      "Mass",
+      "Nodule"
+    ],
+    "permission_status": "public_domain_us_gov_nih_nci",
+    "character_count": 13861,
+    "word_count": 2311,
+    "page_count": 1,
+    "extracted_at": "2026-12-29T13:05:55.731932+00:00",
+    "sha256": "d09ca1973d857be48090b2e2b1efe196341570f186ca11535ef63f63da84cf56"
+  },
+  {
     "document_id": "52a7d58caee53241",
     "source_name": "lung_diseases_nlm_topic.txt",
     "source_path": "knowledge_base\\raw_docs\\lung_diseases_nlm_topic.txt",
@@ -282,6 +407,42 @@
     "sha256": "0182c25a038c48ff26283b6ff7adafc4b004ba7d231d9e705137b5fcc34e8090"
   },
   {
+    "document_id": "c2d54313f872ca4a",
+    "source_name": "pleural_thickening_cxr_screening_pmc6612134.txt",
+    "source_path": "knowledge_base\\raw_docs\\pleural_thickening_cxr_screening_pmc6612134.txt",
+    "file_type": "txt",
+    "source_title": "Pleural thickening on screening chest X-rays: a single institutional study",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6612134/",
+    "disease_tags": [
+      "Pleural_Thickening"
+    ],
+    "permission_status": "cc_by_4_0_open_access_with_attribution",
+    "character_count": 11331,
+    "word_count": 1698,
+    "page_count": 1,
+    "extracted_at": "2026-12-29T13:05:55.731932+00:00",
+    "sha256": "004eaaebcef59bd09e9133c8b853d74a848e339f965680f7e563fa229dfe6f9e"
+  },
+  {
+    "document_id": "75a95071d77e9042",
+    "source_name": "pneumonia_diagnosis_nhlbi_public_domain.txt",
+    "source_path": "knowledge_base\\raw_docs\\pneumonia_diagnosis_nhlbi_public_domain.txt",
+    "file_type": "txt",
+    "source_title": "Pneumonia Causes and Diagnosis",
+    "source_url": "https://www.nhlbi.nih.gov/health/pneumonia/diagnosis",
+    "disease_tags": [
+      "Consolidation",
+      "Infiltration",
+      "Pneumonia"
+    ],
+    "permission_status": "public_domain_us_gov_nih_nhlbi",
+    "character_count": 9122,
+    "word_count": 1472,
+    "page_count": 1,
+    "extracted_at": "2026-12-29T13:05:55.731932+00:00",
+    "sha256": "a243179930d28e1967fbbe202ec8cdec6cc5e0bb9d5a441c8d7aeb2bdfcfa8b6"
+  },
+  {
     "document_id": "a618b5df1966e378",
     "source_name": "pneumonia_nlm_topic.txt",
     "source_path": "knowledge_base\\raw_docs\\pneumonia_nlm_topic.txt",
@@ -301,6 +462,24 @@
     "sha256": "6f946a757946822c8b75d4c2ef5d78b39e7ba1029f4f8ad2af81a3747cc5316e"
   },
   {
+    "document_id": "7aa5b63b342c8e80",
+    "source_name": "pulmonary_edema_imaging_pmc13051549.txt",
+    "source_path": "knowledge_base\\raw_docs\\pulmonary_edema_imaging_pmc13051549.txt",
+    "file_type": "txt",
+    "source_title": "Pulmonary edema: what can it tell us? A pictorial essay",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13051549/",
+    "disease_tags": [
+      "Consolidation",
+      "Edema"
+    ],
+    "permission_status": "cc_by_4_0_open_access_with_attribution",
+    "character_count": 11889,
+    "word_count": 1627,
+    "page_count": 1,
+    "extracted_at": "2026-12-29T13:05:55.731932+00:00",
+    "sha256": "207649a022dc598431cb7186f3d150802cff56b3ac1f597da0af5b2912e4c7b7"
+  },
+  {
     "document_id": "939ff24dc13ec237",
     "source_name": "pulmonary_fibrosis_nlm_topic.txt",
     "source_path": "knowledge_base\\raw_docs\\pulmonary_fibrosis_nlm_topic.txt",
@@ -316,6 +495,80 @@
     "page_count": 1,
     "extracted_at": "2026-12-14T17:55:37.667078+00:00",
     "sha256": "c1b21a3f5a048a5a34365390f82033fa054c345fb60e9c92721f52fcabafef1f"
+  },
+  {
+    "document_id": "54ec1ed35cba0603",
+    "source_name": "respiratory_failure_nlm_topic.txt",
+    "source_path": "knowledge_base\\raw_docs\\respiratory_failure_nlm_topic.txt",
+    "file_type": "txt",
+    "source_title": "Respiratory Failure (MedlinePlus Health Topic)",
+    "source_url": "https://medlineplus.gov/respiratoryfailure.html",
+    "disease_tags": [
+      "Edema",
+      "Infiltration"
+    ],
+    "permission_status": "public_domain_us_gov_nlm_with_attribution",
+    "character_count": 6029,
+    "word_count": 954,
+    "page_count": 1,
+    "extracted_at": "2026-12-29T13:05:55.731932+00:00",
+    "sha256": "07d09b317524630c79d7acadc0bc608133358fd528662ae650db160f6120cc58"
+  },
+  {
+    "document_id": "2423a6aebfc86462",
+    "source_name": "sarcoidosis_nlm_topic.txt",
+    "source_path": "knowledge_base\\raw_docs\\sarcoidosis_nlm_topic.txt",
+    "file_type": "txt",
+    "source_title": "Sarcoidosis (MedlinePlus Health Topic)",
+    "source_url": "https://medlineplus.gov/sarcoidosis.html",
+    "disease_tags": [
+      "Infiltration",
+      "Mass",
+      "Nodule"
+    ],
+    "permission_status": "public_domain_us_gov_nlm_with_attribution",
+    "character_count": 5620,
+    "word_count": 897,
+    "page_count": 1,
+    "extracted_at": "2026-12-29T13:05:55.731932+00:00",
+    "sha256": "fb478799da16546ffbed2cfa1b38bc5a8c500ae74d1d788174d64126244af110"
+  },
+  {
+    "document_id": "9fb3961e97d7b833",
+    "source_name": "solitary_pulmonary_nodule_pmc4938621.txt",
+    "source_path": "knowledge_base\\raw_docs\\solitary_pulmonary_nodule_pmc4938621.txt",
+    "file_type": "txt",
+    "source_title": "The Fate of Patients with Solitary Pulmonary Nodules: Clinical Management and Radiation Exposure Associated",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4938621/",
+    "disease_tags": [
+      "Mass",
+      "Nodule"
+    ],
+    "permission_status": "cc_by_4_0_open_access_with_attribution",
+    "character_count": 12077,
+    "word_count": 1819,
+    "page_count": 1,
+    "extracted_at": "2026-12-29T13:05:55.731932+00:00",
+    "sha256": "c79e9bd420a4da44b739be004a20cb2cd21eb9752a18b4afa0148b56c5f73277"
+  },
+  {
+    "document_id": "241230772c13d2ec",
+    "source_name": "tuberculosis_nlm_topic.txt",
+    "source_path": "knowledge_base\\raw_docs\\tuberculosis_nlm_topic.txt",
+    "file_type": "txt",
+    "source_title": "Tuberculosis (MedlinePlus Health Topic)",
+    "source_url": "https://medlineplus.gov/tuberculosis.html",
+    "disease_tags": [
+      "Consolidation",
+      "Infiltration",
+      "Nodule"
+    ],
+    "permission_status": "public_domain_us_gov_nlm_with_attribution",
+    "character_count": 6487,
+    "word_count": 1128,
+    "page_count": 1,
+    "extracted_at": "2026-12-29T13:05:55.731932+00:00",
+    "sha256": "6b5142ffb1e831bbdec62b6dff59ffec318e371a8ecadd34c65d2dbabeea9a35"
   },
   {
     "document_id": "bca03da8f817ba16",

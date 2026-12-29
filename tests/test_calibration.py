@@ -105,3 +105,44 @@ def test_load_calibration_parameters_roundtrip(tmp_path: Path) -> None:
     bad.write_text(json.dumps({"foo": "bar"}), encoding="utf-8")
     with pytest.raises(ValueError, match="Invalid calibration parameters"):
         load_calibration_parameters(bad)
+
+
+def test_frozen_project_calibration_artifacts_and_schema_separation() -> None:
+    root = Path(__file__).resolve().parents[1]
+    classes = json.loads((root / "data" / "processed" / "disease_classes.json").read_text(encoding="utf-8"))
+    raw_thresholds = json.loads((root / "outputs" / "evaluation" / "optimal_thresholds.json").read_text(encoding="utf-8"))
+    cal_thresholds = json.loads((root / "outputs" / "calibration" / "calibrated_thresholds.json").read_text(encoding="utf-8"))
+    cal_params = load_calibration_parameters(root / "outputs" / "calibration" / "calibration_parameters.json")
+
+    assert cal_params["selected_method"] == "per_class_platt_scaling"
+    assert list(cal_thresholds.keys()) == classes
+    assert list(raw_thresholds.keys()) == classes
+    # Calibrated thresholds remain stored independently and differ from raw pos_weight-shifted thresholds
+    assert any(abs(raw_thresholds[c] - cal_thresholds[c]) > 0.1 for c in classes)
+
+    platt_map = cal_params["methods"]["per_class_platt_scaling"]["parameters"]
+    for cls in classes:
+        assert float(platt_map[cls]["scale"]) > 0.0
+        assert int(platt_map[cls]["support_positive"]) >= 25
+
+    from app.schemas import DiseasePrediction, ExplainResponse
+
+    dp = DiseasePrediction(disease="Effusion", probability=0.82, threshold=0.79, predicted_positive=True)
+    assert dp.score_type == "raw_uncalibrated_sigmoid"
+    assert dp.calibrated_probability is None
+
+    er = ExplainResponse(
+        image_filename="x.png",
+        method="Grad-CAM",
+        target_layer="model.features.denseblock4",
+        target_class="Effusion",
+        class_index=4,
+        probability=0.82,
+        threshold=0.79,
+        heatmap_shape=[224, 224],
+        heatmap_stats={"min": 0.0, "max": 1.0, "mean": 0.2},
+        overlay_base64="AAAA",
+        hooks_cleaned=True,
+        attribution_note="coarse",
+    )
+    assert er.score_type == "raw_uncalibrated_sigmoid"

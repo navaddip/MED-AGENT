@@ -90,6 +90,7 @@ class MedAgentPipeline:
                 "class_index": gcam["class_index"],
                 "probability": gcam["probability"],
                 "threshold": gcam["threshold"],
+                "score_type": "raw_uncalibrated_sigmoid",
                 "heatmap_shape": gcam["heatmap_shape"],
                 "heatmap_stats": gcam["heatmap_stats"],
                 "overlay_base64": gcam["overlay_base64"],
@@ -153,7 +154,7 @@ class MedAgentPipeline:
                 DISCLAIMER_TEXT,
                 GRADCAM_DISCLAIMER,
                 KB_LIMITATION_TEXT,
-                "Thresholds come from validation-set F1 selection (optimal_thresholds.json); raw classifier probabilities are uncalibrated.",
+                "Thresholds come from validation-set F1 selection (optimal_thresholds.json); raw classifier sigmoids are uncalibrated (validation-fitted Platt scores are returned separately when available).",
             ],
             "metadata": {
                 "model": prediction["model_metadata"],

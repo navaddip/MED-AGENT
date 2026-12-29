@@ -277,6 +277,15 @@ def _compute_inter_reviewer_agreement(
             kappa = (po - pe) / (1.0 - pe)
         kappas[f"{rev_a}__vs__{rev_b}"] = round(float(kappa), 4)
 
+    disagreements = [
+        {
+            "item_key": " | ".join(k),
+            "labels_by_reviewer": dict(sorted(labels_by_rev.items())),
+        }
+        for k, labels_by_rev in sorted(multi_items.items())
+        if len(set(labels_by_rev.values())) > 1
+    ]
+
     mean_kappa = (
         round(sum(v for v in kappas.values() if v is not None) / len(kappas), 4)
         if kappas
@@ -289,36 +298,102 @@ def _compute_inter_reviewer_agreement(
         "percent_agreement": round(all_pairs_agree / all_pairs_total, 4) if all_pairs_total else None,
         "cohens_kappa": mean_kappa,
         "pairwise_cohens_kappa": kappas,
+        "disagreement_count": len(disagreements),
+        "disagreements": disagreements,
     }
 
 
-def compute_relevance_metrics(rows: list[dict[str, str]]) -> dict[str, Any]:
+def _build_by_query_rank(
+    item_reviewer_labels: dict[tuple[str, ...], dict[str, str]],
+) -> dict[str, dict[int, list[str]]]:
+    by_query_rank: dict[str, dict[int, list[str]]] = defaultdict(lambda: defaultdict(list))
+    for (qid, _pid, rank_str), rev_map in item_reviewer_labels.items():
+        if rank_str.isdigit() and int(rank_str) > 0:
+            by_query_rank[qid][int(rank_str)].extend(rev_map.values())
+    return by_query_rank
+
+
+def compute_relevance_metrics(
+    rows: list[dict[str, str]],
+    strict_validation: bool = False,
+) -> dict[str, Any]:
     """Compute human relevance and Precision@K metrics strictly from human labels."""
+    if strict_validation and rows:
+        header_keys = set(rows[0].keys())
+        required_cols = {"query_id", "retrieved_passage_id", "retrieval_rank", "reviewer_relevance_label"}
+        missing_cols = sorted(required_cols - header_keys)
+        if missing_cols:
+            raise ValueError(f"Relevance CSV missing required columns: {missing_cols}")
+
     label_counts = {label: 0 for label in RELEVANCE_LABELS}
     reviewed_rows = 0
     item_reviewer_labels: dict[tuple[str, ...], dict[str, str]] = defaultdict(dict)
-    by_query_rank: dict[str, dict[int, list[str]]] = defaultdict(lambda: defaultdict(list))
+    duplicate_entries: list[dict[str, Any]] = []
+    missing_identifiers: list[dict[str, Any]] = []
+    missing_reviewer_ids: list[dict[str, Any]] = []
+    seen_review_ids: set[str] = set()
 
-    unique_pairs = set()
-    unique_queries = set()
+    unique_pairs: set[tuple[str, str, int]] = set()
+    unique_queries: set[str] = set()
     for idx, row in enumerate(rows):
+        row_num = idx + 1
+        review_id = str(row.get("review_id") or "").strip()
         qid = str(row.get("query_id") or "").strip()
         pid = str(row.get("retrieved_passage_id") or "").strip()
         rank_raw = str(row.get("retrieval_rank") or "").strip()
         rank = int(rank_raw) if rank_raw.isdigit() else 0
-        unique_queries.add(qid)
-        unique_pairs.add((qid, pid, rank))
 
         label = normalize_label(row.get("reviewer_relevance_label"), RELEVANCE_LABELS)
+
+        if not qid or not pid or rank <= 0:
+            missing_identifiers.append(
+                {"row": row_num, "review_id": review_id, "query_id": qid, "retrieved_passage_id": pid, "retrieval_rank": rank_raw}
+            )
+        if review_id:
+            if review_id in seen_review_ids and not str(row.get("reviewer_id") or "").strip():
+                duplicate_entries.append({"row": row_num, "review_id": review_id, "reason": "duplicate_review_id_without_reviewer"})
+            seen_review_ids.add(review_id)
+
+        if qid:
+            unique_queries.add(qid)
+        if qid and pid:
+            unique_pairs.add((qid, pid, rank))
+
         if not label:
             continue
+
+        raw_rev = str(row.get("reviewer_id") or "").strip()
+        if not raw_rev:
+            missing_reviewer_ids.append({"row": row_num, "review_id": review_id, "query_id": qid, "retrieved_passage_id": pid})
+        rev_id = raw_rev or f"anonymous_{idx}"
+        item_key = (qid, pid, str(rank))
+
+        if rev_id in item_reviewer_labels[item_key]:
+            duplicate_entries.append(
+                {
+                    "row": row_num,
+                    "review_id": review_id,
+                    "item_key": f"{qid}|{pid}|rank={rank}",
+                    "reviewer_id": rev_id,
+                    "reason": "duplicate_same_reviewer_on_item",
+                }
+            )
+            continue
+
         reviewed_rows += 1
         label_counts[label] += 1
-        rev_id = str(row.get("reviewer_id") or f"anonymous_{idx}").strip()
-        item_reviewer_labels[(qid, pid, str(rank))][rev_id] = label
-        if rank > 0:
-            by_query_rank[qid][rank].append(label)
+        item_reviewer_labels[item_key][rev_id] = label
 
+    validation_summary = {
+        "duplicate_entries": duplicate_entries,
+        "missing_identifiers": missing_identifiers,
+        "missing_reviewer_ids_on_labeled_rows": missing_reviewer_ids,
+        "total_issues": len(duplicate_entries) + len(missing_identifiers) + len(missing_reviewer_ids),
+    }
+    if strict_validation and validation_summary["total_issues"] > 0:
+        raise ValueError(f"Relevance validation failed: {validation_summary}")
+
+    by_query_rank = _build_by_query_rank(item_reviewer_labels)
     total_rows = len(rows)
     if reviewed_rows == 0:
         return {
@@ -327,7 +402,8 @@ def compute_relevance_metrics(rows: list[dict[str, str]]) -> dict[str, Any]:
             "unique_query_passage_pairs": len(unique_pairs),
             "unique_queries": len(unique_queries),
             "reviewed_records": 0,
-            "pending_records": total_rows,
+            "reviewed_unique_pairs": 0,
+            "pending_records": len(unique_pairs) or total_rows,
             "label_counts": label_counts,
             "assessable_denominator": 0,
             "relevant_proportion_strict": None,
@@ -340,7 +416,10 @@ def compute_relevance_metrics(rows: list[dict[str, str]]) -> dict[str, Any]:
                 "reviewer_pair_count": 0,
                 "percent_agreement": None,
                 "cohens_kappa": None,
+                "disagreement_count": 0,
+                "disagreements": [],
             },
+            "validation": validation_summary,
         }
 
     assessable = (
@@ -362,7 +441,6 @@ def compute_relevance_metrics(rows: list[dict[str, str]]) -> dict[str, Any]:
         query_precisions_strict: list[float] = []
         query_precisions_lenient: list[float] = []
         for qid, rank_dict in by_query_rank.items():
-            # Include queries that have human labels for all ranks 1..k (with assessable judgments).
             ranks_present = [r for r in range(1, k + 1) if r in rank_dict]
             if len(ranks_present) < k:
                 continue
@@ -374,7 +452,6 @@ def compute_relevance_metrics(rows: list[dict[str, str]]) -> dict[str, Any]:
                 if not labels:
                     continue
                 assessable_ranks += 1
-                # Majority vote across multiple reviewers for that rank
                 strict_hits += sum(1 for lbl in labels if lbl == "Relevant") / len(labels)
                 lenient_hits += (
                     sum(1 for lbl in labels if lbl in ("Relevant", "Partially relevant"))
@@ -397,14 +474,17 @@ def compute_relevance_metrics(rows: list[dict[str, str]]) -> dict[str, Any]:
         )
 
     agreement = _compute_inter_reviewer_agreement(item_reviewer_labels)
-    status = "completed" if reviewed_rows >= len(unique_pairs) else "partial_human_review"
+    reviewed_unique_count = len(item_reviewer_labels)
+    pending_count = max(0, len(unique_pairs) - reviewed_unique_count)
+    status = "completed" if pending_count == 0 and len(unique_pairs) > 0 else "partial_human_review"
     return {
         "status": status,
         "total_records": total_rows,
         "unique_query_passage_pairs": len(unique_pairs),
         "unique_queries": len(unique_queries),
         "reviewed_records": reviewed_rows,
-        "pending_records": max(0, len(unique_pairs) - len(item_reviewer_labels)),
+        "reviewed_unique_pairs": reviewed_unique_count,
+        "pending_records": pending_count,
         "label_counts": label_counts,
         "assessable_denominator": assessable,
         "relevant_proportion_strict": rel_strict,
@@ -413,39 +493,124 @@ def compute_relevance_metrics(rows: list[dict[str, str]]) -> dict[str, Any]:
         "precision_at_k_including_partial": p_at_k_lenient,
         "precision_at_k_denominators": p_denoms,
         "inter_reviewer_agreement": agreement,
+        "validation": validation_summary,
     }
 
 
-def compute_grounding_metrics(rows: list[dict[str, str]]) -> dict[str, Any]:
+def compute_grounding_metrics(
+    rows: list[dict[str, str]],
+    strict_validation: bool = False,
+) -> dict[str, Any]:
     """Compute human answer-grounding and unsupported-claim metrics."""
+    if strict_validation and rows:
+        header_keys = set(rows[0].keys())
+        required_cols = {"answer_id", "claim_text", "human_support_label"}
+        missing_cols = sorted(required_cols - header_keys)
+        if missing_cols:
+            raise ValueError(f"Grounding CSV missing required columns: {missing_cols}")
+
     label_counts = {label: 0 for label in GROUNDING_LABELS}
     reviewed_rows = 0
     indicator_mismatch_count = 0
+    inconsistent_annotations: list[dict[str, Any]] = []
+    duplicate_entries: list[dict[str, Any]] = []
+    missing_identifiers: list[dict[str, Any]] = []
+    missing_reviewer_ids: list[dict[str, Any]] = []
     item_reviewer_labels: dict[tuple[str, ...], dict[str, str]] = defaultdict(dict)
-    unique_claims = set()
-    unique_answers = set()
+    unique_claims: set[tuple[str, str, str]] = set()
+    unique_answers: set[str] = set()
+    seen_review_ids: set[str] = set()
 
     for idx, row in enumerate(rows):
+        row_num = idx + 1
+        review_id = str(row.get("review_id") or "").strip()
         aid = str(row.get("answer_id") or "").strip()
         cidx = str(row.get("claim_index") or idx).strip()
         ctext = str(row.get("claim_text") or "").strip()
-        unique_answers.add(aid)
-        unique_claims.add((aid, cidx, ctext))
 
         label = normalize_label(row.get("human_support_label"), GROUNDING_LABELS)
+
+        if not aid or not ctext:
+            missing_identifiers.append(
+                {"row": row_num, "review_id": review_id, "answer_id": aid, "claim_index": cidx}
+            )
+        if review_id:
+            if review_id in seen_review_ids and not str(row.get("reviewer_id") or "").strip():
+                duplicate_entries.append({"row": row_num, "review_id": review_id, "reason": "duplicate_review_id_without_reviewer"})
+            seen_review_ids.add(review_id)
+
+        if aid:
+            unique_answers.add(aid)
+        if aid and ctext:
+            unique_claims.add((aid, cidx, ctext))
+
         if not label:
             continue
-        reviewed_rows += 1
-        label_counts[label] += 1
 
         raw_ind = str(row.get("unsupported_claim_indicator") or "").strip().lower()
-        if raw_ind in {"true", "yes", "1", "false", "no", "0"}:
-            ind_bool = raw_ind in {"true", "yes", "1"}
-            if ind_bool != (label == "Unsupported"):
-                indicator_mismatch_count += 1
+        if raw_ind:
+            if raw_ind in {"true", "yes", "1", "false", "no", "0"}:
+                ind_bool = raw_ind in {"true", "yes", "1"}
+                if ind_bool != (label == "Unsupported"):
+                    indicator_mismatch_count += 1
+                    inconsistent_annotations.append(
+                        {
+                            "row": row_num,
+                            "review_id": review_id,
+                            "answer_id": aid,
+                            "human_support_label": label,
+                            "unsupported_claim_indicator": raw_ind,
+                            "reason": "indicator_contradicts_support_label",
+                        }
+                    )
+            else:
+                inconsistent_annotations.append(
+                    {
+                        "row": row_num,
+                        "review_id": review_id,
+                        "answer_id": aid,
+                        "human_support_label": label,
+                        "unsupported_claim_indicator": raw_ind,
+                        "reason": "malformed_indicator_value",
+                    }
+                )
 
-        rev_id = str(row.get("reviewer_id") or f"anonymous_{idx}").strip()
-        item_reviewer_labels[(aid, cidx, ctext)][rev_id] = label
+        raw_rev = str(row.get("reviewer_id") or "").strip()
+        if not raw_rev:
+            missing_reviewer_ids.append({"row": row_num, "review_id": review_id, "answer_id": aid, "claim_index": cidx})
+        rev_id = raw_rev or f"anonymous_{idx}"
+        item_key = (aid, cidx, ctext)
+
+        if rev_id in item_reviewer_labels[item_key]:
+            duplicate_entries.append(
+                {
+                    "row": row_num,
+                    "review_id": review_id,
+                    "item_key": f"{aid}|claim={cidx}",
+                    "reviewer_id": rev_id,
+                    "reason": "duplicate_same_reviewer_on_claim",
+                }
+            )
+            continue
+
+        reviewed_rows += 1
+        label_counts[label] += 1
+        item_reviewer_labels[item_key][rev_id] = label
+
+    validation_summary = {
+        "duplicate_entries": duplicate_entries,
+        "missing_identifiers": missing_identifiers,
+        "missing_reviewer_ids_on_labeled_rows": missing_reviewer_ids,
+        "inconsistent_annotations": inconsistent_annotations,
+        "total_issues": (
+            len(duplicate_entries)
+            + len(missing_identifiers)
+            + len(missing_reviewer_ids)
+            + len(inconsistent_annotations)
+        ),
+    }
+    if strict_validation and validation_summary["total_issues"] > 0:
+        raise ValueError(f"Grounding validation failed: {validation_summary}")
 
     total_rows = len(rows)
     if reviewed_rows == 0:
@@ -455,7 +620,8 @@ def compute_grounding_metrics(rows: list[dict[str, str]]) -> dict[str, Any]:
             "unique_claims": len(unique_claims),
             "unique_answers": len(unique_answers),
             "reviewed_records": 0,
-            "pending_records": total_rows,
+            "reviewed_unique_claims": 0,
+            "pending_records": len(unique_claims) or total_rows,
             "label_counts": label_counts,
             "assessable_denominator": 0,
             "citation_support_proportion_strict": None,
@@ -468,7 +634,10 @@ def compute_grounding_metrics(rows: list[dict[str, str]]) -> dict[str, Any]:
                 "reviewer_pair_count": 0,
                 "percent_agreement": None,
                 "cohens_kappa": None,
+                "disagreement_count": 0,
+                "disagreements": [],
             },
+            "validation": validation_summary,
         }
 
     assessable = (
@@ -484,7 +653,9 @@ def compute_grounding_metrics(rows: list[dict[str, str]]) -> dict[str, Any]:
     )
     unsupported_prop = round(label_counts["Unsupported"] / assessable, 4) if assessable else None
     agreement = _compute_inter_reviewer_agreement(item_reviewer_labels)
-    status = "completed" if reviewed_rows >= len(unique_claims) else "partial_human_review"
+    reviewed_unique_count = len(item_reviewer_labels)
+    pending_count = max(0, len(unique_claims) - reviewed_unique_count)
+    status = "completed" if pending_count == 0 and len(unique_claims) > 0 else "partial_human_review"
 
     return {
         "status": status,
@@ -492,7 +663,8 @@ def compute_grounding_metrics(rows: list[dict[str, str]]) -> dict[str, Any]:
         "unique_claims": len(unique_claims),
         "unique_answers": len(unique_answers),
         "reviewed_records": reviewed_rows,
-        "pending_records": max(0, len(unique_claims) - len(item_reviewer_labels)),
+        "reviewed_unique_claims": reviewed_unique_count,
+        "pending_records": pending_count,
         "label_counts": label_counts,
         "assessable_denominator": assessable,
         "citation_support_proportion_strict": support_strict,
@@ -500,6 +672,7 @@ def compute_grounding_metrics(rows: list[dict[str, str]]) -> dict[str, Any]:
         "unsupported_claim_proportion": unsupported_prop,
         "indicator_mismatch_count": indicator_mismatch_count,
         "inter_reviewer_agreement": agreement,
+        "validation": validation_summary,
     }
 
 
@@ -508,13 +681,14 @@ def evaluate_human_rag_files(
     grounding_csv_path: Path,
     out_json_path: Path,
     out_md_path: Path,
+    strict_validation: bool = False,
 ) -> dict[str, Any]:
     """Compute overall human RAG metrics from review CSVs and write reports."""
     rel_rows = _read_csv_rows(relevance_csv_path)
     grd_rows = _read_csv_rows(grounding_csv_path)
 
-    rel_metrics = compute_relevance_metrics(rel_rows)
-    grd_metrics = compute_grounding_metrics(grd_rows)
+    rel_metrics = compute_relevance_metrics(rel_rows, strict_validation=strict_validation)
+    grd_metrics = compute_grounding_metrics(grd_rows, strict_validation=strict_validation)
 
     if rel_metrics["status"] == "pending_human_review" and grd_metrics["status"] == "pending_human_review":
         overall_status = "pending_human_review"
@@ -552,12 +726,13 @@ def evaluate_human_rag_files(
         "## 1. Retrieval Relevance Evaluation",
         "",
         f"- **Status:** `{rel_metrics['status']}`",
-        f"- **Reviewed / Total Records:** `{rel_metrics['reviewed_records']} / {rel_metrics['total_records']}`",
-        f"- **Assessable Denominator (excl. Unable to assess):** `{rel_metrics['assessable_denominator']}`",
+        f"- **Reviewed / Pending / Total Records:** `{rel_metrics['reviewed_records']} reviewed / {rel_metrics['pending_records']} pending / {rel_metrics['total_records']} total` (`{rel_metrics['unique_query_passage_pairs']}` unique pairs)",
+        f"- **Assessable Denominator (excl. Unable to assess & unreviewed):** `{rel_metrics['assessable_denominator']}`",
         f"- **Relevant Proportion (Strict):** `{rel_metrics['relevant_proportion_strict']}`",
         f"- **Relevant + Partially Relevant Proportion:** `{rel_metrics['relevant_or_partial_proportion']}`",
         f"- **Precision@K (Strict):** `P@1={rel_metrics['precision_at_k']['P@1']}`, `P@3={rel_metrics['precision_at_k']['P@3']}`, `P@5={rel_metrics['precision_at_k']['P@5']}` (query denominators: `{rel_metrics['precision_at_k_denominators']}`)",
-        f"- **Inter-Reviewer Agreement:** `{rel_metrics['inter_reviewer_agreement']}`",
+        f"- **Inter-Reviewer Agreement:** `{rel_metrics['inter_reviewer_agreement']['status']}` (`percent={rel_metrics['inter_reviewer_agreement']['percent_agreement']}`, `kappa={rel_metrics['inter_reviewer_agreement']['cohens_kappa']}`, `disagreements={rel_metrics['inter_reviewer_agreement']['disagreement_count']}`)",
+        f"- **Validation Issues (`duplicates / missing IDs / missing reviewers`):** `{len(rel_metrics['validation']['duplicate_entries'])} / {len(rel_metrics['validation']['missing_identifiers'])} / {len(rel_metrics['validation']['missing_reviewer_ids_on_labeled_rows'])}`",
         "",
         "### Label Counts (Relevance)",
         "",
@@ -573,12 +748,13 @@ def evaluate_human_rag_files(
             "## 2. Answer Grounding Evaluation",
             "",
             f"- **Status:** `{grd_metrics['status']}`",
-            f"- **Reviewed / Total Claim Records:** `{grd_metrics['reviewed_records']} / {grd_metrics['total_records']}`",
-            f"- **Assessable Denominator (excl. Unable to assess):** `{grd_metrics['assessable_denominator']}`",
+            f"- **Reviewed / Pending / Total Claim Records:** `{grd_metrics['reviewed_records']} reviewed / {grd_metrics['pending_records']} pending / {grd_metrics['total_records']} total` (`{grd_metrics['unique_claims']}` unique claims)",
+            f"- **Assessable Denominator (excl. Unable to assess & unreviewed):** `{grd_metrics['assessable_denominator']}`",
             f"- **Citation Support Proportion (Strict):** `{grd_metrics['citation_support_proportion_strict']}`",
             f"- **Citation Support Proportion (Supported + Partially Supported):** `{grd_metrics['citation_support_proportion_including_partial']}`",
             f"- **Unsupported Claim Proportion:** `{grd_metrics['unsupported_claim_proportion']}`",
-            f"- **Inter-Reviewer Agreement:** `{grd_metrics['inter_reviewer_agreement']}`",
+            f"- **Inter-Reviewer Agreement:** `{grd_metrics['inter_reviewer_agreement']['status']}` (`percent={grd_metrics['inter_reviewer_agreement']['percent_agreement']}`, `kappa={grd_metrics['inter_reviewer_agreement']['cohens_kappa']}`, `disagreements={grd_metrics['inter_reviewer_agreement']['disagreement_count']}`)",
+            f"- **Validation Issues (`duplicates / missing IDs / missing reviewers / inconsistent indicators`):** `{len(grd_metrics['validation']['duplicate_entries'])} / {len(grd_metrics['validation']['missing_identifiers'])} / {len(grd_metrics['validation']['missing_reviewer_ids_on_labeled_rows'])} / {len(grd_metrics['validation']['inconsistent_annotations'])}`",
             "",
             "### Label Counts (Grounding)",
             "",

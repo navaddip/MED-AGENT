@@ -131,14 +131,20 @@ export default function IntegratedReportPanel({ report, previewUrl, onNavigateUp
                   <li key={item.disease} className="compact-score-row">
                     <span>{item.disease}</span>
                     <span className="mono">
-                      {(item.probability * 100).toFixed(1)}% (thr {(item.threshold * 100).toFixed(1)}%)
+                      Raw {(item.probability * 100).toFixed(1)}% (thr {(item.threshold * 100).toFixed(1)}%)
                       {item.predicted_positive ? " *" : ""}
+                      {typeof item.calibrated_probability === "number"
+                        ? ` · Cal ${(item.calibrated_probability * 100).toFixed(1)}% (${
+                            item.calibrated_positive ? "Cal+" : "Cal-"
+                          })`
+                        : ""}
                     </span>
                   </li>
                 ))}
               </ul>
               <p className="muted-text">
-                Showing top 6 of {preds?.predictions?.length || 15} classes (* indicates above validation threshold).
+                Showing top 6 of {preds?.predictions?.length || 15} classes (* indicates above raw validation threshold;
+                Cal shows validation-fitted Platt scaling separately when loaded).
               </p>
             </>
           )}

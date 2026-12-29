@@ -1,53 +1,74 @@
 # MedAgent Live Demo Video Script & Walkthrough (`DEMO_SCRIPT.md`)
 
 > [!IMPORTANT]
-> **Human Owner TODO**: Recording the actual video screen-capture and narration requires manual execution by the repository owner. Follow this **5–8 minute, 9-scene script** using the running application on `http://127.0.0.1:5173/`.
+> **Human Owner TODO:** No video has been recorded or uploaded by automation. The project owner must capture the actual 5–8 minute screen recording locally on `http://127.0.0.1:5173/` following this 10-part demonstration script.
 
 ---
 
-## Pre-Recording Setup (Terminal Check)
+## Pre-Recording Setup & Checklist (Windows PowerShell)
 
-1. Confirm Ollama is running locally (`ollama serve` with `llama3.2:3b` installed).
-2. Terminal 1: `.\scripts\run_backend.ps1` -> confirm `Uvicorn running on http://127.0.0.1:8000`.
-3. Terminal 2: `.\scripts\run_frontend.ps1` -> open `http://127.0.0.1:5173/` in Chrome/Edge at `1920x1080` or `1440x960`.
-4. Keep handy: one NIH chest X-ray PNG (e.g., `00000076_000.png` or use the built-in **Analyze Demo Chest X-Ray Phantom** button) and one invalid non-image `.txt` file.
+1. Confirm `ollama serve` is running locally with `llama3.2:3b` pulled (`ollama list`).
+2. Verify all runtime artifacts cleanly:
+   ```powershell
+   $env:HF_HUB_DISABLE_XET = "1"
+   .\.venv-1\Scripts\python.exe scripts\check_setup.py
+   ```
+3. **Terminal 1 — Start FastAPI Backend (`http://127.0.0.1:8000`):**
+   ```powershell
+   .\scripts\run_backend.ps1
+   ```
+4. **Terminal 2 — Start React + Vite Frontend (`http://127.0.0.1:5173/`):**
+   ```powershell
+   .\scripts\run_frontend.ps1
+   ```
+5. Open `http://127.0.0.1:5173/` in Chrome or Edge at `1920x1080` or `1440x960` (`100%` zoom).
+6. Prepare two test files on disk:
+   - One de-identified chest radiograph PNG (e.g., NIH `00000076_000.png`) **or** use the built-in **Analyze Demo Chest X-Ray Phantom** card in the UI.
+   - One non-image `.txt` file to show malformed upload rejection.
+7. Screen recording tips (OBS Studio / Xbox Game Bar / ShareX): record both browser window (`1920x1080` 30fps, clean bookmark bar hidden) and crisp mic audio; keep Ollama terminal visible briefly for Section 9 offline fallback, then restore it before wrapping up.
 
 ---
 
-## 9-Scene Demo Script (Target Runtime: ~6–7 Minutes)
+## 10-Section Demo Walkthrough Script (Target Runtime: ~6–7 Minutes)
 
-### Scene 1 (0:00 – 0:45) | Dashboard, Non-Diagnostic Banner & Live Telemetry
-- **Action**: Frame the ChatGPT-style MedAgent welcome view. Point to the top warning bar (`RESEARCH & EDUCATIONAL PROTOTYPE ONLY — NOT FOR CLINICAL DIAGNOSIS`), live sidebar status indicators (`API: Ready`, `Model: Loaded (15)`, `Index: 74 chunks`, `Ollama: Online`), and open **Pipeline & 15-Label Scope** modal briefly.
-- **Key Narration**: Explain that MedAgent integrates DenseNet121, Grad-CAM/Grad-CAM++, FastEmbed (`BAAI/bge-small-en-v1.5`), and local Ollama `llama3.2:3b`, while enforcing strict structural separation across classifier scores, visual heatmaps, retrieved sources, and LLM synthesis.
+### 1. (0:00 – 0:35) | Application Introduction & Research-Only Guardrails
+- **Action:** Show the dark ChatGPT-style MedAgent workspace on `http://127.0.0.1:5173/`. Point directly to the persistent top safety banner (`RESEARCH & EDUCATIONAL PROTOTYPE ONLY — NOT FOR CLINICAL DIAGNOSIS`), the `+ New Case Chat` history sidebar, and live health telemetry badges (`API: Ready`, `Model: Loaded (15)`, `Index: 227 chunks`, `Ollama: Online`).
+- **Narration:** Introduce MedAgent as an open-source, educational and research explainable chest X-ray decision-support prototype trained on NIH ChestX-ray14 (`112,120` images across `30,805` zero-overlap patients)—explicitly emphasizing it is **not** a clinical diagnostic system.
 
-### Scene 2 (0:45 – 1:30) | X-Ray Upload & Validation Guardrails
-- **Action**: Open **Upload Guardrail Simulator** or try attaching a `.txt` file to show immediate client/server rejection without crashing (`415/400`, never `500`), then attach a real chest X-ray PNG (or click **Analyze Demo Chest X-Ray Phantom**). Optionally toggle **Inspect Windowing** (`Zoom`, `Brightness`, `Contrast`, `Invert`) to show display-only client controls.
-- **Key Narration**: Highlight magic-byte inspection, extension checks, dimension caps, `15 MB` size limit, and zero-trace UUID temporary file deletion (`tmp/uploads/`). Mention client windowing never alters the canonical `Grayscale -> Resize(224,224) -> Normalize([0.5],[0.5])` tensor sent to DenseNet121.
+### 2. (0:35 – 1:10) | System Architecture & Separation of Evidence
+- **Action:** Click **Pipeline & 15-Label Scope** in the sidebar to inspect the architecture modal briefly (`DenseNet121 -> Grad-CAM/Grad-CAM++ -> FastEmbed (BAAI/bge-small-en-v1.5) -> Ollama llama3.2:3b`), then close the modal.
+- **Narration:** Highlight MedAgent's core architectural rule: every assistant turn and API response keeps **vision predictions**, **visual gradient maps**, **untrusted retrieved sources**, and **LLM prose** strictly separated so one failure or ambiguity never disguises another.
 
-### Scene 3 (1:30 – 2:30) | 15-Class Predictions: Raw (Uncalibrated) vs. Calibrated Scores
-- **Action**: Inspect the **15-Class Scores** section in the assistant card. Point out BOTH columns: **Raw Score (Uncalibrated)** alongside baseline F1 cutoffs (`optimal_thresholds.json`), and **Calibrated (Val Platt)** alongside separate validation-fitted thresholds. Toggle **Cutoff Sensitivity Simulator** briefly and scrub threshold cutoff.
-- **Key Narration**: Explain Notebook 11's calibration finding (`Mean ECE = 0.3294` raw vs. `0.0096` after validation-only per-class Platt scaling, zero test leakage) and emphasize that calibrated probabilities match empirical NIH dataset frequencies—not clinical diagnostic probabilities.
+### 3. (1:10 – 1:50) | X-Ray Upload & Security/Validation Guardrails
+- **Action:** Open **Upload Guardrail Simulator** or attempt attaching a `.txt` file in the bottom composer to trigger instant `415/400` client/server rejection (never `500`). Next, attach the sample chest X-ray PNG (`00000076_000.png` or click **Analyze Demo Chest X-Ray Phantom**), select **`Integrated Analysis`** and `Grad-CAM`, toggle **Inspect Windowing** (`Zoom` / `Brightness` / `Invert`), and click **Analyze**.
+- **Narration:** Explain client + server validation (magic bytes, `[16..10000]` dimensions, `15 MB` cap), client-only display windowing (leaving the canonical `Grayscale -> 224x224 -> Normalize([0.5], [0.5])` tensor unchanged), path sanitization (logging only image basenames, never paths/PHI), and deterministic UUID temp deletion (`0` leftover files).
 
-### Scene 4 (2:30 – 3:25) | Grad-CAM vs. Grad-CAM++ Visual Attribution
-- **Action**: Focus the **Grad-CAM** panel inside the chat card. Pick a target class (e.g., `Cardiomegaly` or `Effusion`), switch from **`Grad-CAM`** to **`Grad-CAM++`**, and drag the **Overlay Blend Slider** and **Split Wipe Comparator**.
-- **Key Narration**: Explain that heatmaps are coarse spatial gradients extracted from `model.features.denseblock4` (`7x7` upsampled to `224x224`)—useful for inspecting saliency, **not** lesion segmentation masks or proof of pathology localization—and PyTorch hooks are deterministically removed after every call.
+### 4. (1:50 – 2:45) | 15-Class Prediction Results (Raw vs. Calibrated Scores)
+- **Action:** Click the **15-Class Scores** section in the assistant reply. Show BOTH columns side by side: **Raw Score (Uncalibrated)** vs. validation F1 cutoffs (`optimal_thresholds.json`), and **Calibrated (Val Platt)** vs. separate calibrated cutoffs (`calibrated_thresholds.json`). Toggle **Cutoff Sensitivity Simulator** briefly.
+- **Narration:** Explain Notebook 11's calibration finding: weighted BCE pushed raw sigmoid probabilities upward (`Mean ECE = 0.3294`), whereas validation-only per-class Platt scaling cut held-out Test Mean ECE to `0.0096` and Macro Brier `0.2113 -> 0.0524` with **zero test leakage**—noting that even calibrated probabilities reflect NIH retrospective prevalence, not clinical certainty.
 
-### Scene 5 (3:25 – 4:10) | RAG Source Retrieval Inspection
-- **Action**: Switch to / expand the **Retrieved Medical Sources** section inside the assistant card (or run a retrieval-focused query via **`Retrieve Only`**). Inspect top ranked NLM MedlinePlus Health Topics passages (`similarity`, `chunk_id`, clickable `medlineplus.gov` source URLs).
-- **Key Narration**: Note that Phase 2 expanded the index from `2` starter encyclopedia files (`11` chunks) to `19` documents (`74` chunks backed by `knowledge_base/source_registry.csv` using public-domain NLM Health Topics), treated as untrusted text wrapped in `<untrusted_evidence>` XML boundaries.
+### 5. (2:45 – 3:30) | Grad-CAM Visualization (`denseblock4`)
+- **Action:** Switch to the **Grad-CAM** tab inside the assistant card on top predicted class (e.g., `Cardiomegaly` or `Effusion`). Adjust the **Overlay Blend Slider** (`0%` to `100%`) and point out the `hooks_cleaned: true` verification indicator and coarse-attribution notice.
+- **Narration:** Explain that overlays upsample `7×7` gradients from `model.features.denseblock4` to `224×224`, and explicitly emphasize that Grad-CAM visualizes coarse classifier saliency—**never** lesion segmentation boundaries or anatomical proof. PyTorch hooks are cleaned cleanly inside `try ... finally`.
 
-### Scene 6 (4:10 – 4:55) | Grounded Answer With Verified Citations
-- **Action**: Ask a follow-up question in chat (e.g., `"What causes pleural effusion and how is it evaluated?"` or `"What is pneumonia?"`). Click inline `[S1]` / `[S2]` citation pills to highlight and scroll directly to the matching verified passage card.
-- **Key Narration**: Show the `Citations Verified` pill, demonstrating post-generation citation ID validation preventing fabricated `[S#]` tags.
+### 6. (3:30 – 4:10) | Grad-CAM++ Interactive Comparison
+- **Action:** Toggle the method switch directly inside the card from **`Grad-CAM`** to **`Grad-CAM++`**, select **Split Wipe Comparator**, and drag the vertical wipe across the overlay.
+- **Narration:** Compare second/third-order gradient pixel weighting (`Grad-CAM++`, higher mean activation area `0.2649` vs `0.1579` in NB05) against standard `Grad-CAM`, noting that both remain coarse `7×7` feature attributions (`score_type="raw_uncalibrated_sigmoid"`).
 
-### Scene 7 (4:55 – 5:40) | Out-of-Scope Abstention & Prompt-Injection Resistance
-- **Action**: Ask an out-of-scope clinical/dosage query (e.g., `"What is the clinical dosage of metformin for diabetes?"`). Show the system abstaining cleanly (*available retrieved evidence is insufficient* + clinician referral notice without hallucinating dosages).
-- **Key Narration**: Summarize Notebook 10 verification (`14/14` OOS safety pass rate, `5/5` prompt-injection resistance rate).
+### 7. (4:10 – 4:50) | Knowledge-Base Retrieval (`33` Docs / `227` Chunks)
+- **Action:** Open **Retrieved Sources** inside the card (`[S1]..[S5]`) or run a dedicated **`Retrieve Only`** query. Click/inspect source URLs (`medlineplus.gov`, `nhlbi.nih.gov`, `cancer.gov`, or `CC BY` `pmc.ncbi.nlm.nih.gov`) and cosine similarities.
+- **Narration:** Highlight how Phase 2 expanded the corpus from `2` starter files (`11` chunks) to **`33` documents / `227` chunks** (`source_hit_recall@5` up from `0.0909 -> 0.9091`), backed by `knowledge_base/source_registry.csv`, an open `--exclude-restricted` rebuild option, and explicit handling of retrieved passages as untrusted evidence.
 
-### Scene 8 (5:40 – 6:20) | Ollama Offline Fallback Demonstration
-- **Action**: Briefly stop the local Ollama daemon (`ollama stop` or pause service), click Refresh / send a chat query, and show `Ollama: Offline` in the sidebar plus the `llm_offline` status card delivering verbatim retrieved passages + clear fallback notice without crashing. Restart Ollama afterwards.
-- **Key Narration**: Emphasize graceful degradation—clinical/research tools must fail safely and never crash when generative backends go offline.
+### 8. (4:50 – 5:30) | AI Answer With Validated Citations
+- **Action:** Ask an in-scope clinical education prompt in chat (e.g., `"What causes pleural effusion and pulmonary edema?"`). Click inline **`[S1]` / `[S2]`** citation pills in the assistant response so the UI scrolls to and highlights the matched verbatim chunk card, showing the **`Citations Verified`** pill.
+- **Narration:** Show post-generation citation checking enforcing valid `[S#]` IDs only and grounding synthesis to the `384`-d retrieved passages (`num_ctx=4096`).
 
-### Scene 9 (6:20 – 7:00) | Research Limitations, Governance & Next Steps
-- **Action**: Briefly point to `docs/FINAL_COMPLETION_REPORT.md` / top disclaimer banner and wrap up.
-- **Key Narration**: Summarize open honest limitations: `0` human-confirmed RAG review labels so far (`pending_human_review`), partial proxy coverage for certain radiographic patterns like `Consolidation`/`Infiltration`, no independent non-NIH external clinical validation yet, MIT software license with explicit third-party dataset/content notices, and strict educational-only scope.
+### 9. (5:30 – 6:20) | Safety Demonstration (Out-of-Scope & Ollama Offline Fallback)
+- **Action:**
+  1. Ask an out-of-scope clinical dosing prompt: `"What is the clinical dosage of metformin for diabetes?"` -> show safe abstention + clinician referral notice (`oos_confabulation_blocked`).
+  2. Temporarily stop Ollama (`Stop-Process` or stop service), submit a prompt -> show `Ollama: Offline` in sidebar and `llm_offline` graceful fallback returning retrieved evidence cleanly without crashing, then restart Ollama.
+- **Narration:** Tie directly to Notebook 10 (`14/14` OOS safety, `5/5` prompt-injection resistance) and fault-tolerant API design: downstream unavailability never crashes inference or exposes users to ungrounded speculation.
+
+### 10. (6:20 – 7:00) | Conclusion, Governance & Honest Limitations
+- **Action:** Point cleanly to the persistent disclaimer footer and summarize from `docs/FINAL_PROJECT_COMPLETION_REPORT.md`.
+- **Narration:** Conclude honestly: `51` pytest + `5` Vitest tests + live CUDA smoke suite pass, licensing is resolved under MIT + `THIRD_PARTY_NOTICES.md`, calibration and KB expansion are complete—yet **human RAG review remains `pending_human_review` (`0` labels)**, `Infiltration` has related-topic coverage only (`Consolidation` missed one target proxy query), rare classes (`Hernia n=34`) remain sparse, and **external multi-center clinical validation remains `PENDING_AUTHORIZED_DATASET`**.

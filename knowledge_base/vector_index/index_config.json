@@ -1,11 +1,11 @@
 {
   "embedding_model": "BAAI/bge-small-en-v1.5",
   "embedding_dimension": 384,
-  "number_of_vectors": 74,
+  "number_of_vectors": 227,
   "chunk_size_chars": 1200,
   "chunk_overlap_chars": 200,
   "normalization": "L2",
   "similarity_metric": "cosine_similarity",
   "index_type": "NumPy brute-force",
-  "built_at": "2026-12-14T17:56:44.543494+00:00"
+  "built_at": "2026-12-29T13:25:00.148638+00:00"
 }

@@ -40,7 +40,7 @@
 - [x] **DONE** — **Ollama retries, empty-content degradation & structured logging**: Added exponential retry backoff (`ollama_max_retries=2`, `ollama_retry_backoff_seconds=0.5`), moved malformed/empty JSON handling inside fallback try/except (`llm_offline` instead of 503 when fallback allowed), and added structured `event=...` logging across `app/main.py` and `app/services/answer_generator.py`.
 - [x] **DONE** — **`Grad-CAM++` support in explainability service & `/explain` endpoint**: Added `method="gradcam" | "gradcam++"` to `GradCAMExplainer` (`app/services/explainability.py`), `MedAgentPipeline` (`app/services/pipeline.py`), `/explain`, and `/analyze` (`hooks_cleaned=True` preserved via `finally`).
 - [x] **DONE** — **`POST /chat` endpoint**: Added `ChatRequest` (`question` or `query`) and `POST /chat` route in `app/main.py` alongside `/ask`; verified with `25 passed` pytest run.
-- [ ] **SKIPPED / HUMAN REVIEW REQUIRED** — **Expand knowledge base**: Notebook 10 documented coverage gaps (2/15 diseases). Expanding the corpus requires external web scraping, verifying third-party A.D.A.M./MedlinePlus reproduction terms, and rebuilding the vector index (which would alter the verified `(11, 384)` Notebook 10 baseline). Left untouched for explicit license & content selection by repository owner.
+- [x] **DONE (`v1 -> v2 -> v3` Completed in Master Phase 2)** — **Expand knowledge base**: Preserved `v1` (`11` chunks) & `v2` (`74` chunks) backups cleanly; expanded `knowledge_base/` to **`33` docs / `227` chunks** across `20` public-domain NLM MedlinePlus Health Topics, `2` NHLBI guides, `1` NCI PDQ summary, `7` pure `CC BY` PMC excerpts, `1` MIT `No Finding` note, and `2` retained legacy `/ency/` docs (with `--exclude-restricted` open build option). Documented all 15 class coverage tiers in [`KNOWLEDGE_BASE_COVERAGE.md`](KNOWLEDGE_BASE_COVERAGE.md).
 
 ---
 
@@ -69,8 +69,18 @@
 
 ---
 
-### Human Owner TODOs (Not Fakeable by Automation)
-1. **Manual Relevance & Grounding Confirmation**: Review and populate `human_confirmed_relevant` in `outputs/rag_quality/manual_relevance_review.csv` and `human_confirmed_grounding_label` in `outputs/rag_quality/grounding_review.csv`.
-2. **Knowledge Base Expansion & Copyright Review**: Select licensed clinical/patient-education sources (beyond the 2 MedlinePlus starter articles) and approve their terms of use before re-indexing.
-3. **Interactive Chrome Walkthrough & Demo Video Recording**: Record the 3–5 minute live demo video following `docs/DEMO_SCRIPT.md`.
-4. **License File Consolidation**: Populate root `LICENSE` after reconciling NIH ChestX-ray14, MedlinePlus, Llama 3.2, and FastEmbed dependency licenses.
+## 3. Master Pending-Work Completion Update (2026-12-29)
+
+All remaining software, evaluation infrastructure, documentation, and verification items from [`FINAL_PENDING_WORK_AUDIT.md`](FINAL_PENDING_WORK_AUDIT.md) are now **DONE**, as finalized in [`FINAL_PROJECT_COMPLETION_REPORT.md`](FINAL_PROJECT_COMPLETION_REPORT.md):
+
+- **Phase 1 (Human RAG Scoring & Validation):** `evaluation/human_rag_eval.py`, `--strict-validation`, [`HUMAN_RAG_REVIEW_GUIDE.md`](HUMAN_RAG_REVIEW_GUIDE.md), [`HUMAN_RAG_EVALUATION_RESULTS.md`](HUMAN_RAG_EVALUATION_RESULTS.md) -> verified `170` relevance / `190` grounding rows cleanly report **`pending_human_review`** (`0` labels, `total_issues: 0`).
+- **Phase 2 (Medical KB Expansion `33` Docs / `227` Chunks):** `scripts/fetch_kb_expansion_sources.py`, `knowledge_base/source_registry.csv` (`62` mappings), `--exclude-restricted` support, `kb_retrieval_comparison.json` (`recall@5 = 0.9091`, `MRR@5 = 0.8561`), [`KNOWLEDGE_BASE_COVERAGE.md`](KNOWLEDGE_BASE_COVERAGE.md).
+- **Phase 3 (Calibration & Robustness Docs):** Reproduced `scripts/run_calibration.py` (`Test Mean ECE: 0.3294 -> 0.0096`), added `score_type="raw_uncalibrated_sigmoid"` in API/UI, created [`CALIBRATION_AND_ROBUSTNESS.md`](CALIBRATION_AND_ROBUSTNESS.md).
+- **Phase 4 (External Validation Readiness):** Updated `evaluation/external_validation.py` (`validate_external_dataset_readiness`, `mimic_cxr`, blank handling) and created [`EXTERNAL_VALIDATION_GUIDE.md`](EXTERNAL_VALIDATION_GUIDE.md) (`PENDING_AUTHORIZED_DATASET`).
+- **Phase 5 & 6 (Licensing, Governance & Hardening):** Resolved root MIT [`LICENSE`](../LICENSE), [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md), [`DATA_GOVERNANCE.md`](DATA_GOVERNANCE.md), [`MODEL_AND_CONTENT_LICENSES.md`](MODEL_AND_CONTENT_LICENSES.md); hardened basename privacy logging (`Path(image_path).name`), removed legacy 2-topic prompt cap (`answer_generator.py`), updated [`RELEASE_READINESS.md`](RELEASE_READINESS.md).
+- **Phase 7 & 8 (Final Regression & Documentation):** **`51 passed`** (`pytest -v tests`), **`5 passed`** (`Vitest` + `vite build`), `check_setup.py` **`ok`**, `smoke_test.py --require-ollama` **`PASS` (`103.27s`)** recorded in [`FINAL_TEST_RESULTS.md`](FINAL_TEST_RESULTS.md) & [`FINAL_PROJECT_COMPLETION_REPORT.md`](FINAL_PROJECT_COMPLETION_REPORT.md).
+
+### Remaining Human Owner TODOs (Not Automatable / Never Fabricated)
+1. **Manual Relevance & Grounding Confirmation (`evaluation/human_review/`):** Review and populate `reviewer_relevance_label` in `evaluation/human_review/relevance_review_v1.csv` (`170` rows) and `human_support_label` in `evaluation/human_review/grounding_review_v1.csv` (`190` rows), then run `python scripts/evaluate_human_rag.py --strict-validation`.
+2. **Demo Video Recording (`docs/DEMO_SCRIPT.md`):** Record the 5–8 minute live 10-part demonstration against `http://127.0.0.1:5173/`.
+3. **Authorized External Multi-Center Validation (Optional Future Milestone):** Obtain authorized DUA access (`CheXpert`, `MIMIC-CXR`, `VinDr-CXR`, or `PadChest`) and evaluate frozen checkpoints using `evaluation/external_validation.py`.

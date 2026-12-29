@@ -1,26 +1,27 @@
 # MedAgent Release-Readiness & Hardening Checklist (Phase 6)
 
-**Verification Date:** 2026-12-14  
-**Scope:** Backend (`app/`), Frontend (`frontend/`), Local Inference & Guardrails, Fresh-Clone Reproducibility.
+**Verification Date:** 2026-12-29  
+**Scope:** Backend (`app/`), Frontend (`frontend/`), Guardrails & Privacy Logging, Calibration & Attribution Separation, Fresh-Clone Reproducibility.
 
 ---
 
-## 1. Functional, Clinical-Safety, and Robustness Verification Matrix
+## 1. Functional, Clinical-Safety, Privacy, and Robustness Verification Matrix
 
 | Verification Item | Verified Behavior & Code Evidence | Automated / Manual Status |
 |---|---|---|
-| **Uncalibrated vs. calibrated scores explicitly labeled & separated** | `app/services/classifier.py` preserves raw uncalibrated sigmoid `probability` (`score_type="raw_uncalibrated_sigmoid"`) and baseline thresholds (`optimal_thresholds.json`), reporting validation-fitted Platt `calibrated_probability`, `calibrated_threshold`, and `calibrated_positive` separately; `PredictionsPanel.jsx` displays `Raw Score (Uncalibrated)` vs. `Calibrated (Val Platt)` columns | **PASS** (`tests/test_api.py`, `frontend/src/__tests__/App.test.jsx`) |
-| **Grad-CAM explicitly described as coarse attribution** | `app/config.py` (`GRADCAM_DISCLAIMER`), `app/services/explainability.py`, `GradCamPanel.jsx`, and `ChatMessage.jsx` all display non-segmentation / coarse attribution disclaimers | **PASS** (`pytest`, `vitest`) |
-| **Evidence sources visually & structurally separated from generated LLM text** | `MedAgentPipeline.analyze()` and `ChatMessage.jsx` isolate `model_predictions`, `explainability`, `retrieved_evidence`, and `generated_answer` into independent API fields and collapsible UI sections | **PASS** (`tests/test_pipeline_and_generation.py`, `App.test.jsx`) |
-| **Unsupported / out-of-scope queries abstain safely** | Prompt templates, low-similarity checks, and `oos_confabulation_blocked` guardrails return `insufficient_evidence` + clinician warning | **PASS** (`tests/test_api.py`, `smoke_test.py`) |
-| **LLM offline / timeout fallback mode works** | `GroundedAnswerGenerator.generate_answer(..., allow_offline_fallback=True)` returns `status="llm_offline"`, retrieved source passages, and explicit notice | **PASS** (`tests/test_pipeline_and_generation.py`, `App.test.jsx`) |
-| **Missing vector index mode degrades safely** | `MedAgentPipeline.__init__` catches `IndexNotFoundError` and falls back to `load_on_init=False`; `GET /health` returns `status="degraded"`, `retriever_loaded=false`; `/predict` returns `200`; `/analyze` completes vision + Grad-CAM with warning; `/retrieve` returns `503 IndexNotFoundError` | **PASS** (`tests/test_api.py::test_9_missing_index_mode_and_calibration_separation`) |
-| **Corrupted / unsupported / oversized uploads rejected cleanly** | Magic-byte header check + PIL verify + dimension bounds reject bad payloads (`400`/`415`); streaming size cap (`MEDAGENT_MAX_UPLOAD_MB=15`) aborts oversized files (`413`) | **PASS** (`tests/test_api.py`, `frontend/src/utils/fileValidation.js`, `smoke_test.py`) |
-| **Temporary uploads deleted cleanly** | `_save_validated_upload` uses random `uuid4` temp filenames cleaned up via `finally` blocks and startup/shutdown lifespan hooks | **PASS** (asserted `_assert_no_temp_uploads` across every API test & `smoke_test.py`) |
-| **No sensitive image data written to logs** | HTTP middleware logs only `method`, `path`, `status`, and `latency_ms`; internal UUID upload paths stripped from JSON responses | **PASS** (`app/main.py`) |
-| **Frontend gracefully handles backend outage** | When `/health` is unreachable, banner & composer clearly display `API: Offline` / error banner while keeping existing UI interactive without crashing | **PASS** (`App.jsx`, `ChatSidebar.jsx`) |
-| **Desktop & mobile responsive layout + keyboard/a11y contrast** | Responsive sidebar collapse drawer on `< 960px`, skip/ARIA landmark labels (`role="log"`, `role="tablist"`, `aria-expanded`, high-contrast `#f4f7fb` / `#0d1117` palette) | **PASS** (`frontend/src/styles.css`, `vitest`, headless browser QA) |
-| **Zero database or unnecessary auth complexity** | Stateless inference + React state/local session history without unrequested SQL/user auth overhead | **PASS** (`app/main.py`) |
+| **Uncalibrated vs. calibrated scores explicitly labeled & separated** | `app/services/classifier.py` preserves raw uncalibrated sigmoid `probability` (`score_type="raw_uncalibrated_sigmoid"`) and baseline thresholds (`optimal_thresholds.json`), reporting validation-fitted Platt `calibrated_probability`, `calibrated_threshold`, and `calibrated_positive` separately; `ExplainResponse` also sets `score_type="raw_uncalibrated_sigmoid"`; `PredictionsPanel.jsx`, `IntegratedReportPanel.jsx`, and `GradCamPanel.jsx` clearly label raw vs. `Calibrated (Val Platt)` scores | **PASS** (`tests/test_api.py`, `tests/test_calibration.py`, `frontend/src/__tests__/App.test.jsx`) |
+| **Grad-CAM explicitly described as coarse attribution** | `app/config.py` (`GRADCAM_DISCLAIMER`), `app/services/explainability.py`, `GradCamPanel.jsx`, and `ChatMessage.jsx` display coarse gradient attribution / non-segmentation disclaimers | **PASS** (`pytest`, `vitest`) |
+| **Evidence sources visually & structurally separated from generated LLM text** | `MedAgentPipeline.analyze()` and `ChatMessage.jsx` isolate `model_predictions`, `explainability`, `retrieved_evidence`, and `generated_answer` into separate API keys and tabbed/collapsible UI sections; `[S#]` links highlight matching source cards with clickable upstream URLs | **PASS** (`tests/test_pipeline_and_generation.py`, `App.test.jsx`) |
+| **Expanded KB prompt alignment & prompt-injection defense** | `app/services/answer_generator.py` (`SYSTEM_PROMPT`) removed the obsolete 2-topic starter restriction, wraps evidence inside `<untrusted_evidence>`, neutralizes injection lines (`sanitize_passage_text`), validates/strips unknown `[S#]` tags, and enforces topic-overlap + clinical footer guardrails | **PASS** (`tests/test_pipeline_and_generation.py`, `test_10_logging_privacy...`) |
+| **Unsupported / out-of-scope queries abstain safely** | Empty evidence, low/mismatched term overlap, and `oos_confabulation_blocked` guardrails return `insufficient_evidence` + clinician referral notice | **PASS** (`tests/test_api.py`, `tests/test_pipeline_and_generation.py`) |
+| **LLM offline / timeout fallback mode works** | `GroundedAnswerGenerator.generate_answer(..., allow_offline_fallback=True)` retries transient failures and falls back safely to `status="llm_offline"`, returning retrieved passages cleanly | **PASS** (`tests/test_pipeline_and_generation.py`, `App.test.jsx`) |
+| **Missing vector index mode degrades safely** | `MedAgentPipeline.__init__` catches `IndexNotFoundError`; `/health` reports `status="degraded"`, `/predict` returns `200`, `/analyze` returns vision + Grad-CAM + warning, `/retrieve` returns `503 IndexNotFoundError` | **PASS** (`tests/test_api.py::test_9_missing_index_mode_and_calibration_separation`) |
+| **Corrupted / unsupported / oversized uploads rejected cleanly** | Magic-byte header check, MIME/extension validation (`415`), PIL verify & bounds (`400`), and streaming size limit (`413`, `15 MB`) prevent `500` errors on bad uploads | **PASS** (`tests/test_api.py`, `frontend/src/utils/fileValidation.js`) |
+| **Temporary uploads deleted cleanly** | `_save_validated_upload` uses random `uuid4` temp filenames cleaned up inside `finally` blocks and startup/shutdown lifespan hooks | **PASS** (`_assert_no_temp_uploads` across all API tests) |
+| **Privacy & logging hygiene (no PII or temp paths in logs)** | Middleware logs only `method`, `path`, `status`, and `latency_ms`; `classifier.py` keeps only filename basenames internally; verified via `test_10_logging_privacy_no_phi_or_temp_paths_and_prompt_scope` that PHI-like upload filenames and temp dirs never appear in logs | **PASS** (`tests/test_api.py`) |
+| **Frontend handles backend errors & outage gracefully** | Unreachable `/health` displays `API: Offline` alert banner cleanly without crashing React tree; HTTP `400`/`413`/`415`/`503` surface structured error alerts | **PASS** (`App.jsx`, `frontend/src/__tests__/App.test.jsx`) |
+| **Desktop & mobile responsive layout + keyboard/a11y contrast** | Responsive sidebar collapse drawer (`@media (max-width: 960px)` & `900px`), `:focus-visible` outlines, `.sr-only` labels, ARIA `tablist`/`tab`/`log`/`status` roles, high-contrast dark theme | **PASS** (`frontend/src/styles.css`, `vitest`) |
+| **Zero unnecessary DB or auth complexity** | Stateless inference + React state/local session history without unrequested SQL/user auth overhead | **PASS** (`app/main.py`) |
 
 ---
 
@@ -39,16 +40,17 @@ Verified steps to configure and run MedAgent from a fresh `git clone https://git
    npm ci
    cd ..
    ```
-3. **Place/acquire non-Git runtime assets (see `docs/DATA_GOVERNANCE.md`):**
+3. **Place/acquire non-Git runtime assets (see [`docs/DATA_GOVERNANCE.md`](file:///c:/Users/HP/MED-AGENT/docs/DATA_GOVERNANCE.md)):**
    - Trained DenseNet121 checkpoint: `models/checkpoints/best_model.pth`
    - Processed config/thresholds (already tracked): `data/processed/disease_classes.json`, `outputs/evaluation/optimal_thresholds.json`
-   - Knowledge index (already tracked or regenerable without notebooks):
+   - Knowledge index (reproducible cleanly without legacy restricted `/ency/` files):
      ```powershell
      python scripts/fetch_nlm_health_topics.py
-     python scripts/rebuild_knowledge_index.py
+     python scripts/fetch_kb_expansion_sources.py
+     python scripts/rebuild_knowledge_index.py --exclude-restricted
      ```
    - Optional Ollama LLM for text synthesis: `ollama pull llama3.2:3b` (backend degrades cleanly when offline)
-4. **Validate environment Readiness:**
+4. **Validate environment readiness:**
    ```powershell
    python scripts/check_setup.py --allow-ollama-offline
    ```
@@ -62,4 +64,4 @@ Verified steps to configure and run MedAgent from a fresh `git clone https://git
    powershell -ExecutionPolicy Bypass -File scripts/run_backend.ps1
    powershell -ExecutionPolicy Bypass -File scripts/run_frontend.ps1
    ```
-   *(Optional validation: `python scripts/smoke_test.py --require-ollama`)*
+   *(Optional live check with Ollama running: `python scripts/smoke_test.py --require-ollama`)*

@@ -115,12 +115,49 @@ def test_metadata_embedding_parity_and_norm_failures() -> None:
 def test_project_source_registry_and_active_index_integrity() -> None:
     if DEFAULT_REGISTRY_CSV.exists():
         reg_rows = load_source_registry(DEFAULT_REGISTRY_CSV)
-        assert len(reg_rows) >= 15
+        assert len(reg_rows) >= 40
         assert all(r.get("source_url", "").startswith("https://") for r in reg_rows)
+        assert all((r.get("coverage_role") or "").strip() in {
+            "direct",
+            "related",
+            "non_disease_explanation",
+            "restricted_legacy",
+        } for r in reg_rows)
+        pmc_rows = [r for r in reg_rows if r.get("source_id", "").startswith("PMC-CCBY")]
+        assert len(pmc_rows) >= 7
+        for row in pmc_rows:
+            perm = (row.get("permission_status") or "").lower()
+            assert "cc_by_" in perm
+            assert "_nc_" not in perm and "_nd_" not in perm
 
     emb = np.load(DEFAULT_INDEX_DIR / "medical_embeddings.npy")
     meta = json.loads((DEFAULT_INDEX_DIR / "medical_chunk_metadata.json").read_text(encoding="utf-8"))
     cfg = json.loads((DEFAULT_INDEX_DIR / "index_config.json").read_text(encoding="utf-8"))
-    assert len(meta) == emb.shape[0]
-    assert emb.shape[1] == cfg["embedding_dimension"]
-    assert np.all(np.isfinite(emb))
+    val = validate_index_integrity(emb, meta, cfg)
+    assert val["valid"] is True
+    assert emb.shape[0] >= 200
+    assert emb.shape[1] == 384
+
+    backups_root = DEFAULT_INDEX_DIR.parent / "backups"
+    for snap in ("vector_index_baseline", "vector_index_v2_74chunks", "vector_index_v3_expanded"):
+        snap_dir = backups_root / snap
+        assert (snap_dir / "medical_embeddings.npy").is_file()
+        assert (snap_dir / "medical_chunk_metadata.json").is_file()
+        assert (snap_dir / "index_config.json").is_file()
+
+
+def test_license_guard_and_coverage_helper_functions(tmp_path: Path) -> None:
+    from scripts.fetch_kb_expansion_sources import verify_pure_cc_by
+    from scripts.evaluate_kb_retrieval import _is_approved_open_source
+
+    assert verify_pure_cc_by("https://creativecommons.org/licenses/by/4.0/", "") == "CC BY 4.0"
+    assert verify_pure_cc_by("http://creativecommons.org/licenses/by/2.0/", "") == "CC BY 2.0"
+    with pytest.raises(ValueError, match="Rejected restricted"):
+        verify_pure_cc_by("http://creativecommons.org/licenses/by-nc-nd/4.0/", "CC BY-NC-ND")
+    with pytest.raises(ValueError, match="Rejected restricted"):
+        verify_pure_cc_by("https://creativecommons.org/licenses/by-nc/4.0/", "")
+
+    assert _is_approved_open_source("public_domain_us_gov_nlm_with_attribution") is True
+    assert _is_approved_open_source("cc_by_4_0_open_access_with_attribution") is True
+    assert _is_approved_open_source("restricted_third_party_adam_do_not_redistribute") is False
+    assert _is_approved_open_source("cc_by_nc_nd_4_0") is False

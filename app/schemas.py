@@ -50,6 +50,7 @@ class ExplainResponse(BaseModel):
     class_index: int
     probability: float
     threshold: float
+    score_type: str = "raw_uncalibrated_sigmoid"
     heatmap_shape: list[int]
     heatmap_stats: dict[str, float]
     overlay_base64: str

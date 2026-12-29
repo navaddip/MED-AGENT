@@ -231,6 +231,7 @@ describe("MedAgent ChatGPT-Style Interface", () => {
     expect(screen.getByText(/Zero matching passages/i)).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /15-Class Classifier Scores \(sample_xray\.png\)/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /Grad-CAM Feature Attribution \(Atelectasis\)/i })).toBeInTheDocument();
+    expect(screen.getByText(/Raw uncalibrated score:/i)).toBeInTheDocument();
   });
 
   it("handles HTTP 400 error alerts, Grad-CAM -> Grad-CAM++ toggle inside chat turn, and OOS /chat refusal", async () => {

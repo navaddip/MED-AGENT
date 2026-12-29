@@ -96,8 +96,8 @@ export default function GradCamPanel({
               {explainData.method || "Grad-CAM"} Feature Attribution ({explainData.target_class})
             </h2>
             <p className="muted-text">
-              Target layer: <code>{explainData.target_layer}</code> · Class index #{explainData.class_index} · Model
-              score: <strong>{(explainData.probability * 100).toFixed(2)}%</strong> (val threshold{" "}
+              Target layer: <code>{explainData.target_layer}</code> · Class index #{explainData.class_index} · Raw
+              uncalibrated score: <strong>{(explainData.probability * 100).toFixed(2)}%</strong> (val threshold{" "}
               {explainData.threshold.toFixed(4)})
             </p>
           </div>

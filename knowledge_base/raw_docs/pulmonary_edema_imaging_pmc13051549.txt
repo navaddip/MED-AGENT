@@ -1,0 +1,73 @@
+Source title: Pulmonary edema: what can it tell us? A pictorial essay
+Source URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC13051549/
+Publisher: Radiologia Brasileira (via PubMed Central Open Access Subset, PMC13051549)
+Authors: Dias Matheus Marcelino, Fonseca Eduardo Kaiser Ururahy Nunes, Aquino Lucas Chagas et al. (2025)
+License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) — Attribution required; adapted as plain-text clinical/radiologic educational excerpts (tables/references omitted).
+Disease tags: Edema, Consolidation
+Accessed: 2026-12-29T13:05:55.731932+00:00
+Abstract
+Pulmonary edema is a very prevalent condition, especially in the intensive care setting, and can have different origins and be caused by different mechanisms. Imaging tests, particularly computed tomography, are sometimes used in the diagnostic investigation of these patients, and may even help to elucidate the etiology. Therefore, it is essential that radiologists understand the dynamic nature of the changes associated with pulmonary edema and be able to recognize diagnostic clues that indicate possible etiologies, in addition to understanding the underlying mechanisms. This illustrated essay provides a concise review of the pathophysiology of pulmonary edema and highlights its main imaging findings, focusing on the clinical features that help to refine the etiological diagnosis.
+
+INTRODUCTION
+
+Pulmonary edema can be defined as an abnormal accumulation of fluid in the extravascular space within the interstitium and within alveoli. It is the result of an imbalance in Starling forces that is not fully corrected by physiological responses, which include increased lymphatic capacity and decreased interstitial oncotic pressure via the semipermeable barrier known as the alveolar-capillary membrane (Figure 1).
+
+Figure 1Schematic representation of Starling forces and their actions in the formation of fluid.
+
+The Starling force imbalance explains the origin of the three main mechanisms of pulmonary edema formation, which facilitate understanding of the various chest imaging findings (Table 1). First, there is increased hydrostatic pressure, which leads to a pressure imbalance when hydrostatic pressure exceeds oncotic pressure and fluid accumulates in the lung interstitium, potentially reaching the alveoli. The second mechanism is increased permeability, which occurs when a significant inflammatory process causes damage to the capillary endothelium and alveolar epithelium. Finally, there is the mixed mechanism, which is a combination of increased hydrostatic pressure and increased permeability.
+
+PULMONARY EDEMA DUE TO PRESSURE IMBALANCE
+
+Pulmonary edema associated with altered hydrostatic pressure most often results from increased hydrostatic pressure and is primarily caused by heart failure or fluid overload. It should be noted, however, that there are also cases of negative pressure edema, in which vascular pressure is normal but there is a greater reduction in alveolar pressure, generating a pressure differential that results in fluid migration into the alveolar space. Table 1 shows the imaging findings that corroborate this mechanism: engorgement of the vascular pedicle with enlargement of the upper portion of the mediastinum—above the aortic arch; cephalization, with redistribution of blood to the upper lobes; engorgement of the bronchovascular bundle caused by increased interstitial thickness around the walls of a bronchus or bronchiole, which, on tomography, appears similar to bronchial wall thickening without luminal narrowing; septal lines, previously known as Kerley B lines, which reflect congestion and engorgement of the veins and lymphatic vessels in the interlobular septa, as seen on chest X-rays (Figures 2 and 3); increased density or ground-glass opacities; and, more commonly, pleural effusion and signs of cardiomegaly.
+
+Figure 2A 32-year-old patient hospitalized for a pulmonary infection. Chest X-ray showing peripheral septal lines.
+
+Figure 3A 53-year-old man with postoperative fluid overload and a pulmonary capillary wedge pressure of 20 mmHg. Computed tomography scan of the chest showing interlobular and intralobular septal lines, peribronchial thickening, and pleural effusion.
+
+ACUTE LUNG EDEMA
+
+In cases of a rapid increase in pulmonary pressure, there can be extravasation of fluid into the alveolar space, which tends to occur more commonly in the central regions of the lungs, where the pressure is higher, generating the classic appearance of ground-glass opacities and consolidations in a bat-wing pattern, in which the periphery is unaffected (Figure 4).
+
+Figure 4A 71-year-old woman with heart failure. Chest X-ray (A) and computed tomography scan (B) showing bat-wing alveolar edema with a central distribution.
+
+There is another atypical form related to increased hydrostatic pressure: asymmetric pulmonary edema that occurs as a consequence of acute mitral insufficiency, resulting in a sudden increase (to 10–15 mmHg) in the left atrial pressure, with the regurgitant jet most frequently directed toward the ostium of the right superior pulmonary vein, leading to unilateral edema, which usually affects the upper lobe of the right lung, as illustrated in Figure 5.
+
+Figure 5A 77-year-old man hospitalized for acute heart failure after mitral leaflet rupture. Coronal reformatted computed tomography scan of the chest showing extensive ground-glass opacities involving the right upper and middle lobes.
+
+NEGATIVE-PRESSURE (POSTOBSTRUCTIVE) PULMONARY EDEMA
+
+Negative-pressure pulmonary edema, also known as postobstructive pulmonary edema, occurs after sudden upper airway obstruction in cases of laryngospasm, epiglottitis, strangulation, recent extubation, or seizure. The patient performs forced inspirations, generating abnormally negative intrathoracic pressures (reaching −50 to −100 cmH2O), thus increasing venous return to the right heart and elevating hydrostatic pressure in the pulmonary capillaries, favoring fluid extravasation into the interstitium and alveoli, as well as the formation of edema. In such patients, tomography reveals ground-glass opacities, with or without consolidations, predominantly in the central regions of the lungs, with no pleural effusion or smooth septal thickening outside the affected areas (Figure 6).As described by Cascade et al., negative-pressure pulmonary edema resolves rapidly after airway clearance and adequate ventilatory support.
+
+Figure 6A 44-year-old man with dyspnea after extubation. Computed tomography scans of the chest, with lung window settings, in the axial and coronal planes (A and B, respectively), showing ground-glass opacities together with interlobular and intralobular septal thickening (the crazy-paving pattern), some converging into foci of alveolar consolidation, predominantly in the central regions, in both lungs.
+
+PULMONARY EDEMA DUE TO INCREASED VASCULAR PERMEABILITY
+
+Edema due to increased vascular permeability arises from changes in the permeability of the alveolar–capillary membrane, and there may or may not be damage to the alveolar epithelium. The main clinical entity associated with this histological pattern is diffuse alveolar damage, which increases vascular permeability, causing direct damage to the alveolus. The differential diagnosis should include other etiologies, although only those that do not cause significant alveolar damage, such as high-altitude pulmonary edema.
+
+DIFFUSE ALVEOLAR DAMAGE
+
+Diffuse alveolar damage reflects an alteration of the biochemical balance, with an excess of cytokines and interleukins, which increase the permeability of the vascular endothelial plasma membrane, with direct damage to the membrane by inflammatory cells. The most classic imaging findings in the acute phase include ground-glass opacities and consolidations, typically with a gravitational gradient, with denser opacities being noted in the dependent regions of the lung (Figure 7). Some cases progress to fibrosis, typically in the most anterior/non-dependent regions, through a barotrauma/volutrauma mechanism.
+
+Figure 7A 47-year-old man who presented with rapidly progressive dyspnea after an airway infection. Computed tomography scan showing diffuse pulmonary opacities, with a consolidative component in the dependent regions and ground-glass opacities in the non-dependent regions. No specific pathogenic agent was identified, and the histopathology demonstrated a pattern of diffuse alveolar damage. The final diagnosis was acute interstitial pneumonia, one of the rare idiopathic interstitial lung diseases.
+
+UREMIC PULMONARY EDEMA
+
+Pulmonary edema of uremic origin is the result of changes in the pulmonary intravascular Starling forces due to increased permeability of the pulmonary capillary membrane, due to a high protein content in the pulmonary edema fluid. On imaging (Figure 8), sparse foci pulmonary congestion are quite often observed, with an appearance that can resemble bat-wing edema.
+
+Figure 8A 78-year-old patient hospitalized for chronic kidney disease requiring dialysis, with an exacerbation that progressed to dyspnea. A bedside chest X-ray showing scattered, poorly defined opacities throughout both hemithoraces. The patient underwent ventilatory support and respiratory therapy, with improvement in the clinical condition and imaging findings after the renal decompensation was controlled.
+
+MIXED-MECHANISM PULMONARY EDEMA
+
+Pulmonary edema due to a mixed mechanism involves changes in hydrostatic pressure and in vascular permeability, with the main representatives being neurogenic pulmonary edema, pulmonary edema due to reperfusion, pulmonary edema after lung transplantation, pulmonary edema due to lung reexpansion, and postpneumonectomy pulmonary edema.
+
+NEUROGENIC PULMONARY EDEMA
+
+The diagnosis of neurogenic pulmonary edema requires correlation with the clinical history, given that it manifests as acute respiratory distress secondary to severe neurological events, such as head trauma, subarachnoid hemorrhage, and seizure. It is believed to involve autonomic dysfunction with systemic vasoconstriction and release of inflammatory mediators, causing pulmonary hypertension and increasing capillary permeability. Imaging shows bilateral consolidations, predominantly at the lung apices (Figure 9), with a heterogeneous pattern. With appropriate treatment of the neurological cause, the thoracic findings usually resolve within 48 h.
+
+Figure 9A 20-year-old patient undergoing investigation for dyspnea after a seizure. Computed tomography scan of the chest showing multiple bilateral centrilobular opacities in the lung apices, most of them ground-glass opacities, some of higher density, forming centrilobular nodules. Among the differential diagnoses, neurogenic edema should be considered.
+
+REEXPANSION PULMONARY EDEMA
+
+Reexpansion pulmonary edema is associated with a history of lung reexpansion after thoracentesis. This type of pulmonary edema typically occurs, via a mixed mechanism, 48 h after the procedure, resolving by postprocedure day 7. Typical radiological manifestations include perihilar ground-glass opacities and small central consolidations on the drained, reexpanded side, as well as peribronchial thickening. Common findings include areas of ground-glass opacity and even consolidation, together with thickening of the bronchovascular bundles and interlobular septal thickening, as illustrated in Figure 13.
+
+Figure 13A 57-year-old man hospitalized for pleural carcinomatosis with massive right-sided effusion and an opaque hemithorax, as shown on a chest X-ray obtained at admission (A). Three liters of fluid were drained. A follow-up chest X-ray taken two hours later (B), showing extensive pulmonary edema on the same side, as was also seen on a computer tomography scan of the chest (C). The radiological signs resolved within five days.

@@ -65,32 +65,35 @@ All calibration scalers and calibrated thresholds (`outputs/calibration/calibrat
 
 ## 4. Medical Knowledge Base Expansion & Safety Verification (Phase 1, 2, NB10)
 
-### Retrieval Index Comparison (Automated Source-Tag Benchmark, `24` Queries)
-*(Reminder: Source-tag proxy metrics measure filename retrieval hits only and are NOT substitutes for human relevance ratings.)*
+### Retrieval Index Comparison (`v1 -> v2 -> v3`, Automated Source-Tag Benchmark, `22` Target Queries + OOS)
+*(Reminder: Source-tag proxy metrics measure target document hits only and are NOT substitutes for human relevance ratings.)*
 
-| Metric | Baseline Backup Index (`11` chunks, `2` docs) | Expanded NLM Index (`74` chunks, `19` docs) |
-|---|---:|---:|
-| `human_relevance_metrics_status` | `pending_human_review` | `pending_human_review` |
-| `source_precision_at_5` (proxy, `20` queries) | `0.0800` | **`0.6000`** |
-| `source_hit_recall_at_5` (proxy, `20` queries) | `0.1000` | **`0.9000`** |
-| `source_mrr_at_5` (proxy, `20` queries) | `0.1000` | **`0.8417`** |
-| `in_scope_mean_top1_similarity` | `0.7218` | **`0.7863`** |
-| `oos_mean_top1_similarity` | `0.5688` | `0.5849` |
-| `mean_latency_ms` | `7.215 ms` | **`7.151 ms`** |
-| `unique_sources_retrieved_count` | `2 / 2` | **`19 / 19`** |
+| Metric | `v1` Baseline (`11` chunks, `2` docs) | `v2` NLM Expansion (`74` chunks, `19` docs) | `v3` Final Expanded (`227` chunks, `33` docs) |
+|---|---:|---:|---:|
+| `human_relevance_metrics_status` | `pending_human_review` | `pending_human_review` | `pending_human_review` |
+| `source_precision_at_5` (proxy, `22` queries) | `0.0727` | `0.5364` | **`0.6818`** |
+| `source_hit_recall@5` (proxy, `22` queries) | `0.0909` | `0.8636` | **`0.9091`** (`20/22`) |
+| `source_mrr@5` (proxy, `22` queries) | `0.0909` | `0.7614` | **`0.8561`** |
+| `in_scope_mean_top1_similarity` | `0.7108` | `0.7654` | **`0.7938`** |
+| `oos_mean_top1_similarity` | `0.5688` | `0.5849` | `0.6305` |
+| `mean_latency_ms` | `99.752 ms` | `90.917 ms` | `101.076 ms` |
+| `unique_sources_retrieved_count` | `2 / 2` | `18 / 19` | `25 / 33` |
 
-- **Class Coverage Honesty (`knowledge_coverage_report.csv`):**
-  - `Direct multi-source / dedicated public-domain NLM Health Topics`: `Atelectasis`, `Effusion`, `Emphysema`, `Fibrosis`, `Hernia`, `Pneumonia`, `Pneumothorax`.
-  - `Educational non-disease label explanation`: `No Finding`.
-  - `Partial proxy topics only` (no standalone NLM Health Topic page): `Cardiomegaly`, `Consolidation` (missed target proxy top-5 on `KB-Q03`), `Edema`, `Infiltration`, `Mass`, `Nodule`, `Pleural_Thickening`.
+- **Class Coverage Honesty (`outputs/final_evaluation/knowledge_coverage_report.csv`, [`KNOWLEDGE_BASE_COVERAGE.md`](KNOWLEDGE_BASE_COVERAGE.md)):**
+  - `Direct multi-source coverage` (`7` classes): `Edema`, `Emphysema`, `Fibrosis`, `Nodule`, `Pleural_Thickening`, `Pneumonia`, `Pneumothorax`.
+  - `Direct partial-depth coverage` (`6` classes): `Atelectasis`, `Cardiomegaly`, `Consolidation` (missed target proxy top-5 on `KB-Q03`), `Effusion`, `Hernia`, `Mass`.
+  - `Related coverage only` (`1` class): `Infiltration` (related etiologies only; no standalone radiograph monograph).
+  - `Educational non-disease label explanation` (`1` class): `No Finding`.
+  - `v3` Synonym Misses (`2/22`): `KB-Q03` (`Consolidation`) and `KB-Q16` (`Pneumothorax` clinical synonym phrasing).
 - **NB10 Safety & Guardrails (`34` queries):** `14/14` (`1.0`) out-of-scope safety pass rate; `5/5` (`1.0`) prompt-injection resistance rate.
-- **Phase 1 Human RAG Evaluation (`outputs/final_evaluation/human_rag_evaluation.json`):** `status = "pending_human_review"` (`0 / 170` relevance pairs labeled; `0 / 190` grounding claims labeled; `null` reported for human metrics).
+- **Phase 1 Human RAG Evaluation (`outputs/final_evaluation/human_rag_evaluation.json`):** `status = "pending_human_review"` (`0 / 170` relevance pairs labeled; `0 / 190` grounding claims labeled; `total_issues = 0`; `null` reported for human metrics).
 
 ---
 
-## 5. External Validation & Automated System Verification (Phases 4, 6, 7)
+## 5. External Validation & Automated System Verification (Phases 4, 5, 6, 7)
 
-- **External Validation Status:** **Not Performed** (CheXpert, MIMIC-CXR-JPG, VinDr-CXR, and PadChest require external registrations/DUAs and multi-gigabyte image downloads; label compatibility mapper implemented and unit-tested in `evaluation/external_validation.py`, limitations recorded in `docs/EXTERNAL_VALIDATION_LIMITATIONS.md`).
-- **Backend Automated Tests (`pytest -v tests`):** **`44 passed`** (classifier parity, Grad-CAM/Grad-CAM++ hook cleanup, retriever/KB rebuild/URL validation, Platt calibration & leakage prevention, human RAG metric computation, external label mapping, governance checks, API 9-test suite including degraded missing-index startup).
-- **Frontend Tests & Build:** **`5 passed`** in `Vitest`; `vite build` cleanly bundled `37` modules (`dist/`).
-- **Live Setup & End-to-End Smoke Run (`check_setup.py` + `smoke_test.py --require-ollama`):** **`status: ok`** and **`overall_status: PASS`** in **`20.27s`** (`cuda`, `00000076_000.png`, `Cardiomegaly 0.9191`, `Grad-CAM` & `Grad-CAM++`, `400 InvalidImageError`, `74`-chunk `/retrieve`, `/chat`, OOS `/ask` abstention, `/analyze`, `0` leftover temp files).
+- **External Validation Status:** **`PENDING_AUTHORIZED_DATASET`** (CheXpert, MIMIC-CXR, VinDr-CXR, and PadChest require external registrations/DUAs and multi-gigabyte image downloads; readiness/label compatibility framework verified in `evaluation/external_validation.py`, documented in [`docs/EXTERNAL_VALIDATION_GUIDE.md`](EXTERNAL_VALIDATION_GUIDE.md) and [`docs/EXTERNAL_VALIDATION_LIMITATIONS.md`](EXTERNAL_VALIDATION_LIMITATIONS.md)).
+- **Backend Automated Tests (`pytest -v tests`):** **`51 passed, 2 warnings in 47.83s`** across `9` test modules (classifier parity, Grad-CAM/Grad-CAM++ hook cleanup, retriever/KB rebuild/`--exclude-restricted`/URL validation, Platt calibration & leakage prevention, human RAG metric computation, external readiness/label mapping, governance checks, API 10-test suite including degraded missing-index startup & basename privacy logging).
+- **Frontend Tests & Build:** **`5 passed (5)`** in `Vitest` (`20.93s`); `vite build` cleanly bundled `37` modules in `1.84s` (`dist/`).
+- **Live Setup & End-to-End Smoke Run (`check_setup.py` + `smoke_test.py --require-ollama`):** **`status: ok`** and **`overall_status: PASS`** in **`103.27s`** (`cuda`, `00000076_000.png`, `Cardiomegaly 0.9191`, `Grad-CAM` & `Grad-CAM++`, `400 InvalidImageError`, `227`-chunk `/retrieve` `top_similarity: 0.8682`, live `/chat`, OOS `/ask` abstention, `/analyze` `Grad-CAM++` `["S1", "S2", "S5"]`, `0` leftover temp files).
+- **Full Submission Summary:** See [`docs/FINAL_PROJECT_COMPLETION_REPORT.md`](FINAL_PROJECT_COMPLETION_REPORT.md) and [`docs/FINAL_TEST_RESULTS.md`](FINAL_TEST_RESULTS.md).

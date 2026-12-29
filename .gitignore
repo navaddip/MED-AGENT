@@ -67,6 +67,16 @@ logs/
 
 # Outputs
 outputs/
+outputs/calibration_repro_check/
+
+# Local versioned KB snapshots (reproducible via scripts/)
+knowledge_base/backups/vector_index_v2_74chunks/
+knowledge_base/backups/vector_index_v3_expanded/
+
+# Restricted legacy third-party A.D.A.M. /ency/ material (do not commit new copies;
+# note: previously tracked starter files require `git rm --cached` before public release)
+knowledge_base/raw_docs/*_medlineplus.txt
+
 
 
 # -----------------------------

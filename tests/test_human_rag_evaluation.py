@@ -177,3 +177,59 @@ def test_export_scripts_leave_human_columns_blank_on_real_outputs(tmp_path: Path
     assert all(r["human_support_label"] == "" for r in grd_rows)
     cited_rows = [r for r in grd_rows if r["citation_id"]]
     assert cited_rows and all("https://" in r["source_url"] for r in cited_rows)
+
+
+def test_validation_catches_duplicates_missing_ids_and_inconsistent_annotations() -> None:
+    # Duplicate same-reviewer entry should be flagged, not double-counted or falsely mark pending set completed
+    rel_rows = [
+        {"review_id": "REL-1", "query_id": "Q01", "retrieved_passage_id": "c1", "retrieval_rank": "1", "reviewer_relevance_label": "Relevant", "reviewer_id": "REV-1"},
+        {"review_id": "REL-1", "query_id": "Q01", "retrieved_passage_id": "c1", "retrieval_rank": "1", "reviewer_relevance_label": "Irrelevant", "reviewer_id": "REV-1"},
+        {"review_id": "REL-2", "query_id": "Q02", "retrieved_passage_id": "c2", "retrieval_rank": "1", "reviewer_relevance_label": ""},
+    ]
+    rel_metrics = compute_relevance_metrics(rel_rows)
+    assert rel_metrics["status"] == "partial_human_review"
+    assert rel_metrics["reviewed_records"] == 1
+    assert rel_metrics["pending_records"] == 1
+    assert len(rel_metrics["validation"]["duplicate_entries"]) == 1
+    with pytest.raises(ValueError, match="Relevance validation failed"):
+        compute_relevance_metrics(rel_rows, strict_validation=True)
+
+    # Disagreements listed when two different reviewers disagree
+    rel_disagree = [
+        {"query_id": "Q01", "retrieved_passage_id": "c1", "retrieval_rank": "1", "reviewer_relevance_label": "Relevant", "reviewer_id": "REV-A"},
+        {"query_id": "Q01", "retrieved_passage_id": "c1", "retrieval_rank": "1", "reviewer_relevance_label": "Irrelevant", "reviewer_id": "REV-B"},
+    ]
+    dis_metrics = compute_relevance_metrics(rel_disagree)
+    assert dis_metrics["inter_reviewer_agreement"]["disagreement_count"] == 1
+    assert len(dis_metrics["inter_reviewer_agreement"]["disagreements"]) == 1
+
+    # Missing identifiers and inconsistent/malformed indicators flagged cleanly
+    grd_rows = [
+        {"review_id": "GRD-1", "answer_id": "", "claim_index": "1", "claim_text": "", "human_support_label": "Supported", "unsupported_claim_indicator": "true", "reviewer_id": ""},
+        {"review_id": "GRD-2", "answer_id": "Q01", "claim_index": "2", "claim_text": "Claim 2", "human_support_label": "Supported", "unsupported_claim_indicator": "maybe", "reviewer_id": "REV-1"},
+    ]
+    grd_metrics = compute_grounding_metrics(grd_rows)
+    assert grd_metrics["indicator_mismatch_count"] == 1
+    assert len(grd_metrics["validation"]["missing_identifiers"]) == 1
+    assert len(grd_metrics["validation"]["missing_reviewer_ids_on_labeled_rows"]) == 1
+    assert len(grd_metrics["validation"]["inconsistent_annotations"]) == 2
+    with pytest.raises(ValueError, match="Grounding validation failed"):
+        compute_grounding_metrics(grd_rows, strict_validation=True)
+
+
+def test_real_human_review_csvs_validate_strictly_with_zero_human_labels(tmp_path: Path) -> None:
+    root = Path(__file__).resolve().parents[1]
+    summary = evaluate_human_rag_files(
+        relevance_csv_path=root / "evaluation" / "human_review" / "relevance_review_v1.csv",
+        grounding_csv_path=root / "evaluation" / "human_review" / "grounding_review_v1.csv",
+        out_json_path=tmp_path / "strict_out.json",
+        out_md_path=tmp_path / "strict_out.md",
+        strict_validation=True,
+    )
+    assert summary["status"] == "pending_human_review"
+    assert summary["relevance_evaluation"]["total_records"] == 170
+    assert summary["relevance_evaluation"]["reviewed_records"] == 0
+    assert summary["relevance_evaluation"]["pending_records"] == 170
+    assert summary["grounding_evaluation"]["total_records"] == 190
+    assert summary["grounding_evaluation"]["reviewed_records"] == 0
+    assert summary["grounding_evaluation"]["pending_records"] == 190

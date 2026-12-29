@@ -388,7 +388,7 @@ export default function ChatMessage({
               {!askResult && retrieveResult && (
                 <div className="answer-prose muted-text">
                   Retrieval-only query returned <strong>{passages.length}</strong> ranked passage(s) from the
-                  NLM MedlinePlus Health Topics index for <code>{retrieveResult.query}</code>.
+                  curated medical knowledge index for <code>{retrieveResult.query}</code>.
                 </div>
               )}
             </section>
@@ -438,8 +438,8 @@ export default function ChatMessage({
                 <div>
                   <h3>Retrieved Medical Sources ({passages.length})</h3>
                   <p className="muted-text">
-                    Untrusted NLM MedlinePlus &amp; educational excerpts ranked by FastEmbed cosine similarity (strictly
-                    separated from vision scores and LLM text).
+                    Untrusted NLM/NIH public-domain &amp; CC-BY educational excerpts ranked by FastEmbed cosine
+                    similarity (strictly separated from vision scores and LLM text).
                   </p>
                 </div>
                 {activeSourceId && (
@@ -523,7 +523,7 @@ export default function ChatMessage({
                 disabled={loading}
                 onClick={() =>
                   onFollowUpPrompt(
-                    `What is ${predictionData.top_class.toLowerCase().replaceAll("_", " ")} and what evidence exists in the starter knowledge base?`,
+                    `What is ${predictionData.top_class.toLowerCase().replaceAll("_", " ")} and what evidence exists in the knowledge base?`,
                   )
                 }
               >

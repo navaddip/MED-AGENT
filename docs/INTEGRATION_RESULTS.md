@@ -1,4 +1,12 @@
-# MedAgent Phase 4 Verification & Integration Results (`INTEGRATION_RESULTS.md`)
+# MedAgent Verification & Integration Results (`INTEGRATION_RESULTS.md`)
+
+> [!IMPORTANT]
+> **Updated Final Regression Baseline (Phase 7, 2026-12-29):** The codebase expanded to a `33`-document / `227`-chunk KB (`v3`), validation-only Platt scaling, external readiness helpers, license notices, and Phase 6 privacy/prompt hardening. **Latest Verified Final Run (`docs/FINAL_TEST_RESULTS.md`):**
+> - **Backend `pytest -v tests`:** **`51 passed, 2 warnings in 47.83s`** across **`9`** test modules (`test_api.py` `10`, `test_classifier.py` `8`, `test_human_rag_evaluation.py` `6`, `test_calibration.py` `5`, `test_knowledge_rebuild.py` `5`, `test_pipeline_and_generation.py` `5`, `test_retriever.py` `4`, `test_external_validation.py` `4`, `test_governance_and_artifacts.py` `4`).
+> - **Frontend `npm test -- --run` & `npm run build`:** **`5 passed (5)`** (`20.93s`); Vite production bundle built **`37` modules** in `1.84s` (`dist/assets/index-C-Wtfw4L.js` `213.37 kB`).
+> - **Setup & Live Smoke (`scripts/check_setup.py` + `scripts/smoke_test.py --require-ollama`):** **`status: ok`** (`CUDA`, live `llama3.2:3b`) and **`overall_status: PASS` in `103.27s`** (`00000076_000.png` `Cardiomegaly 0.9191`, `Grad-CAM` & `Grad-CAM++` `hooks_cleaned=true`, corrupt `400`, `227`-chunk `/retrieve` `top_similarity=0.8682`, live `/chat` `[S1]` & `/analyze` `["S1", "S2", "S5"]`, metformin OOS block, `0` leftover temp uploads).
+>
+> *Historical Phase 4 baseline details (`25 passed`, `11`-chunk preview) remain preserved below for audit traceability.*
 
 > **Verification Scope**: Automated unit/API tests (`pytest`), frontend component/API tests (`vitest`), production bundle build (`vite build`), live HTTP end-to-end smoke suite (`scripts/smoke_test.py --require-ollama`), and headless Microsoft Edge DevTools dark-theme UI rendering across all 6 views.
 > **Execution Rule Verified**: Zero Jupyter notebooks were executed or imported (`nbformat` and `nbclient` absent; everything ran directly through `app/` + `frontend/`).

@@ -207,6 +207,7 @@ def rebuild_knowledge_index(
     chunk_size: int = DEFAULT_CHUNK_SIZE,
     chunk_overlap: int = DEFAULT_CHUNK_OVERLAP,
     embed_fn: Any = None,
+    exclude_restricted: bool = False,
 ) -> dict[str, Any]:
     """Ingest raw docs, chunk text, compute/validate L2 embeddings, and save artifacts."""
     txt_files = sorted(p for p in raw_docs_dir.glob("*.txt") if p.is_file())
@@ -222,12 +223,16 @@ def rebuild_knowledge_index(
 
     documents: list[dict[str, Any]] = []
     chunk_records: list[dict[str, Any]] = []
+    skipped_restricted: list[str] = []
 
     for txt_path in txt_files:
         raw_text = txt_path.read_text(encoding="utf-8", errors="replace").strip()
         if not raw_text:
             continue
         prov = extract_document_provenance(txt_path, raw_text, reg_by_file)
+        if exclude_restricted and "restricted" in str(prov.get("permission_status") or "").lower():
+            skipped_restricted.append(txt_path.name)
+            continue
         if not prov["source_url"]:
             raise ValueError(f"Document {txt_path.name} is missing a traceable Source URL.")
         documents.append(prov)
@@ -316,6 +321,7 @@ def rebuild_knowledge_index(
         "backup_dir": str(preserved_backup) if preserved_backup else None,
         "documents_indexed": len(documents),
         "chunks_indexed": len(chunk_records),
+        "skipped_restricted_files": skipped_restricted,
         "index_dir": str(index_dir),
         "validation": validation,
     }

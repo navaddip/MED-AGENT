@@ -1,0 +1,133 @@
+Source title: Acute Respiratory Distress Syndrome (ARDS) Overview, Causes, and Diagnosis
+Source URL: https://www.nhlbi.nih.gov/health/ards
+Publisher: National Heart, Lung, and Blood Institute (NHLBI), NIH
+License: U.S. Federal Government Public Domain — Credit National Heart, Lung, and Blood Institute (NHLBI), National Institutes of Health (U.S. Government Public Domain, 17 U.S.C. 105).
+Disease tags: Edema, Infiltration, Consolidation
+Accessed: 2026-12-29T13:05:55.731932+00:00
+[Section Source: https://www.nhlbi.nih.gov/health/ards]
+Acute Respiratory Distress Syndrome
+What Is Acute Respiratory Distress Syndrome?
+Symptoms
+Diagnosis
+Causes and Risk Factors
+Treatment
+Living With
+Acute Respiratory Distress Syndrome What Is Acute Respiratory Distress Syndrome?
+Acute respiratory distress syndrome (ARDS) is a serious lung condition that causes low blood oxygen. People who develop ARDS are usually ill due to another disease or a major injury.
+In ARDS, fluid builds up inside the tiny air sacs of the lungs, and surfactant breaks down. Surfactant is a foamy substance made by your body that keeps your lungs fully expanded so you can breathe. The fluid buildup and lack of surfactant that happen because of ARDS prevent the lungs from properly filling with air and moving enough oxygen into the bloodstream and throughout the body. The lung tissue may scar and become stiff.
+ARDS may develop over a few days, or it can get worse very quickly. The first symptom of ARDS is usually shortness of breath. Other symptoms of ARDS are low blood oxygen, rapid breathing, and clicking, bubbling, or rattling sounds in the lungs when breathing.
+ARDS can develop at any age. To diagnose ARDS, the doctor will do a physical exam, review your medical history, measure blood oxygen levels, and order a chest X-ray. Supplying oxygen is the main treatment for ARDS. Other treatments help make you more comfortable or aim to eliminate the cause of ARDS. Treatments for ARDS may help prevent serious or life-threatening complications, including organ damage or organ failure.
+
+[Section Source: https://www.nhlbi.nih.gov/health/ards/causes]
+Acute Respiratory Distress Syndrome
+What Is Acute Respiratory Distress Syndrome?
+Symptoms
+Diagnosis
+Causes and Risk Factors
+Treatment
+Living With
+Acute Respiratory Distress Syndrome Causes and Risk Factors
+What causes acute respiratory distress syndrome?
+Damage to the lung’s air sacs (called alveoli) causes ARDS. Fluid from tiny blood vessels leaks through the damaged walls of the air sacs and collects, limiting the lungs’ normal exchange of oxygen and carbon dioxide. The damage also causes
+inflammation
+(IN-fluh-MAY-shun):
+A reaction to injury of the body. The signs of inflammation are swelling, redness, or pain.
+that leads to the breakdown of surfactant — a liquid that helps keep your air sacs open.
+The air sacs may become damaged as a result of an illness, such as a lung infection, or breathing in smoke. Other illnesses or injuries may trigger inflammation that damages the air sacs. To understand ARDS, you may also want to read about how the lungs work .
+Speak with your doctor if you have any symptoms of ARDS. Your doctor will diagnose ARDS based on your medical history, a physical exam, and test results.
+The image on the left shows the location of the lungs, trachea, and bronchi within the body. The middle image shows the normal gas exchange of oxygen and carbon dioxide through the air sacs. The image on the right shows the fluid buildup in the air sacs of someone who has ARDS. The fluid buildup prevents gas exchange.
+What raises the risk of ARDS?
+You may have an increased risk of ARDS because of an infection, environmental exposures, lifestyle habits, or another medical condition. Risk factors can vary depending on your age, overall health, where you live, and the healthcare setting in which you receive care.
+When diagnosing ARDS, doctors will use information about causes and risk factors to tailor a treatment that improves oxygen levels and treats underlying causes.
+Infection
+Infections are the most common risk factors for ARDS. The most common are flu or other
+viruses
+virus
+(VY-rus):
+A microbe that infects cells and may cause disease. Viruses can multiply only when they are inside a host cell, so they are not considered living organisms.
+, such as respiratory syncytial virus and SARS-CoV-2, the virus responsible for COVID-19. Watch this video to learn more about how COVID-19 affects the lungs.
+Other infections may include:
+Sepsis
+(SEP-sis):
+A serious illness that results when the body has an overwhelming immune response to a bacterial infection. This response triggers the release of chemicals into the blood stream, which triggers inflammation to fight infection. The inflammation can damage organs and their systems.
+, a condition in which
+bacteria
+(bak-TEER-ee-uh):
+Living organisms that have only one cell. Most bacteria are harmless; however, some types of bacteria cause infections and disease in people. When bacteria cause infections or disease, doctors prescribe antibiotics to fight the infection. The singular form of “bacteria” is “bacterium.” *!*!
+infect the bloodstream
+- Uterine infection in the mother, affecting a newborn’s lungs
+Environment
+Being exposed to air pollution for weeks or months can make you more vulnerable to ARDS.
+Lifestyle habits
+Habits that harm the health of your lungs increase your risk of ARDS. These include:
+Family history and genetics
+The
+genes
+gene
+(jeen):
+The unit that passes heredity from parents to children. Genes are pieces of DNA and contain information for making a specific protein.
+you inherit may put you at an increased risk for ARDS. These genes play a role in how the lungs respond to damage.
+Other medical conditions or procedures
+Other medical conditions, injuries, or medical procedures can raise your risk for ARDS. These may include:
+- Inhaling vomit, smoke, chemical fumes, or water during a near drowning
+- Injury:  An injury from a blow, burn, or broken bone can lead to ARDS. A broken bone, for example, can lead to a fat embolism, a clot of fat that blocks an
+arteries
+artery
+(ARR-tuh-ree):
+A blood vessel that carries blood from the heart to the organs. Most arteries carry oxygenated blood. The pulmonary arteries carry deoxygenated blood away from the heart to the lungs.
+.
+- Lung or heart surgery or being placed on a heart-lung bypass machine or ventilator
+- Pancreatitis, a condition in which the pancreas (a gland that releases
+enzyme
+(EN-zime):
+A protein that speeds up chemical reactions in the body.
+and
+Hormone
+(HOR-mone):
+Substance made in glands throughout the body. Hormones are released into the blood to travel throughout the body to control other body functions.
+) becomes infected
+- Reaction to medicines, such as those used to treat cancer or arrhythmia
+Newborn lung conditions can raise your baby’s risk of neonatal ARDS. These conditions include pneumonia and a condition where the unborn baby passes stool while still in the womb and then inhales the stool into his or her lungs. Your baby is also at higher risk for ARDS if they did not get enough oxygen during delivery.
+Can ARDS be prevented?
+You can help lower your risk of ARDS with the following steps:
+- Get routine vaccines to prevent the flu, COVID-19, and other infections.
+- Avoid tobacco smoke.
+- Limit the amount of alcohol you drink. (The recommended amount is no more than 2 drinks per day for men and 1 drink per day for women.)
+- Limit exposure to pollution as much as possible.
+If you have a condition that puts you at risk of ARDS, getting early treatment may help prevent the syndrome. Your doctor and healthcare team may try to prevent ARDS by treating infection or shock, managing your fluid levels carefully, and managing the settings of your ventilator.
+
+[Section Source: https://www.nhlbi.nih.gov/health/ards/diagnosis]
+Acute Respiratory Distress Syndrome
+What Is Acute Respiratory Distress Syndrome?
+Symptoms
+Diagnosis
+Causes and Risk Factors
+Treatment
+Living With
+Acute Respiratory Distress Syndrome Diagnosis
+Your doctor will diagnose acute respiratory distress syndrome (ARDS) based on your medical history, a physical exam, and test results. ARDS can be difficult to diagnose and is often mistaken for another condition, so it is important to know your symptoms.
+Medical history
+To help diagnose ARDS, your doctor may ask you about any medical conditions or recent events that could be considered risk factors. For example, traveling could be a risk factor because of potential exposure to infections that are more common in certain geographic areas.
+Your doctor will also ask about your symptoms and whether you have a heart problem, such as heart failure , or another condition that can cause symptoms similar to those for ARDS.
+Physical exam
+Your doctor will examine you for signs of ARDS. This exam may include:
+- Listening to your lungs through a stethoscope for abnormal breathing sounds, such as crackling
+- Listening to your heart for a fast heart rate
+- Checking for signs that you are having difficulty breathing, such as using muscles in your chest to help you breathe
+- Examining your skin or lips for a bluish tone, which can signal a low blood oxygen level
+- Examining your body for swelling or other signs of extra fluid, which may be linked to heart or kidney problems
+- Measuring your blood pressure and oxygen levels
+Diagnostic tests and procedures
+To diagnose ARDS, your doctor may have you undergo some of the following tests and procedures. Different tests may be appropriate for different ages and can include:
+- Blood tests measure the oxygen level in your blood, using a sample of blood taken from an artery. A low blood oxygen level might be a sign of ARDS. To confirm the cause of your symptoms, your doctor may also check your blood for signs of infection or a heart problem, or to see how well other organs are working.
+- Other tests of blood oxygen levels, such as pulse oximetry, that do not require collecting a blood sample may be done. For these tests, a sensor is attached to the skin or placed on a hand or foot.
+- Lung imaging tests , such as a chest X-ray or computerized tomography (CT) scan, create detailed images of your lungs.
+biopsy
+(BY-op-see):
+The process of taking a tissue sample from a person. The sample is examined in order to help diagnose the person’s disease.
+may be done if other tests do not confirm a diagnosis.
+Tests for other medical conditions
+Other tests, such as the following, can help find the cause of your ARDS or determine whether there is another type of problem:
+- A sputum culture can help find the cause of an infection. The culture is used to study the phlegm you have coughed up from your lungs.
+- Bronchoscopy can diagnose a lung problem when there is no clear cause of your ARDS. As part of this test, your doctor may rinse an area of your lung to get cells and examine them under a microscope or with other tests.
+- Urine tests detect bacterial infections or rule out kidney problems.

@@ -445,3 +445,40 @@ def test_9_missing_index_mode_and_calibration_separation(
         assert a_body["retrieved_evidence"] == []
         assert any("Retriever unavailable" in w for w in a_body["warnings"])
     _assert_no_temp_uploads(temp_dir)
+
+
+def test_10_logging_privacy_no_phi_or_temp_paths_and_prompt_scope(
+    api_context,
+    sample_xray_bytes,
+    caplog,
+) -> None:
+    """Verify logs omit filenames/temp paths/PII and SYSTEM_PROMPT reflects expanded KB scope."""
+    import logging
+    from app.services.answer_generator import SYSTEM_PROMPT
+
+    assert "only Atelectasis and Pleural Effusion" not in SYSTEM_PROMPT
+
+    client, stub, temp_dir, _, _ = api_context
+    stub.online = True
+    stub.next_answer = None
+    _, img_bytes = sample_xray_bytes
+    sensitive_name = "Patient_JohnDoe_MRN9981_cxr.png"
+
+    with caplog.at_level(logging.INFO):
+        resp_p = client.post("/predict", files={"file": (sensitive_name, img_bytes, "image/png")})
+        assert resp_p.status_code == 200
+        resp_a = client.post(
+            "/analyze",
+            files={"file": (sensitive_name, img_bytes, "image/png")},
+            data={"question": "What is pulmonary edema?", "include_gradcam": "true", "top_k": "3"},
+        )
+        assert resp_a.status_code == 200
+        assert resp_a.json()["explainability"]["score_type"] == "raw_uncalibrated_sigmoid"
+
+    log_blob = "\n".join(rec.getMessage() for rec in caplog.records)
+    assert "event=http_request" in log_blob
+    assert "JohnDoe" not in log_blob
+    assert "MRN9981" not in log_blob
+    assert sensitive_name not in log_blob
+    assert str(temp_dir) not in log_blob
+    _assert_no_temp_uploads(temp_dir)

@@ -36,6 +36,11 @@ def parse_args() -> argparse.Namespace:
         type=Path,
         default=PROJECT_ROOT / "outputs" / "final_evaluation" / "human_rag_evaluation_report.md",
     )
+    parser.add_argument(
+        "--strict-validation",
+        action="store_true",
+        help="Exit non-zero if duplicate reviewer entries, missing IDs, or inconsistent indicators are present.",
+    )
     return parser.parse_args()
 
 
@@ -46,6 +51,7 @@ def main() -> int:
         grounding_csv_path=args.grounding_csv,
         out_json_path=args.out_json,
         out_md_path=args.out_md,
+        strict_validation=args.strict_validation,
     )
     print(json.dumps(summary, indent=2))
     return 0

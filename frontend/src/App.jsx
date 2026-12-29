@@ -563,9 +563,10 @@ export default function App() {
                 </p>
 
                 <div className="callout callout-warning" role="note" style={{ textAlign: "left" }}>
-                  <strong>Strictly Non-Diagnostic Research View:</strong> Classifier probabilities are{" "}
-                  <em>uncalibrated</em> (<code>Mean ECE = 0.3294</code>), Grad-CAM/++ show coarse gradient attributions
-                  rather than segmentation masks, and the starter KB contains <strong>2 MedlinePlus articles</strong>.
+                  <strong>Strictly Non-Diagnostic Research View:</strong> Primary DenseNet121 sigmoids are{" "}
+                  <em>uncalibrated</em> (<code>Mean ECE = 0.3294</code>), optional validation-fitted Platt scores appear
+                  in a separate column when loaded, Grad-CAM/++ show coarse gradient attributions rather than segmentation
+                  masks, and the curated KB reflects educational reference passages with partial pattern coverage.
                 </div>
 
                 <div className="starter-grid" role="group" aria-label="Suggested starter actions">

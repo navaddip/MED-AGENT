@@ -308,14 +308,14 @@ class ChestXrayClassifier:
         """Preprocess a chest radiograph file and run 15-class DenseNet121 inference."""
         tensor, _ = self.preprocess_image(image_path)
         result = self.predict_tensor(tensor)
-        result["image_path"] = str(Path(image_path))
+        result["image_path"] = Path(image_path).name
         return result
 
     def predict_with_internals(self, image_path: str | Path) -> tuple[dict[str, Any], torch.Tensor, Image.Image]:
         """Run prediction while returning tensor and grayscale PIL image for downstream Grad-CAM."""
         tensor, gray_pil = self.preprocess_image(image_path)
         result = self.predict_tensor(tensor)
-        result["image_path"] = str(Path(image_path))
+        result["image_path"] = Path(image_path).name
         return result, tensor, gray_pil
 
     def get_model_metadata(self) -> dict[str, Any]:

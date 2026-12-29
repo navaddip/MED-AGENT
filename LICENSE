@@ -34,10 +34,15 @@ over:
   4. BAAI/bge-small-en-v1.5 weights (MIT License, BAAI).
   5. Pre-existing MedlinePlus Medical Encyclopedia excerpts
      (`knowledge_base/raw_docs/atelectasis_medlineplus.txt`,
-     `pleural_effusion_medlineplus.txt`) copyrighted by A.D.A.M., Inc. / Ebix,
-     which must NOT be redistributed or commercially reused without permission.
-  6. U.S. National Library of Medicine (NLM) MedlinePlus Health Topics (U.S.
-     Federal Government Public Domain, 17 U.S.C. 105; attribution required).
+     `pleural_effusion_medlineplus.txt`, and derived text inside
+     `vector_index_baseline/` / unexcluded caches) copyrighted by A.D.A.M., Inc.
+     / Ebix, which must NOT be redistributed without written permission.
+  6. U.S. National Institutes of Health (NLM MedlinePlus Health Topics, NHLBI,
+     and NCI PDQ) texts (U.S. Federal Government Public Domain, 17 U.S.C. 105;
+     attribution required; no implied government endorsement).
+  7. Peer-reviewed PubMed Central Open Access article excerpts (`PMC-CCBY-01`
+     through `PMC-CCBY-07`, Creative Commons Attribution 2.0 / 4.0 International;
+     attribution and adaptation notices required per THIRD_PARTY_NOTICES.md).
 
 See THIRD_PARTY_NOTICES.md, docs/DATA_GOVERNANCE.md, and
 docs/MODEL_AND_CONTENT_LICENSES.md for complete notices and compliance steps.

@@ -32,6 +32,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--index-dir", type=Path, default=DEFAULT_INDEX_DIR)
     parser.add_argument("--backup-dir", type=Path, default=DEFAULT_BACKUP_DIR)
     parser.add_argument("--no-backup", action="store_true", help="Disable baseline index backup.")
+    parser.add_argument(
+        "--exclude-restricted",
+        action="store_true",
+        help="Omit documents flagged as restricted in source_registry.csv for open distribution.",
+    )
     parser.add_argument("--embedding-model", default=DEFAULT_EMBEDDING_MODEL)
     parser.add_argument("--chunk-size", type=int, default=DEFAULT_CHUNK_SIZE)
     parser.add_argument("--chunk-overlap", type=int, default=DEFAULT_CHUNK_OVERLAP)
@@ -49,6 +54,7 @@ def main() -> int:
         embedding_model_name=args.embedding_model,
         chunk_size=args.chunk_size,
         chunk_overlap=args.chunk_overlap,
+        exclude_restricted=args.exclude_restricted,
     )
     print(json.dumps(summary, indent=2))
     return 0

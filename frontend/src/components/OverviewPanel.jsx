@@ -45,7 +45,7 @@ export default function OverviewPanel({
       details: [
         `Architecture: ${modelMeta?.architecture || "DenseNet121 (1-channel grayscale, 15 outputs)"}`,
         "Reference Test Metrics (Notebooks 4 & 9): Macro AUROC 0.7990 · Val-thresholded Macro F1 0.2853",
-        "Limitation: Raw sigmoid probabilities are uncalibrated screening scores, never diagnostic certainty.",
+        "Calibration Disclosure: Raw sigmoid scores are uncalibrated (Mean ECE = 0.3294); optional validation-fitted Platt scaling (Test Mean ECE = 0.0096) is displayed alongside cleanly without replacing raw outputs.",
       ],
       ctaLabel: "Try Upload & Screening ->",
       ctaView: "upload",
@@ -67,10 +67,12 @@ export default function OverviewPanel({
       title: "3. FastEmbed Cosine Vector Retrieval",
       badge: kbMeta ? `${kbMeta.number_of_chunks} chunks · ${kbMeta.embedding_dimension}d` : "BAAI/bge-small-en-v1.5",
       summary:
-        "Embeds user queries with BAAI/bge-small-en-v1.5 and ranks normalized cosine similarity chunks from the starter MedlinePlus corpus with strict source provenance.",
+        "Embeds user queries with BAAI/bge-small-en-v1.5 and ranks normalized cosine similarity chunks from the curated NLM/NIH/NCI and CC-BY medical corpus with strict source provenance.",
       details: [
-        `Indexed Sources: ${kbMeta?.documents?.join(", ") || "atelectasis_medlineplus.txt, pleural_effusion_medlineplus.txt"}`,
-        "Retrieval Boundary: Only 2 starter MedlinePlus articles exist (coverage is intentionally narrow)",
+        `Indexed Sources (${kbMeta?.documents?.length || 0} docs): ${(kbMeta?.documents || []).slice(0, 6).join(", ")}${
+          (kbMeta?.documents?.length || 0) > 6 ? " ..." : ""
+        }`,
+        "Retrieval Boundary: Coverage spans direct sources for major pathologies plus related etiologies (Infiltration/non-COPD Consolidation remain partial); zero human RAG labels confirmed yet.",
         "Isolation: Retrieved excerpts remain clearly separated from classifier predictions and LLM output.",
       ],
       ctaLabel: "Search Source Index ->",
@@ -121,9 +123,9 @@ export default function OverviewPanel({
 
         <div className="callout callout-warning" role="note">
           <strong>Important Non-Diagnostic Scope:</strong> Every score, overlay, passage, and generated response in
-          this application is strictly for research and educational inspection. Model probabilities are{" "}
-          <em>uncalibrated</em>, thresholds come from validation F1 tuning, and outputs must never be used to guide
-          clinical decisions or diagnose patients.
+          this application is strictly for research and educational inspection. Primary classifier scores are{" "}
+          <em>uncalibrated raw sigmoids</em> (with validation-fitted Platt scores shown separately when available), and
+          outputs must never be used to guide clinical decisions or diagnose patients.
         </div>
       </div>
 
