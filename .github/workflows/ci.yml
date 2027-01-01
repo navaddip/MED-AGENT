@@ -39,7 +39,7 @@ jobs:
       - name: Verify dependency hygiene and clean repository config
         run: |
           test ! -f config.py
-          python -c "req=open('requirements.txt').read().lower(); assert 'torchaudio' not in req and 'pywinpty' not in req"
+          python -c "pkgs='\n'.join(l.strip().lower() for l in open('requirements.txt', encoding='utf-8') if l.strip() and not l.strip().startswith('#')); assert 'torchaudio' not in pkgs and 'pywinpty' not in pkgs, f'Disallowed dependency in requirements.txt: {pkgs}'"
           python scripts/check_setup.py --help >/dev/null
 
       - name: Run isolated unit test suite (no weights or NIH dataset required)
